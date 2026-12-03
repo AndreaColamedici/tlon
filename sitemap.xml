@@ -205,6 +205,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.tlon.it/libretto/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.tlon.it/fabbricabellezza/</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>weekly</changefreq>
