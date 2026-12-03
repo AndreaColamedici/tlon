@@ -62,6 +62,7 @@
     .velo{background:linear-gradient(0deg, rgba(11,26,46,.97) 0%, rgba(11,26,46,.92) 50%, rgba(11,26,46,.4) 68%, rgba(11,26,46,0) 84%)}
   }
   @media (prefers-reduced-motion:reduce){.avvolgi{transition:none}}
+  .testata .lingua{color:var(--oro);text-decoration-color:rgba(205,168,104,.5);text-underline-offset:.2em}
 </style>
 </head>
 <body>
@@ -282,6 +283,50 @@ function Fioritura(campo, opz) {
   "use strict";
   var fermo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var porta = document.querySelector(".porta");
+
+  /* la lingua del dossier: ?lang=en apre la versione inglese */
+  var LINGUA = /[?&]lang=en\b/.test(location.search) ? "en" : "it";
+  var T = LINGUA === "en" ? {
+    titolo: "Formazione. Turin International Festival of Lifelong Learning",
+    righe: ["Formazione", "Turin International Festival", "of Lifelong Learning"],
+    claim: "Train those who train, make learning everyone's business.",
+    testata: ["Turin, late June or autumn 2027", "Confidential project dossier"],
+    etichetta: "Dossier password", bottone: "Open the dossier",
+    piede: ["Promoted by ENGIM, in dialogue with ETF \u2013 European Training Foundation and ITC ILO \u2013 International Training Centre of the ILO", "Curated by Tlon"],
+    altra: "Italiano", altraHref: "?lang=it",
+    caricamento: "The document did not load. Reload the page in a minute.",
+    attesa: "The document is still loading. Try again in a moment.",
+    apertura: "Opening",
+    browser: "This browser cannot open the dossier. Use an up-to-date Chrome, Safari or Firefox.",
+    errata: "Wrong password. Check upper and lower case and try again."
+  } : {
+    altra: "English", altraHref: "?lang=en",
+    caricamento: "Il documento non si è caricato. Ricarica la pagina tra un minuto.",
+    attesa: "Il documento si sta ancora caricando. Riprova tra un istante.",
+    apertura: "Apertura in corso",
+    browser: "Questo browser non apre il dossier. Usa Chrome, Safari o Firefox aggiornati.",
+    errata: "Password non valida. Controlla maiuscole e minuscole e riprova."
+  };
+  if(LINGUA === "en"){
+    document.documentElement.lang = "en";
+    document.title = T.titolo;
+    var righe = document.querySelectorAll("h1 span");
+    for(var r = 0; r < righe.length; r++) righe[r].textContent = T.righe[r] || "";
+    document.querySelector(".claim").textContent = T.claim;
+    var ts = document.querySelectorAll(".testata span");
+    ts[0].textContent = T.testata[0]; ts[1].textContent = T.testata[1];
+    document.querySelector("label[for=chiave]").textContent = T.etichetta;
+    document.getElementById("entra").textContent = T.bottone;
+    var ps = document.querySelectorAll(".piede span");
+    ps[0].textContent = T.piede[0]; ps[1].textContent = T.piede[1];
+  }
+  (function(){
+    var a = document.createElement("a");
+    a.className = "lingua"; a.href = T.altraHref; a.textContent = T.altra;
+    a.lang = LINGUA === "en" ? "it" : "en";
+    var dove = document.querySelectorAll(".testata span")[1];
+    dove.appendChild(document.createTextNode(" \u00b7 ")); dove.appendChild(a);
+  })();
   var primaRiga = document.querySelector("h1 span");
   function destraDelTitolo(){
     if(!primaRiga || !document.createRange) return 0;
@@ -299,7 +344,7 @@ function Fioritura(campo, opz) {
   }) : null;
   if(fiore && document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fiore.ridisegna(); });
 
-  var PARTI = ["p1.txt","p2.txt","p3.txt","p4.txt"];
+  var PARTI = LINGUA === "en" ? ["e1.txt","e2.txt","e3.txt","e4.txt"] : ["p1.txt","p2.txt","p3.txt","p4.txt"];
   var modulo = document.getElementById("modulo");
   var campo = document.getElementById("chiave");
   var bottone = document.getElementById("entra");
@@ -323,15 +368,18 @@ function Fioritura(campo, opz) {
     });
   }
 
-  Promise.all([prendi("meta.txt")].concat(PARTI.map(prendi)))
+  Promise.all([prendi(LINGUA === "en" ? "meta-en.txt" : "meta.txt")].concat(PARTI.map(prendi)))
     .then(function(tutto){
       var m = tutto[0].trim().split(":");
       sale = byte(m[0]);
       iv = byte(m[1]);
       cifrato = byte(tutto.slice(1).map(function(p){ return p.replace(/\s+/g, ""); }).join(""));
+      var ricordata = null;
+      try { ricordata = sessionStorage.getItem("ff-chiave"); } catch(e) {}
+      if(ricordata){ campo.value = ricordata; apri(); }
     })
     .catch(function(){
-      messaggio("Il documento non si è caricato. Ricarica la pagina tra un minuto.", true);
+      messaggio(T.caricamento, true);
     });
 
   function scrivi(html){
@@ -342,11 +390,11 @@ function Fioritura(campo, opz) {
   }
 
   function apri(){
-    if(!cifrato){ messaggio("Il documento si sta ancora caricando. Riprova tra un istante.", true); return; }
+    if(!cifrato){ messaggio(T.attesa, true); return; }
     var pw = campo.value;
     if(!pw){ campo.focus(); return; }
     bottone.disabled = true;
-    messaggio("Apertura in corso");
+    messaggio(T.apertura);
     var enc = new TextEncoder();
     crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"])
       .then(function(base){
@@ -361,6 +409,7 @@ function Fioritura(campo, opz) {
         return new Response(flusso).text();
       })
       .then(function(html){
+        try { sessionStorage.setItem("ff-chiave", pw); } catch(e) {}
         if(fiore && !fermo){
           fiore.apri();
           porta.classList.add("aperta");
@@ -372,9 +421,10 @@ function Fioritura(campo, opz) {
       .catch(function(e){
         bottone.disabled = false;
         if(e && e.message === "browser"){
-          messaggio("Questo browser non apre il dossier. Usa Chrome, Safari o Firefox aggiornati.", true);
+          messaggio(T.browser, true);
         } else {
-          messaggio("Password non valida. Controlla maiuscole e minuscole e riprova.", true);
+          messaggio(T.errata, true);
+          try { sessionStorage.removeItem("ff-chiave"); } catch(e2) {}
           campo.select();
         }
       });
