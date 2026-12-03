@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Festival internazionale della formazione di Torino</title>
+<title>Forma. Festival internazionale dell'apprendimento per tutta la vita, Torino</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0B1A2E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,6 +44,10 @@
 
   h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(2.5rem,1rem + 4.6vw,6rem);line-height:1;letter-spacing:-.018em}
   h1 span{display:block}
+  h1 .r1{font-size:1.6em;letter-spacing:-.03em}
+  h1 .r2,h1 .r3{font-size:.36em;letter-spacing:-.006em;line-height:1.12}
+  h1 .r2{margin-top:.35em}
+  h1 .r3{font-style:italic;color:var(--oro)}
   .claim{margin:clamp(1rem,2vw,1.5rem) 0 0;font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(1.3rem,1rem + 1.2vw,2.2rem);line-height:1.15;color:var(--oro)}
 
   .modulo{margin-top:clamp(2.25rem,5vw,3.25rem);max-width:31rem}
@@ -73,7 +77,7 @@
     <span>Dossier di progetto riservato</span>
   </div>
   <div class="apertura avvolgi">
-    <h1><span>Festival internazionale</span> <span>della formazione</span> <span>di Torino</span></h1>
+    <h1><span class="r1">Forma</span> <span class="r2">Festival internazionale dell'apprendimento per tutta la vita</span> <span class="r3">Torino</span></h1>
     <p class="claim">Formare chi forma, educare tutti alla formazione.</p>
     <form class="modulo" id="modulo" novalidate>
       <label for="chiave">Password del dossier</label>
@@ -287,8 +291,8 @@ function Fioritura(campo, opz) {
   /* la lingua del dossier: ?lang=en apre la versione inglese */
   var LINGUA = /[?&]lang=en\b/.test(location.search) ? "en" : "it";
   var T = LINGUA === "en" ? {
-    titolo: "Formazione. Turin International Festival of Lifelong Learning",
-    righe: ["Formazione", "Turin International Festival", "of Lifelong Learning"],
+    titolo: "Forma. International Festival of Lifelong Learning, Turin",
+    righe: ["Forma", "International Festival of Lifelong Learning", "Turin"],
     claim: "Train those who train, make learning everyone's business.",
     testata: ["Turin, late June or autumn 2027", "Confidential project dossier"],
     etichetta: "Dossier password", bottone: "Open the dossier",
