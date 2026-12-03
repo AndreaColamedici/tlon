@@ -109,6 +109,23 @@ h2{font:700 clamp(38px,5.4vw,72px)/.92 var(--cond);letter-spacing:-.03em;text-tr
 .dark .intro{color:#CFC8BC}
 .white{background:var(--sheet)}
 
+
+/* relazione */
+.rel-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
+.rel-head{position:sticky;top:28px}
+.rel-head .label{color:var(--red)}
+.rel-head .intro{margin-top:22px}
+.cons{display:grid;grid-template-columns:156px minmax(0,1fr);gap:8px 24px;border-top:1px solid var(--line);padding:24px 0 26px}
+.cons:first-child{border-top:1.5px solid var(--ink)}
+.cons .k,.dispone .k{font:700 11px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);padding-top:6px}
+.cons h3,.dispone h3{font:700 clamp(24px,2.4vw,30px)/1.05 var(--cond);text-transform:uppercase;letter-spacing:-.01em;margin:0 0 10px}
+.cons p,.dispone p{margin:0;font-size:19px;line-height:1.55;color:#34312D}
+.dispone{background:var(--red);color:#fff;padding:clamp(24px,3vw,36px);margin-top:12px;box-shadow:10px 10px 0 var(--ink)}
+.dispone .k{color:var(--yellow);display:block;padding:0 0 10px}
+.dispone p{color:#FFF1EC}
+.dispone .firma{display:block;text-align:right;font:600 18px var(--cond);margin-top:16px}
+.fonti .materia{display:block;font:400 13px/1.4 var(--mono);color:var(--muted);margin-top:3px}
+
 /* fascicolo */
 .counts{display:grid;grid-template-columns:repeat(3,1fr);border-block:1.5px solid var(--ink)}
 .count{padding:26px 28px 30px 0}
@@ -268,7 +285,8 @@ footer a{color:var(--yellow);text-decoration:none}
 .reveal.in{opacity:1;transform:none}
 
 @media (max-width:900px){
- .hero-grid,.head,.split,.albo,.gift,.buy-grid{grid-template-columns:1fr}
+ .hero-grid,.head,.split,.albo,.gift,.buy-grid,.rel-grid{grid-template-columns:1fr}
+ .rel-head{position:static}
  .cover-wrap{max-width:620px}
  h1{font-size:min(calc((100vw - 40px)/8),76px)}
  .steps{grid-template-columns:1fr 1fr}
@@ -298,6 +316,7 @@ footer a{color:var(--yellow);text-decoration:none}
  .step:first-child{border-top:0}
  .pagine{grid-template-columns:1fr}.pagine .wide{grid-column:auto}
  .per{grid-template-columns:1fr}
+ .cons{grid-template-columns:1fr}
  .stamp{right:-6px}
  .affisso{min-height:0}
 }
@@ -312,7 +331,7 @@ footer a{color:var(--yellow);text-decoration:none}
 
 <div class="topbar"><div class="wrap">
  <span>Ricreazione · Edizioni Tlon</span>
- <nav aria-label="Sezioni"><a href="#modulo">Compila</a><a href="#albo">Albo</a><a href="#pagine">Pagine</a><a href="#acquista">Dove si trova</a></nav>
+ <nav aria-label="Sezioni"><a href="#relazione">Relazione</a><a href="#modulo">Compila</a><a href="#albo">Albo</a><a href="#pagine">Pagine</a><a href="#acquista">Dove si trova</a></nav>
 </div></div>
 
 <header class="hero">
@@ -342,11 +361,30 @@ footer a{color:var(--yellow);text-decoration:none}
 </div></div>
 
 <main>
+<section id="relazione">
+ <div class="wrap rel-grid">
+  <div class="rel-head reveal">
+   <div class="label">01 · Relazione della segreteria · Prot. n. 002</div>
+   <h2>Chi ha scritto l’elenco?</h2>
+   <p class="intro">Matrimonio, laurea, posto fisso, figli, casa di proprietà. La circolare n. 1 osserva che queste domande misurano il titolare «su un elenco che nessuno gli ha chiesto di approvare». La segreteria ha esaminato l’elenco, e il libretto che gli risponde, e riferisce quanto segue.</p>
+  </div>
+  <div class="rel-body">
+   <div class="cons reveal"><span class="k">Considerato · I</span><div><h3>L’elenco è scaduto.</h3><p>Le tappe dell’età adulta vengono chieste alla volontà del singolo, e dipendono da condizioni che chi domanda ha trovato diverse. La casa è stata comprata «con altri prezzi e altri stipendi» (avv. 2); il posto fisso «non è più in distribuzione» (circ. 2). Quando l’elenco non torna, la domanda trasforma una condizione comune in una colpa privata. Per questo l’avviso n. 4 «esclude il guasto del singolo».</p></div></div>
+   <div class="cons reveal"><span class="k">Considerato · II</span><div><h3>Lo strumento cambia di mano.</h3><p>Il libretto delle giustificazioni è stato, per generazioni, il modo in cui un’istituzione chiedeva conto delle assenze, e lo chiedeva alla firma di un genitore. Qui lo strumento resta identico, con il protocollo, la matrice e lo spazio per il bollo. Le firme del padre e della madre sono barrate, e il potere di giustificare passa a chi per anni lo ha subìto. Torna in forma di gioco, che è il modo in cui si impara a usare un potere.</p></div></div>
+   <div class="cons reveal"><span class="k">Considerato · III</span><div><h3>La lingua dell’ufficio, a tavola.</h3><p>«Si comunica», «si rammenta», «decorsi inutilmente trenta giorni»: è la lingua che tutti hanno imparato a non prendere sul personale. Portata al pranzo di famiglia, fa ridere chi risponde e anche chi ha domandato, e intanto lascia per iscritto una cosa vera. È il modo del libretto di rispondere senza litigare.</p></div></div>
+   <div class="cons reveal"><span class="k">Considerato · IV</span><div><h3>Due motivi.</h3><p>Ogni giustificazione ha una matrice. Sul foglio va il motivo dichiarato, sulla matrice resta quello effettivo, e la segreteria non verifica né l’uno né l’altro. È l’articolo più serio del regolamento: a ciascuno spetta una ragione propria, e nessuno ha diritto di pretenderla per esteso.</p></div></div>
+   <div class="cons reveal"><span class="k">Considerato · V</span><div><h3>Il lavoro che l’elenco non conta.</h3><p>Sparecchiare, ricordare i compleanni, sapere dove sono le cose: la circolare n. 7 lo mette agli atti come lavoro e annota che «risulta svolto quasi sempre dalle stesse persone». La n. 4 aggiunge che il tempo libero può non servire a nulla, nemmeno a ricaricarsi per il lunedì. Sono le due voci che le domande di famiglia non chiedono mai.</p></div></div>
+   <div class="cons reveal"><span class="k">Considerato · VI</span><div><h3>Il retro è per rispondere.</h3><p>Il destinatario ha le sue caselle (prende atto, ne riparlerà più avanti, chiedeva per affetto) e trenta giorni per usarle. Dove c’era un interrogatorio, il libretto apre una corrispondenza, e lascia «ammessa, e gradita, la domanda “come stai?”».</p></div></div>
+   <div class="dispone reveal"><span class="k">Dispone</span><h3>Diciotto moduli a proprio favore.</h3><p>Ogni modulo chiede al titolare di giustificarsi, e il numero dei moduli richiesti per vivere è in aumento (circ. 9). Il libretto ne aggiunge diciotto, i soli che si compilano a proprio favore. Servono a giustificarsi un’ultima volta, per iscritto, e poi a smettere: «esaurito il libretto, il titolare può continuare a voce».</p><span class="firma">La Segreteria</span></div>
+  </div>
+ </div>
+</section>
+
 <section id="fascicolo" class="white">
  <div class="wrap">
   <div class="head reveal">
-   <div><div class="label">01 · Il fascicolo</div><h2>Per quando ti presentano il conto.</h2></div>
-   <p class="intro">In famiglia quelle domande arrivano ogni anno negli stessi termini, come se fossero adempimenti da sbrigare, mentre le condizioni per adempiere non dipendono da chi se le sente fare. Il libretto mette per iscritto le risposte: trentaquattro fogli da staccare, ognuno con la sua matrice.</p>
+   <div><div class="label">02 · Il fascicolo</div><h2>Per quando ti presentano il conto.</h2></div>
+   <p class="intro">Trentaquattro fogli da staccare, ognuno con la sua matrice, tra la modulistica d’apertura e la richiesta di nuovo libretto in fondo. Il formato è 17 × 12, quello del libretto di scuola.</p>
   </div>
   <div class="counts reveal">
    <div class="count"><strong>18</strong><b>Giustificazioni</b><p>Si compilano, si firmano, si strappano e si consegnano.</p></div>
@@ -368,7 +406,7 @@ footer a{color:var(--yellow);text-decoration:none}
 <section id="modulo" class="dark">
  <div class="wrap">
   <div class="head reveal">
-   <div><div class="label">02 · Mod. A</div><h2>Compila la giustificazione n. 001.</h2></div>
+   <div><div class="label">03 · Mod. A</div><h2>Compila la giustificazione n. 001.</h2></div>
    <p class="intro">È il primo modulo del libretto, con le sue caselle. Il motivo dichiarato va sul foglio, il motivo effettivo va sulla matrice; i due motivi possono coincidere. Quando hai firmato, pieghi e strappi: il foglio parte, la matrice resta a te.</p>
   </div>
   <div class="desk">
@@ -445,7 +483,7 @@ footer a{color:var(--yellow);text-decoration:none}
 <section id="albo">
  <div class="wrap">
   <div class="head reveal">
-   <div><div class="label">03 · Albo della segreteria</div><h2>Le domande sono sempre le stesse.</h2></div>
+   <div><div class="label">04 · Albo della segreteria</div><h2>Le domande sono sempre le stesse.</h2></div>
    <p class="intro">Le circolari si rivolgono ai titolari, ai parenti e, per conoscenza, agli amici di famiglia; gli avvisi si appendono dove servono, e soprattutto dove si insiste. Qui le trovi tutte, nel testo del libretto. Chi legge firma sul retro per presa visione. L’accordo è facoltativo.</p>
   </div>
   <div class="albo">
@@ -471,17 +509,10 @@ footer a{color:var(--yellow);text-decoration:none}
 <section class="white" id="istruzioni">
  <div class="wrap">
   <div class="head reveal">
-   <div><div class="label">04 · Come si compila</div><h2>La procedura è semplice.</h2></div>
-   <p class="intro">Nessuna perforazione: su ogni foglio staccabile c’è una linea tratteggiata, a 38,9 millimetri dal dorso. Si piega e si strappa a mano. La carta ha la fibra parallela al dorso, perché il foglio venga via dritto.</p>
+   <div><div class="label">05 · Regolamento</div><h2>Nove articoli.</h2></div>
+   <p class="intro">Nessuna perforazione: su ogni foglio staccabile c’è una linea tratteggiata a 38,9 millimetri dal dorso, e il foglio si piega e si strappa a mano. Il resto lo stabilisce il regolamento.</p>
   </div>
-  <div class="steps reveal">
-   <div class="step"><span class="n">01</span><h3>Compilare la matrice</h3><p>Il motivo effettivo. Resta al titolare.</p></div>
-   <div class="step"><span class="n">02</span><h3>Compilare il foglio</h3><p>Destinatario, oggetto, motivo dichiarato.</p></div>
-   <div class="step"><span class="n">03</span><h3>Firmare</h3><p>Il titolare firma per sé.</p></div>
-   <div class="step"><span class="n">04</span><h3>Piegare e strappare</h3><p>Lungo la linea tratteggiata.</p></div>
-   <div class="step"><span class="n">05</span><h3>Consegnare</h3><p>La consegna è facoltativa. Sul retro risponde il destinatario.</p></div>
-  </div>
-  <div class="regolamento reveal" aria-label="Regolamento">
+  <div class="regolamento reveal" aria-label="Regolamento" style="margin-top:0">
    <div class="art"><b>Art. 1</b><p>Il libretto è personale. Le giustificazioni si possono regalare.</p></div>
    <div class="art"><b>Art. 2</b><p>Il titolare firma per sé.</p></div>
    <div class="art"><b>Art. 3</b><p>Ogni giustificazione ha una matrice. La matrice resta al titolare.</p></div>
@@ -498,7 +529,7 @@ footer a{color:var(--yellow);text-decoration:none}
 <section id="pagine">
  <div class="wrap">
   <div class="head reveal">
-   <div><div class="label">05 · Le pagine vere</div><h2>Dal file di stampa.</h2></div>
+   <div><div class="label">06 · Le pagine vere</div><h2>Dal file di stampa.</h2></div>
    <p class="intro">Nessuna pagina ridisegnata per il sito: sono le facciate del libretto come escono dal file mandato in tipografia, in formato 17 × 12. Tocca una pagina per ingrandirla.</p>
   </div>
   <div class="pagine reveal">
@@ -521,7 +552,7 @@ footer a{color:var(--yellow);text-decoration:none}
    <figcaption>Ambientazioni illustrative con la copertina vera applicata; non sono fotografie della copia stampata.</figcaption>
   </div>
   <div class="copy reveal">
-   <div class="label">06 · Art. 1</div>
+   <div class="label">07 · Art. 1</div>
    <h3>Il libretto è personale. Le giustificazioni si possono regalare.</h3>
    <p>Per te, o per chi se lo sente chiedere ogni anno. Sta in una busta, arriva a tavola prima del dolce, e a firmarlo, stavolta, è chi lo riceve.</p>
    <div class="per">
@@ -536,19 +567,19 @@ footer a{color:var(--yellow);text-decoration:none}
 <section id="fonti">
  <div class="wrap">
   <div class="head reveal">
-   <div><div class="label">07 · Riferimenti normativi</div><h2>Visti i libri della casa.</h2></div>
+   <div><div class="label">08 · Riferimenti normativi</div><h2>Visti i libri della casa.</h2></div>
    <p class="intro">Le circolari e gli avvisi applicano fonti pubblicate da Edizioni Tlon, consultabili in segreteria. Sono i libri da cui il libretto ha preso le sue disposizioni.</p>
   </div>
   <ul class="fonti reveal">
-   <li><span class="rif">Circ. 1</span>Alessia Dulbecco, <a href="https://shop.tlon.it/prodotto/si-e-sempre-fatto-cosi-spunti-per-una-pedagogia-di-genere-alessia-dulbecco/"><i>Si è sempre fatto così</i></a> (2023)</li>
-   <li><span class="rif">Circ. 3, 4 e 7 · Avv. 3</span>Helen Hester e Nick Srnicek, <a href="https://shop.tlon.it/prodotto/dopo-il-lavoro-helen-hester-nick-srnicek/"><i>Dopo il lavoro</i></a> (2024)</li>
-   <li><span class="rif">Circ. 5</span>Darío Sztajnszrajber, <a href="https://shop.tlon.it/prodotto/l-amore-e-impossibile-dario-sztajnszrajber-copia/"><i>L’amore è impossibile</i></a> (2025)</li>
-   <li><span class="rif">Circ. 6</span>Élisabeth Badinter, <a href="https://shop.tlon.it/prodotto/lamore-in-piu-storia-dellamore-materno-elisabeth-badinter/"><i>L’amore in più</i></a> (2024)</li>
-   <li><span class="rif">Avv. 4</span>Eleonora Marocchini e Federico Dibennardo, <a href="https://shop.tlon.it/prodotto/la-psicologia-e-politica-la-scienza-psicologica-tra-potere-cura-e-giustizia-sociale-eleonora-marocchini-federico-dibennardo/"><i>La psicologia è politica</i></a> (2026)</li>
-   <li><span class="rif">Avv. 4</span>Giulia Bergamaschi, <a href="https://shop.tlon.it/prodotto/la-terapia-non-ci-salvera-nuove-pratiche-di-vicinanza-oltre-la-vita-psicologizzata/"><i>La terapia non ci salverà</i></a> (2026)</li>
-   <li><span class="rif">Avv. 6</span>Gabriele Oettingen, <a href="https://shop.tlon.it/prodotto/io-non-penso-positivo-come-realizzare-i-tuoi-desideri-gabriele-oettingen/"><i>Io non penso positivo</i></a> (2017)</li>
-   <li><span class="rif">Avv. 6</span>Laurent de Sutter, <a href="https://shop.tlon.it/prodotto/per-farla-finita-con-se-stessi-laurent-de-sutter/"><i>Per farla finita con sé stessi</i></a> (2022)</li>
-   <li><span class="rif">Moduli · Premessa</span>Maura Gancitano e Andrea Colamedici, <a href="https://shop.tlon.it/prodotto/la-societa-della-performance-maura-gancitano-andrea-colamedici/"><i>La società della performance</i></a> (2018)</li>
+   <li><span class="rif">Circ. 1</span>Alessia Dulbecco, <a href="https://shop.tlon.it/prodotto/si-e-sempre-fatto-cosi-spunti-per-una-pedagogia-di-genere-alessia-dulbecco/"><i>Si è sempre fatto così</i></a> (2023)<span class="materia">in materia di domande ricorrenti</span></li>
+   <li><span class="rif">Circ. 3, 4 e 7 · Avv. 3</span>Helen Hester e Nick Srnicek, <a href="https://shop.tlon.it/prodotto/dopo-il-lavoro-helen-hester-nick-srnicek/"><i>Dopo il lavoro</i></a> (2024)<span class="materia">in materia di lavori veri, tempo libero, lavoro domestico, orario di lavoro</span></li>
+   <li><span class="rif">Circ. 5</span>Darío Sztajnszrajber, <a href="https://shop.tlon.it/prodotto/l-amore-e-impossibile-dario-sztajnszrajber-copia/"><i>L’amore è impossibile</i></a> (2025)<span class="materia">in materia di fidanzamento e matrimonio</span></li>
+   <li><span class="rif">Circ. 6</span>Élisabeth Badinter, <a href="https://shop.tlon.it/prodotto/lamore-in-piu-storia-dellamore-materno-elisabeth-badinter/"><i>L’amore in più</i></a> (2024)<span class="materia">in materia di figli</span></li>
+   <li><span class="rif">Avv. 4</span>Eleonora Marocchini e Federico Dibennardo, <a href="https://shop.tlon.it/prodotto/la-psicologia-e-politica-la-scienza-psicologica-tra-potere-cura-e-giustizia-sociale-eleonora-marocchini-federico-dibennardo/"><i>La psicologia è politica</i></a> (2026)<span class="materia">in materia di ansia e stanchezza</span></li>
+   <li><span class="rif">Avv. 4</span>Giulia Bergamaschi, <a href="https://shop.tlon.it/prodotto/la-terapia-non-ci-salvera-nuove-pratiche-di-vicinanza-oltre-la-vita-psicologizzata/"><i>La terapia non ci salverà</i></a> (2026)<span class="materia">in materia di ansia e stanchezza</span></li>
+   <li><span class="rif">Avv. 6</span>Gabriele Oettingen, <a href="https://shop.tlon.it/prodotto/io-non-penso-positivo-come-realizzare-i-tuoi-desideri-gabriele-oettingen/"><i>Io non penso positivo</i></a> (2017)<span class="materia">in materia di «se vuoi, puoi»</span></li>
+   <li><span class="rif">Avv. 6</span>Laurent de Sutter, <a href="https://shop.tlon.it/prodotto/per-farla-finita-con-se-stessi-laurent-de-sutter/"><i>Per farla finita con sé stessi</i></a> (2022)<span class="materia">in materia di «se vuoi, puoi»</span></li>
+   <li><span class="rif">Moduli · Premessa</span>Maura Gancitano e Andrea Colamedici, <a href="https://shop.tlon.it/prodotto/la-societa-della-performance-maura-gancitano-andrea-colamedici/"><i>La società della performance</i></a> (2018)<span class="materia">in materia di adempimenti</span></li>
   </ul>
  </div>
 </section>
@@ -556,7 +587,7 @@ footer a{color:var(--yellow);text-decoration:none}
 <section class="white" id="domande">
  <div class="wrap">
   <div class="head reveal">
-   <div><div class="label">08 · Precisazioni</div><h2>Prima di procedere.</h2></div>
+   <div><div class="label">09 · Precisazioni</div><h2>Prima di procedere.</h2></div>
    <p class="intro">La segreteria ha predisposto alcune precisazioni per chi desidera conoscere il funzionamento del documento.</p>
   </div>
   <div class="faq reveal">
