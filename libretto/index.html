@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Libretto delle giustificazioni per grandi · Stavolta firmi tu · Edizioni Tlon</title>
+<title>E il matrimonio? E la laurea? · Libretto delle giustificazioni per grandi · Edizioni Tlon</title>
 <meta name="description" content="E il matrimonio? E la laurea? E il lavoro? E un figlio? Diciotto giustificazioni, nove circolari e sette avvisi da staccare, per le occasioni in cui ti viene presentato il conto. Ricreazione, Edizioni Tlon, 10 euro.">
 <meta name="theme-color" content="#D91F29">
 <link rel="canonical" href="https://www.tlon.it/libretto/">
 <meta property="og:type" content="product">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Tlon">
-<meta property="og:title" content="Libretto delle giustificazioni per grandi · Stavolta firmi tu">
+<meta property="og:title" content="E il matrimonio? E la laurea? E il lavoro? E un figlio? · Libretto delle giustificazioni per grandi">
 <meta property="og:description" content="Diciotto giustificazioni, nove circolari e sette avvisi da staccare. Per le occasioni in cui ti viene presentato il conto.">
 <meta property="og:url" content="https://www.tlon.it/libretto/">
 <meta property="og:image" content="https://www.tlon.it/libretto/img/og.jpg">
@@ -63,10 +63,11 @@ button,input,textarea{font:inherit;color:inherit}
 .hero::after{content:"";position:absolute;inset:19px;border:1px solid #ffffff30;pointer-events:none}
 .hero-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:clamp(36px,5vw,72px);align-items:center;position:relative;z-index:1}
 .hero .label{color:#FFE7A8}
-h1{font:700 clamp(54px,8.4vw,118px)/.86 var(--cond);letter-spacing:-.035em;text-transform:uppercase;margin:20px 0 26px}
-h1 span{display:block;color:var(--yellow)}
-.questions{font:600 clamp(20px,2.2vw,26px)/1.25 var(--cond);text-transform:uppercase;color:var(--yellow);margin:0 0 8px;letter-spacing:.01em}
-.answer{font:700 clamp(20px,2.2vw,26px)/1.25 var(--cond);text-transform:uppercase;margin:0 0 26px}
+h1{font:700 clamp(30px,5.6vw,84px)/.9 var(--cond);letter-spacing:-.03em;text-transform:uppercase;margin:20px 0 26px}
+h1 .q{display:block;white-space:nowrap}
+h1 .q:nth-child(even){color:var(--yellow)}
+.answer{font:700 clamp(20px,2.2vw,28px)/1.25 var(--cond);text-transform:uppercase;margin:0 0 26px}
+.answer span{display:block;color:var(--yellow)}
 .hero-meta{font:400 12px/1.9 var(--mono);color:#FFE3DA;letter-spacing:.06em}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:14px 22px;font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s}
@@ -269,6 +270,7 @@ footer a{color:var(--yellow);text-decoration:none}
 @media (max-width:900px){
  .hero-grid,.head,.split,.albo,.gift,.buy-grid{grid-template-columns:1fr}
  .cover-wrap{max-width:620px}
+ h1{font-size:min(calc((100vw - 40px)/8),76px)}
  .steps{grid-template-columns:1fr 1fr}
  .step:nth-child(n){border-left:0;padding-left:0;border-top:1px solid var(--line)}
  .step:nth-child(-n+2){border-top:0}
@@ -317,9 +319,8 @@ footer a{color:var(--yellow);text-decoration:none}
  <div class="wrap hero-grid">
   <div>
    <div class="label">Prot. n. 001 · Classe: adulta · Sezione: da compilare</div>
-   <h1>Stavolta <span>firmi tu.</span></h1>
-   <p class="questions">E il matrimonio? E la laurea?<br>E il lavoro? E un figlio?</p>
-   <p class="answer">Ora hai la risposta pronta.</p>
+   <h1><span class="q">E il matrimonio?</span> <span class="q">E la laurea?</span> <span class="q">E il lavoro?</span> <span class="q">E un figlio?</span></h1>
+   <p class="answer">Ora hai la risposta pronta. <span>Stavolta firmi tu.</span></p>
    <p class="hero-meta">18 giustificazioni · 9 circolari · 7 avvisi<br>34 fogli da staccare · formato 17 × 12 cm · € 10,00</p>
    <div class="actions">
     <a class="btn btn-yellow" href="#modulo">Compila una giustificazione</a>
