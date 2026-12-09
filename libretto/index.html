@@ -120,6 +120,7 @@ h2{font:700 clamp(38px,5.4vw,72px)/.92 var(--cond);letter-spacing:-.03em;text-tr
 .perche{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,5vw,80px);align-items:start}
 .perche .label{color:var(--red)}
 .perche-testo p{font-size:clamp(20px,1.9vw,24px);line-height:1.5;margin:0 0 20px;color:#2A2724;max-width:680px}
+.perche-testo strong{font-weight:700;color:var(--ink)}
 .perche-testo .perche-chiusa{font:700 clamp(24px,2.6vw,34px)/1.2 var(--cond);color:var(--ink);border-top:1.5px solid var(--ink);padding-top:22px;margin-top:30px}
 .fonti .materia{display:block;font:400 13px/1.4 var(--mono);color:var(--muted);margin-top:3px}
 
@@ -719,7 +720,7 @@ function scegli(id,storia){
  $("timbro-giro").textContent=E.timbro+" · SEGRETERIA ·";
  const t=$("ticker");t.innerHTML="";[0,1].forEach(()=>E.ticker.forEach(x=>t.append(el("span",null,x))));
  /* perché */
- const p=$("perche-testo");p.innerHTML="";E.perche.forEach(x=>p.append(el("p",null,x)));p.append(el("p","perche-chiusa",E.chiusa));
+ const p=$("perche-testo");p.innerHTML="";E.perche.forEach(x=>{const q=el("p");q.innerHTML=x;p.append(q)});p.append(el("p","perche-chiusa",E.chiusa));
  /* prima pagina */
  const pag=Object.fromEntries(E.pagine.map(x=>[x.id,x]));
  $("prima-img").src=pag.modulistica.src;$("prima-h").textContent=E.prima_h;$("prima-p").innerHTML=E.prima_p.map(x=>"<p>"+x+"</p>").join("");
