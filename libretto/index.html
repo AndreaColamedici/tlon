@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-ed="famiglia">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>E il matrimonio? E la laurea? · Libretto delle giustificazioni per grandi · Edizioni Tlon</title>
-<meta name="description" content="E il matrimonio? E la laurea? E il lavoro? E un figlio? Diciotto giustificazioni, nove circolari e sette avvisi da staccare, per le occasioni in cui ti viene presentato il conto. Ricreazione, Edizioni Tlon, 10 euro.">
+<title>Libretto delle giustificazioni per grandi · Famiglia, Lavoro, Coppia · Edizioni Tlon</title>
+<meta name="description" content="Tre libretti come quello di scuola: Famiglia, Lavoro, Coppia. In ognuno dodici giustificazioni da compilare, firmare e strappare, dodici circolari e dodici avvisi da appendere. Ricreazione, Edizioni Tlon, 10 euro.">
 <meta name="theme-color" content="#D91F29">
 <link rel="canonical" href="https://www.tlon.it/libretto/">
-<meta property="og:type" content="product">
+<meta property="og:type" content="product.group">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Tlon">
-<meta property="og:title" content="E il matrimonio? E la laurea? E il lavoro? E un figlio? · Libretto delle giustificazioni per grandi">
-<meta property="og:description" content="Diciotto giustificazioni, nove circolari e sette avvisi da staccare. Per le occasioni in cui ti viene presentato il conto.">
+<meta property="og:title" content="Libretto delle giustificazioni per grandi · Famiglia, Lavoro, Coppia">
+<meta property="og:description" content="E il matrimonio? È urgente? Che hai? Tre libretti come quello di scuola, con le risposte già scritte: da compilare, firmare, strappare e consegnare.">
 <meta property="og:url" content="https://www.tlon.it/libretto/">
 <meta property="og:image" content="https://www.tlon.it/libretto/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,8 +21,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="fonts/IBMPlexSansCond-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var e=new URLSearchParams(location.search).get("edizione");if(e==="lavoro"||e==="coppia")document.documentElement.dataset.ed=e})()</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Book","name":"Libretto delle giustificazioni per grandi","isbn":"9791255542087","bookFormat":"https://schema.org/Paperback","numberOfPages":80,"inLanguage":"it","image":"https://www.tlon.it/libretto/img/copertina.webp","publisher":{"@type":"Organization","name":"Edizioni Tlon"},"offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}}
+{"@context":"https://schema.org","@graph":[{"@type":"Book","name":"Libretto delle giustificazioni per grandi. Famiglia","isbn":"9791255542087","bookFormat":"https://schema.org/Paperback","numberOfPages":80,"inLanguage":"it","image":"https://www.tlon.it/libretto/img/famiglia/copertina.webp","url":"https://www.tlon.it/libretto/?edizione=famiglia","publisher":{"@type":"Organization","name":"Edizioni Tlon"},"offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}},{"@type":"Book","name":"Libretto delle giustificazioni per grandi. Lavoro","isbn":"9791255542094","bookFormat":"https://schema.org/Paperback","numberOfPages":80,"inLanguage":"it","image":"https://www.tlon.it/libretto/img/lavoro/copertina.webp","url":"https://www.tlon.it/libretto/?edizione=lavoro","publisher":{"@type":"Organization","name":"Edizioni Tlon"},"offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}},{"@type":"Book","name":"Libretto delle giustificazioni per grandi. Coppia","isbn":"9791255542100","bookFormat":"https://schema.org/Paperback","numberOfPages":80,"inLanguage":"it","image":"https://www.tlon.it/libretto/img/coppia/copertina.webp","url":"https://www.tlon.it/libretto/?edizione=coppia","publisher":{"@type":"Organization","name":"Edizioni Tlon"},"offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}}]}
 </script>
 <style>
 @font-face{font-family:"Plex Cond";src:url(fonts/IBMPlexSansCond-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -62,14 +63,14 @@ button,input,textarea{font:inherit;color:inherit}
 .hero::before{content:"";position:absolute;inset:14px;border:1px solid #ffffff60;pointer-events:none}
 .hero::after{content:"";position:absolute;inset:19px;border:1px solid #ffffff30;pointer-events:none}
 .hero-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:clamp(36px,5vw,72px);align-items:center;position:relative;z-index:1}
-.hero .label{color:#FFE7A8}
-h1{font:700 clamp(30px,5.6vw,84px)/.9 var(--cond);letter-spacing:-.03em;text-transform:uppercase;margin:20px 0 26px}
+.hero .label{color:#FFE9A6}
+h1{--k:1;font:700 calc(clamp(30px,5.6vw,84px)*var(--k))/.9 var(--cond);letter-spacing:-.03em;text-transform:uppercase;margin:20px 0 26px}
 h1 .q{display:block;white-space:nowrap}
 h1 .q:nth-child(even){color:var(--yellow)}
 .answer{font:700 clamp(20px,2.2vw,28px)/1.25 var(--cond);text-transform:uppercase;margin:0 0 26px}
-.answer span{display:block;color:var(--yellow)}
-.hero-lead{font:400 clamp(18px,1.6vw,21px)/1.45 var(--cond);color:#FFF1EC;max-width:520px;margin:0 0 18px}
-.hero-meta{font:400 12px/1.9 var(--mono);color:#FFE3DA;letter-spacing:.06em}
+.answer span{display:block;color:var(--yellow)}.answer span.bianco{color:#fff}
+.hero-lead{font:400 clamp(18px,1.6vw,21px)/1.45 var(--cond);color:#ffffffe6;max-width:520px;margin:0 0 18px}
+.hero-meta{font:400 12px/1.9 var(--mono);color:#ffffffcc;letter-spacing:.06em}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:14px 22px;font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s}
 .btn:hover{transform:translate(-2px,-2px)}
@@ -82,15 +83,19 @@ h1 .q:nth-child(even){color:var(--yellow)}
 .btn-line{border-color:var(--ink);background:transparent}
 .btn-line:hover{background:var(--ink);color:#fff}
 
-.cover-wrap{position:relative;perspective:1400px}
-.cover{position:relative;transform:rotate(-3deg) rotateX(4deg);transform-origin:center;box-shadow:0 2px 0 #ffffff40 inset,0 30px 60px -10px #5c060cb0,0 8px 18px #5c060c60;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffffff1c 0%,#ffffff00 38%,#00000012 100%);pointer-events:none}
-.cover-wrap:hover .cover{transform:rotate(-1deg) rotateX(0)}
+.cover-wrap{position:relative;perspective:1400px;padding:0 44px 44px 0}
+.cover{all:unset;display:block;position:relative;cursor:pointer;box-shadow:0 2px 0 #ffffff40 inset,0 30px 60px -10px #00000070,0 8px 18px #00000040;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s}
 .cover img{width:100%;height:auto;aspect-ratio:170/120}
-.cover-back{position:absolute;inset:0;background:var(--red-deep);transform:rotate(2deg) translate(14px,10px);box-shadow:0 20px 40px -12px #5c060c90;z-index:-1}
-.stamp{position:absolute;width:clamp(104px,12vw,140px);aspect-ratio:1;right:-14px;bottom:-34px;transform:rotate(-14deg);color:var(--ink);background:var(--yellow);border-radius:50%;box-shadow:0 10px 24px #5c060c70;z-index:2}
+.cover[data-pos="0"]{z-index:3;transform:rotate(-3deg);cursor:default}
+.cover[data-pos="1"],.cover[data-pos="2"]{position:absolute;inset:0 44px 44px 0}
+.cover[data-pos="1"]{z-index:2;transform:translate(22px,20px) rotate(1.5deg)}
+.cover[data-pos="2"]{z-index:1;transform:translate(44px,42px) rotate(5deg)}
+.cover[data-pos="1"]:hover,.cover[data-pos="1"]:focus-visible{transform:translate(30px,30px) rotate(3deg)}
+.cover[data-pos="2"]:hover,.cover[data-pos="2"]:focus-visible{transform:translate(54px,54px) rotate(7deg)}
+.cover:not([data-pos]){position:absolute;inset:0 44px 44px 0}.cover:not([data-pos]):last-of-type{position:relative;inset:auto;transform:rotate(-3deg)}
+.stamp{position:absolute;width:clamp(96px,11vw,128px);aspect-ratio:1;left:-30px;bottom:-30px;pointer-events:none;z-index:4;transform:rotate(-14deg);color:var(--ink);background:var(--yellow);border-radius:50%;box-shadow:0 10px 24px #00000050;z-index:4}
 .stamp svg{width:100%;height:100%}
-.caption{font:400 11px/1.5 var(--mono);color:#FFE3DA;margin-top:46px;letter-spacing:.04em;max-width:calc(100% - 170px)}
+.caption{font:400 11px/1.5 var(--mono);color:#ffffffcc;margin-top:46px;letter-spacing:.04em;max-width:calc(100% - 170px)}
 
 /* nastro */
 .ticker{background:var(--yellow);overflow:hidden;border-block:1.5px solid var(--ink)}
@@ -256,13 +261,13 @@ details p{margin:0 0 22px;max-width:780px;font-size:19px;color:#45413B}
 .buy{background:var(--red);color:#fff;position:relative}
 .buy::before{content:"";position:absolute;inset:14px;border:1px solid #ffffff60;pointer-events:none}
 .buy-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(32px,5vw,72px);align-items:start;position:relative}
-.buy .label{color:#FFE7A8}
+.buy .label{color:#FFE9A6}
 .buy h2{color:#fff}
-.buy .intro{color:#FFEDE6}
+.buy .intro{color:#ffffffe0}
 .prezzo{font:700 clamp(56px,7vw,88px)/1 var(--mono);color:var(--yellow);letter-spacing:-.04em}
 .scheda{border-top:1px solid #ffffff70;margin-top:22px}
 .scheda div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff40;font-size:17px}
-.scheda dt,.scheda .k{font:400 11px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#FFE3DA}
+.scheda dt,.scheda .k{font:400 11px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#ffffffcc}
 .dove{background:var(--sheet);color:var(--ink);padding:26px 26px 22px;box-shadow:10px 10px 0 var(--red-deep);transform:rotate(.6deg)}
 .dove .label{color:var(--red)}
 .dove h3{font:700 28px/1.05 var(--cond);text-transform:uppercase;margin:12px 0 10px}
@@ -279,7 +284,7 @@ footer a{color:var(--yellow);text-decoration:none}
 @media (max-width:900px){
  .hero-grid,.head,.split,.albo,.gift,.buy-grid,.perche{grid-template-columns:1fr}
  .cover-wrap{max-width:620px}
- h1{font-size:min(calc((100vw - 40px)/8),76px)}
+ h1{font-size:calc(min(calc((100vw - 40px)/8),76px)*var(--k))}
  .steps{grid-template-columns:1fr 1fr}
  .step:nth-child(n){border-left:0;padding-left:0;border-top:1px solid var(--line)}
  .step:nth-child(-n+2){border-top:0}
@@ -307,83 +312,126 @@ footer a{color:var(--yellow);text-decoration:none}
  .step:first-child{border-top:0}
  .pagine{grid-template-columns:1fr}.pagine .wide{grid-column:auto}
  .per{grid-template-columns:1fr}
- .stamp{right:-6px}
+ .stamp{left:-8px}
  .affisso{min-height:0}
 }
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .reveal{opacity:1;transform:none}
 }
+
+/* edizioni */
+:root[data-ed=lavoro]{--red:#1B458F;--red-deep:#12306A}
+:root[data-ed=coppia]{--red:#E4208A;--red-deep:#A8125F}
+.hero,.buy,.count strong,.tabs button,.btn-ink{transition:background-color .45s ease,color .45s ease,border-color .45s ease}
+.edbar{position:sticky;top:0;z-index:30;background:var(--ink);color:#EDE7DC;border-top:1px solid var(--line-dark)}
+.edbar .wrap{display:flex;align-items:center;gap:18px;min-height:48px}
+.edbar-k{font:400 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#A9A297}
+.edbar-tabs{display:flex;gap:0;align-self:stretch}
+.edbar-tabs button{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:0 18px;font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border-left:1px solid var(--line-dark);transition:background-color .25s}
+.edbar-tabs button:last-child{border-right:1px solid var(--line-dark)}
+.edbar-tabs button i{width:11px;height:11px;border-radius:50%;background:#D91F29;box-shadow:0 0 0 1.5px #ffffff90}
+.edbar-tabs button[data-ed=lavoro] i{background:#1B458F}.edbar-tabs button[data-ed=coppia] i{background:#E4208A}
+.edbar-tabs button:hover{background:#ffffff14}
+.edbar-tabs button[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
+.edbar-tabs button[aria-pressed=true] i{box-shadow:0 0 0 1.5px var(--ink)}
+.edbar-tabs button:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
+section[id],header{scroll-margin-top:48px}
+.schede{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.scheda-ed{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;min-height:300px;padding:26px 24px 22px;background:var(--c);color:#fff;position:relative;transition:transform .2s ease,box-shadow .2s ease}
+.scheda-ed::before{content:"";position:absolute;inset:8px;border:1px solid #ffffff55;pointer-events:none}
+.scheda-ed:hover,.scheda-ed:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.scheda-ed.on{box-shadow:6px 6px 0 var(--yellow),6px 6px 0 1.5px var(--ink)}
+.se-k{font:400 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ffffffcc}
+.se-n{font:700 clamp(38px,4.6vw,60px)/.9 var(--cond);letter-spacing:-.03em;text-transform:uppercase}
+.se-q{font:700 21px/1.2 var(--cond);color:var(--yellow);margin-top:6px}
+.se-t{font-size:18px;line-height:1.4;color:#ffffffe6}
+.se-a{margin-top:auto;padding-top:14px;font:700 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.scheda-ed.on .se-a{align-self:flex-start;background:var(--yellow);color:var(--ink);padding:8px 10px}
+.gift .sheet-img{transform:rotate(-1.2deg)}
+@media (max-width:900px){.schede{grid-template-columns:1fr}.scheda-ed{min-height:0}.cover-wrap{padding:0 30px 30px 0}.cover[data-pos="1"],.cover[data-pos="2"]{inset:0 30px 30px 0}.cover[data-pos="1"]{transform:translate(15px,14px) rotate(1.5deg)}.cover[data-pos="2"]{transform:translate(30px,28px) rotate(5deg)}}
+@media (max-width:640px){.edbar-k{display:none}.edbar .wrap{width:100%}.edbar-tabs{flex:1}.edbar-tabs button{flex:1;justify-content:center;padding:0 6px}.edbar-tabs button:first-child{border-left:0}.edbar-tabs button:last-child{border-right:0}}
 </style>
 </head>
 <body>
-<a class="skip" href="#fascicolo">Salta al contenuto</a>
+<a class="skip" href="#edizioni">Salta al contenuto</a>
 
 <div class="topbar"><div class="wrap">
  <span>Ricreazione · Edizioni Tlon</span>
- <nav aria-label="Sezioni"><a href="#perche">Perché</a><a href="#modulo">Compila</a><a href="#albo">Albo</a><a href="#pagine">Pagine</a><a href="#acquista">Dove comprarlo</a></nav>
+ <nav aria-label="Sezioni"><a href="#edizioni">Edizioni</a><a href="#perche">Perché</a><a href="#modulo">Compila</a><a href="#albo">Albo</a><a href="#pagine">Pagine</a><a href="#acquista">Dove comprarlo</a></nav>
+</div></div>
+
+<div class="edbar"><div class="wrap">
+ <span class="edbar-k">Edizione</span>
+ <div class="edbar-tabs" role="group" aria-label="Scegli l’edizione">
+  <button type="button" data-ed="famiglia" aria-pressed="true"><i></i>Famiglia</button>
+  <button type="button" data-ed="lavoro" aria-pressed="false"><i></i>Lavoro</button>
+  <button type="button" data-ed="coppia" aria-pressed="false"><i></i>Coppia</button>
+ </div>
 </div></div>
 
 <header class="hero">
  <div class="wrap hero-grid">
   <div>
-   <div class="label">Libretto delle giustificazioni per grandi · Edizioni Tlon</div>
-   <h1><span class="q">E il matrimonio?</span> <span class="q">E la laurea?</span> <span class="q">E il lavoro?</span> <span class="q">E un figlio?</span></h1>
-   <p class="answer">Ora hai la risposta pronta. <span>Stavolta firmi tu.</span></p>
-   <p class="hero-lead">Un libretto come quello di scuola, con 18 giustificazioni già scritte da compilare, firmare e consegnare a chi te le chiede, e 16 fogli da appendere per chi insiste.</p>
-   <p class="hero-meta">17 × 12 cm · 80 pagine · € 10,00</p>
+   <div class="label" id="h-label">Libretto delle giustificazioni per grandi · Edizione Famiglia</div>
+   <h1 id="h-h1"><span class="q">E il matrimonio?</span> <span class="q">E la laurea?</span> <span class="q">E il lavoro?</span> <span class="q">E un figlio?</span></h1>
+   <p class="answer"><span id="h-risposta" class="bianco">Ora hai la risposta pronta.</span> <span id="h-motto">Stavolta firmi tu.</span></p>
+   <p class="hero-lead" id="h-lead">Un libretto come quello di scuola, con 12 giustificazioni già scritte da compilare, firmare e consegnare a chi te le chiede, e 24 fogli da appendere per chi insiste.</p>
+   <p class="hero-meta">Tre edizioni · 17 × 12 cm · 80 pagine · € 10,00</p>
    <div class="actions">
     <a class="btn btn-yellow" href="#modulo">Compila una giustificazione</a>
-    <a class="btn btn-ghost" href="#acquista">Dove comprarlo</a>
+    <a class="btn btn-ghost" href="#edizioni">Guarda le tre edizioni</a>
    </div>
   </div>
-  <div class="cover-wrap">
-   <div class="cover-back" aria-hidden="true"></div>
-   <div class="cover"><img src="img/copertina.webp" width="1600" height="1129" alt="Copertina del Libretto delle giustificazioni per grandi: fondo rosso, titolo in bianco e giallo, «Stavolta firmi tu», caselle per fidanzamento, matrimonio, laurea, posto fisso, figli, casa di proprietà, e lo spazio riservato al bollo." fetchpriority="high"></div>
-   <div class="stamp" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="giro" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="100" r="54" fill="none" stroke="currentColor" stroke-width="1.5"/><text font-family="Plex Mono,monospace" font-weight="700" font-size="15.5" letter-spacing="2.2" fill="currentColor"><textPath href="#giro">FIRMA DEL GENITORE · SEGRETERIA ·</textPath></text><text x="100" y="94" text-anchor="middle" font-family="Plex Cond,sans-serif" font-weight="700" font-size="19" fill="currentColor">NON PIÙ</text><text x="100" y="116" text-anchor="middle" font-family="Plex Cond,sans-serif" font-weight="700" font-size="15" fill="currentColor">NECESSARIA</text></svg></div>
+  <div class="cover-wrap" id="covers">
+   <button type="button" class="cover" data-ed="coppia" aria-label="Passa all’edizione Coppia"><img src="img/coppia/copertina.webp" width="1600" height="1129" alt="Copertina dell’edizione Coppia: fondo magenta, «Stavolta firmate in due»."></button>
+   <button type="button" class="cover" data-ed="lavoro" aria-label="Passa all’edizione Lavoro"><img src="img/lavoro/copertina.webp" width="1600" height="1129" alt="Copertina dell’edizione Lavoro: fondo blu, «Stavolta firmi tu»."></button>
+   <button type="button" class="cover" data-ed="famiglia" aria-label="Edizione Famiglia"><img src="img/famiglia/copertina.webp" width="1600" height="1129" alt="Copertina dell’edizione Famiglia: fondo rosso, titolo in bianco e giallo, «Stavolta firmi tu»." fetchpriority="high"></button>
+   <div class="stamp" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#timbro"/></svg></div>
   </div>
  </div>
 </header>
 
-<div class="ticker" aria-hidden="true"><div class="ticker-track">
- <span>Il libretto è personale</span><span>Le giustificazioni si possono regalare</span><span>Il titolare firma per sé</span><span>Non sono ammesse cancellature</span><span>Le giustificazioni sono diciotto e non scadono</span><span>La segreteria non verifica i motivi</span>
- <span>Il libretto è personale</span><span>Le giustificazioni si possono regalare</span><span>Il titolare firma per sé</span><span>Non sono ammesse cancellature</span><span>Le giustificazioni sono diciotto e non scadono</span><span>La segreteria non verifica i motivi</span>
-</div></div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 
 <main>
+<section id="edizioni" class="white">
+ <div class="wrap">
+  <div class="head reveal">
+   <div><div class="label">01 · Le edizioni</div><h2>Tre libretti, tre uffici.</h2></div>
+   <p class="intro">Lo stesso libretto di scuola per i tre posti in cui da grandi ci si giustifica di più: a tavola con i parenti, in ufficio, in casa con l’altra persona. Scegline uno: la pagina cambia con lui.</p>
+  </div>
+  <div class="schede reveal" id="schede"></div>
+ </div>
+</section>
+
 <section id="perche">
  <div class="wrap perche">
   <div class="reveal">
-   <div class="label">01 · Perché</div>
-   <h2>Ogni anno, le stesse domande.</h2>
+   <div class="label">02 · Perché</div>
+   <h2>Perché un libretto.</h2>
   </div>
-  <div class="perche-testo reveal">
-   <p>A Natale, ai matrimoni, al pranzo della domenica, qualcuno chiede: e il matrimonio? E la laurea? E un lavoro vero? E un figlio? Sono domande fatte quasi sempre per affetto, e funzionano come un esame: misurano la tua vita su un elenco di tappe che nessuno ti ha chiesto di approvare.</p>
-   <p>Quell’elenco è stato scritto per un altro mondo. Chi lo usa ha comprato casa con altri prezzi e altri stipendi, e ha trovato il posto fisso quando c’era. Oggi le tappe dipendono da affitti, contratti e salari, cioè da condizioni che non decide chi viene interrogato. Così una difficoltà di tutti diventa, a tavola, una colpa tua.</p>
-   <p>Il libretto prende lo strumento con cui a scuola dovevamo giustificarci e lo mette in mano a te: la firma dei genitori è barrata, firmi tu. Dentro trovi le risposte già scritte, con un tono abbastanza serio da sembrare ufficiale e abbastanza buffo da far ridere anche chi ha chiesto.</p>
-   <p class="perche-chiusa">E vale una regola sopra tutte: la segreteria non verifica i motivi. Non devi a nessuno la spiegazione della tua vita.</p>
-  </div>
+  <div class="perche-testo reveal" id="perche-testo"></div>
  </div>
 </section>
 
 <section id="fascicolo" class="white">
  <div class="wrap">
   <div class="head reveal">
-   <div><div class="label">02 · Che cosa c’è dentro</div><h2>Tre tipi di fogli da staccare.</h2></div>
-   <p class="intro">Trentaquattro fogli in tutto. Ognuno ha una parte che si strappa e una matrice che resta nel libretto, come nei vecchi blocchetti delle ricevute.</p>
+   <div><div class="label">03 · Che cosa c’è dentro</div><h2>Tre tipi di fogli da staccare.</h2></div>
+   <p class="intro">Trentasei fogli in ogni libretto. Ognuno ha una parte che si strappa e una matrice che resta, come nei vecchi blocchetti delle ricevute.</p>
   </div>
   <div class="counts reveal">
-   <div class="count"><strong>18</strong><b>Giustificazioni</b><p>Si compilano, si firmano, si strappano e si consegnano.</p></div>
-   <div class="count"><strong>9</strong><b>Circolari</b><p>Si staccano e si affiggono. Chi legge firma sul retro.</p></div>
-   <div class="count"><strong>7</strong><b>Avvisi</b><p>Si staccano e si affiggono dove servono.</p></div>
+   <div class="count"><strong>12</strong><b>Giustificazioni</b><p>Si compilano, si firmano, si strappano e si consegnano.</p></div>
+   <div class="count"><strong>12</strong><b>Circolari</b><p>Si staccano e si affiggono. Chi legge firma sul retro.</p></div>
+   <div class="count"><strong>12</strong><b>Avvisi</b><p>Si staccano e si affiggono dove servono.</p></div>
   </div>
   <div class="split">
-   <div class="reveal"><img class="sheet-img" src="img/modulistica.webp" width="1400" height="991" loading="lazy" alt="Prima pagina del libretto, la modulistica: cognome e nome, data di nascita, classe ADULTA, sezione, rilascio. Tra le firme depositate, quelle del padre e della madre sono barrate; resta la firma del titolare."></div>
+   <div class="reveal"><img class="sheet-img" id="prima-img" src="img/famiglia/modulistica.webp" width="1400" height="988" loading="lazy" alt="Prima pagina del libretto, la modulistica, con le firme depositate."></div>
    <div class="copy reveal">
     <div class="label">La prima pagina</div>
-    <h3>La firma dei genitori non serve più.</h3>
-    <p>Si apre come il libretto di scuola: nome, data di nascita, classe, sezione. La classe è ADULTA, e la <s class="barrata">firma del padre</s> e la <s class="barrata">firma della madre</s> sono già barrate.</p>
-    <p>Resta solo la tua. Le giustificazioni valgono con quella.</p>
+    <h3 id="prima-h"></h3>
+    <div id="prima-p"></div>
    </div>
   </div>
  </div>
@@ -392,69 +440,28 @@ footer a{color:var(--yellow);text-decoration:none}
 <section id="modulo" class="dark">
  <div class="wrap">
   <div class="head reveal">
-   <div><div class="label">03 · Prova</div><h2>Compila una giustificazione.</h2></div>
-   <p class="intro">È la prima del libretto, con le stesse caselle. Scegli a chi è rivolta e che cosa non hai ancora fatto, poi firma e strappa: ottieni un testo da mandare a chi te l’ha chiesto. Il motivo vero lo scrivi a sinistra, sulla matrice, e resta a te.</p>
+   <div><div class="label">04 · Prova</div><h2>Compila una giustificazione.</h2></div>
+   <p class="intro">È un modulo vero del libretto, con le stesse caselle. Compila, firma e strappa: ottieni un testo da mandare a chi di dovere. Il motivo vero lo scrivi a sinistra, sulla matrice, e resta a te.</p>
   </div>
   <div class="desk">
    <form class="modulo" id="mod" novalidate>
     <aside class="matrice" aria-label="Matrice, resta al titolare">
-     <div class="sheet-head"><span>N. 001</span></div>
-     <small>Adempimento</small>
+     <div class="sheet-head"><span id="m-num"></span></div>
+     <small id="m-mat"></small>
      <label class="fld" for="effettivo">Motivo effettivo</label>
      <textarea id="effettivo" name="effettivo" placeholder="Resta qui."></textarea>
      <div class="esito"><b>Esito</b><span>☐ accolta</span><span>☐ respinta</span><span>☐ mai consegnata</span></div>
      <p class="note">matrice · resta al titolare.<br>Questa pagina non salva e non invia nulla.</p>
     </aside>
-    <div class="foglio">
-     <div class="sheet-head"><span>Giustificazione di mancato adempimento</span><span>N. 001</span></div>
-     <div class="row"><span class="k">Destinatario</span>
-      <label class="chk"><input type="checkbox" name="dest" value="mamma">mamma</label>
-      <label class="chk"><input type="checkbox" name="dest" value="papà">papà</label>
-      <label class="chk"><input type="checkbox" name="dest" value="nonni">nonni</label>
-      <label class="chk"><input type="checkbox" name="dest" value="zii">zii</label>
-      <label class="chk"><input type="checkbox" name="dest" value="cugini">cugini</label>
-      <label class="chk"><input type="checkbox" name="dest" value="altro" data-altro="destAltro">altro</label>
-      <input class="line-in" id="destAltro" name="destAltro" aria-label="Altro destinatario" placeholder="…">
-     </div>
-     <div class="row"><label class="k" for="nome">Il/La sottoscritto/a</label><input class="line-in" id="nome" name="nome" autocomplete="name"></div>
-     <div class="row"><span class="k" style="min-width:100%">interrogato/a, dichiara di non avere ancora adempiuto a</span>
-      <label class="chk"><input type="checkbox" name="adem" value="fidanzamento">fidanzamento</label>
-      <label class="chk"><input type="checkbox" name="adem" value="matrimonio">matrimonio</label>
-      <label class="chk"><input type="checkbox" name="adem" value="laurea">laurea</label>
-      <label class="chk"><input type="checkbox" name="adem" value="posto fisso">posto fisso</label>
-      <label class="chk"><input type="checkbox" name="adem" value="figli">figli</label>
-      <label class="chk"><input type="checkbox" name="adem" value="casa di proprietà">casa di proprietà</label>
-      <label class="chk"><input type="checkbox" name="adem" value="altro" data-altro="ademAltro">altro</label>
-      <input class="line-in" id="ademAltro" name="ademAltro" aria-label="Altro adempimento" placeholder="…">
-     </div>
-     <div class="row"><span class="k">per</span>
-      <label class="chk"><input type="checkbox" name="per" value="forza maggiore">forza maggiore</label>
-      <label class="chk"><input type="checkbox" name="per" value="motivi di lavoro">motivi di lavoro</label>
-      <label class="chk"><input type="checkbox" name="per" value="motivi personali">motivi personali</label>
-      <label class="chk"><input type="checkbox" name="per" value="altro" data-altro="perAltro">altro</label>
-      <input class="line-in" id="perAltro" name="perAltro" aria-label="Altro motivo dichiarato" placeholder="…">
-     </div>
-     <div class="row"><span class="k">Adempimento previsto</span>
-      <label class="chk"><input type="radio" name="prev" value="entro l’anno">entro l’anno</label>
-      <label class="chk"><input type="radio" name="prev" value="a data da destinarsi">a data da destinarsi</label>
-      <label class="chk"><input type="radio" name="prev" value="non previsto">non previsto</label>
-     </div>
-     <div class="row"><span class="k">Si richiede</span>
-      <label class="chk"><input type="checkbox" name="rich" value="un contributo alle spese">un contributo alle spese</label>
-      <label class="chk"><input type="checkbox" name="rich" value="sei mesi senza domande">sei mesi senza domande</label>
-      <label class="chk"><input type="checkbox" name="rich" value="di passare al dolce">di passare al dolce</label>
-     </div>
-     <div class="row"><label class="k" for="firma">Firma del titolare</label><input class="line-in firma-in" id="firma" name="firma"></div>
-     <p class="avvertenza">Avvertenza n. 1 · Il libretto è personale. Le giustificazioni si possono regalare.</p>
-    </div>
+    <div class="foglio" id="foglio"></div>
     <div class="consegna" id="consegna" tabindex="-1">
-    <div class="label">Pronta da consegnare · se vuoi</div>
-    <h3>Ecco la tua giustificazione.</h3>
-    <pre id="testo"></pre>
-    <div class="actions" style="margin-top:0">
-     <button class="btn btn-ink" id="copia" type="button">Copia il testo</button>
-     <button class="btn btn-line" id="condividi" type="button" hidden>Consegna</button>
-    </div>
+     <div class="label">Pronta da consegnare · se vuoi</div>
+     <h3>Ecco la tua giustificazione.</h3>
+     <pre id="testo"></pre>
+     <div class="actions" style="margin-top:0">
+      <button class="btn btn-ink" id="copia" type="button">Copia il testo</button>
+      <button class="btn btn-line" id="condividi" type="button" hidden>Consegna</button>
+     </div>
     </div>
    </form>
    <div class="desk-actions">
@@ -469,14 +476,14 @@ footer a{color:var(--yellow);text-decoration:none}
 <section id="albo">
  <div class="wrap">
   <div class="head reveal">
-   <div><div class="label">04 · Circolari e avvisi</div><h2>Fogli da appendere per chi insiste.</h2></div>
-   <p class="intro">Oltre alle giustificazioni, il libretto ha nove circolari e sette avvisi: si staccano e si appendono dove servono, e chi li legge firma sul retro. Qui li trovi tutti, con il testo del libretto.</p>
+   <div><div class="label">05 · Circolari e avvisi</div><h2>Fogli da appendere per chi insiste.</h2></div>
+   <p class="intro">Ogni libretto ha dodici circolari e dodici avvisi: si staccano e si appendono dove servono, e chi li legge firma sul retro. Qui ne trovi la metà, con il testo stampato.</p>
   </div>
   <div class="albo">
    <div>
     <div class="tabs" role="tablist" aria-label="Tipo di affissione">
-     <button role="tab" id="t-c" aria-selected="true" aria-controls="elenco" data-tipo="c">9 circolari</button>
-     <button role="tab" id="t-a" aria-selected="false" aria-controls="elenco" data-tipo="a" tabindex="-1">7 avvisi</button>
+     <button role="tab" id="t-c" aria-selected="true" aria-controls="elenco" data-tipo="c">Circolari</button>
+     <button role="tab" id="t-a" aria-selected="false" aria-controls="elenco" data-tipo="a" tabindex="-1">Avvisi</button>
     </div>
     <ul class="elenco" id="elenco" role="tabpanel" aria-labelledby="t-c"></ul>
    </div>
@@ -495,57 +502,31 @@ footer a{color:var(--yellow);text-decoration:none}
 <section class="white" id="istruzioni">
  <div class="wrap">
   <div class="head reveal">
-   <div><div class="label">05 · Regole</div><h2>Le regole del libretto.</h2></div>
-   <p class="intro">Sono stampate nelle prime pagine. I fogli non sono perforati: si piegano lungo la linea tratteggiata e si strappano a mano.</p>
+   <div><div class="label">06 · Regole</div><h2>Le regole del libretto.</h2></div>
+   <p class="intro">Sono stampate nelle prime pagine e cambiano da un’edizione all’altra. I fogli non sono perforati: si piegano lungo la linea tratteggiata e si strappano a mano.</p>
   </div>
-  <div class="regolamento reveal" aria-label="Regolamento" style="margin-top:0">
-   <div class="art"><b>Art. 1</b><p>Il libretto è personale. Le giustificazioni si possono regalare.</p></div>
-   <div class="art"><b>Art. 2</b><p>Il titolare firma per sé.</p></div>
-   <div class="art"><b>Art. 3</b><p>Ogni giustificazione ha una matrice. La matrice resta al titolare.</p></div>
-   <div class="art"><b>Art. 4</b><p>Il motivo dichiarato va sul foglio. Il motivo effettivo va sulla matrice. I due motivi possono coincidere.</p></div>
-   <div class="art"><b>Art. 5</b><p>Il destinatario può rispondere sul retro. Decorsi inutilmente trenta giorni, la giustificazione si intende accolta.</p></div>
-   <div class="art"><b>Art. 6</b><p>Non sono ammesse cancellature.</p></div>
-   <div class="art"><b>Art. 7</b><p>Le giustificazioni sono diciotto e non scadono.</p></div>
-   <div class="art"><b>Art. 8</b><p>Circolari e avvisi si staccano e si affiggono. Chi legge firma sul retro per presa visione.</p></div>
-   <div class="art"><b>Art. 9</b><p>La segreteria non verifica i motivi.</p></div>
-  </div>
+  <div class="regolamento reveal" id="regolamento" aria-label="Regolamento" style="margin-top:0"></div>
  </div>
 </section>
 
 <section id="pagine">
  <div class="wrap">
   <div class="head reveal">
-   <div><div class="label">06 · Le pagine</div><h2>Com’è fatto.</h2></div>
-   <p class="intro">La copertina e alcune pagine interne, prese dal file di stampa. Tocca una pagina per ingrandirla.</p>
+   <div><div class="label">07 · Le pagine</div><h2>Com’è fatto.</h2></div>
+   <p class="intro">La quarta di copertina e alcune pagine interne, prese dal file di stampa. Tocca una pagina per ingrandirla.</p>
   </div>
-  <div class="pagine reveal">
-   <button type="button" class="wide" data-src="img/stesa.webp" data-cap="Copertina stesa: quarta, dorso, prima"><figure><img src="img/stesa.webp" width="2000" height="707" loading="lazy" alt="Copertina stesa del libretto: a sinistra la quarta con «E il matrimonio? E la laurea? E il lavoro? E un figlio? Ora hai la risposta pronta», il fac-simile della giustificazione n. 001 e il codice a barre; a destra la prima."><figcaption>Copertina stesa · quarta e prima</figcaption></figure></button>
-   <button type="button" data-src="img/premessa.webp" data-cap="Premessa, prot. n. 001"><figure><img src="img/premessa.webp" width="1400" height="991" loading="lazy" alt="Pagina della premessa: visto, considerato, dispone. Articolo unico."><figcaption>Premessa · prot. n. 001</figcaption></figure></button>
-   <button type="button" data-src="img/regolamento.webp" data-cap="Regolamento"><figure><img src="img/regolamento.webp" width="1400" height="991" loading="lazy" alt="Pagina del regolamento, nove articoli."><figcaption>Regolamento · nove articoli</figcaption></figure></button>
-   <button type="button" data-src="img/contenuto.webp" data-cap="Contenuto del libretto"><figure><img src="img/contenuto.webp" width="1400" height="991" loading="lazy" alt="Pagina del contenuto: diciotto giustificazioni, nove circolari, sette avvisi, con i loro oggetti."><figcaption>Contenuto · 34 fogli da staccare</figcaption></figure></button>
-   <button type="button" data-src="img/giustificazione-001.webp" data-cap="Giustificazione di mancato adempimento n. 001, con la matrice a sinistra"><figure><img src="img/giustificazione-001.webp" width="1400" height="991" loading="lazy" alt="Giustificazione di mancato adempimento n. 001: a sinistra la matrice, a destra il foglio con le caselle, separati dalla linea tratteggiata."><figcaption>Giustificazione n. 001 · fronte</figcaption></figure></button>
-   <button type="button" data-src="img/retro-001.webp" data-cap="Retro della giustificazione n. 001, riservato al destinatario"><figure><img src="img/retro-001.webp" width="1400" height="991" loading="lazy" alt="Retro riservato al destinatario: prende atto, accoglie, ne riparlerà più avanti, non accoglie, richiede un colloquio, avrebbe fatto lo stesso, chiedeva per affetto, ne riferirà agli altri parenti."><figcaption>Giustificazione n. 001 · retro, risponde il destinatario</figcaption></figure></button>
-   <button type="button" data-src="img/avviso-1.webp" data-cap="Avviso n. 1, paragoni"><figure><img src="img/avviso-1.webp" width="1400" height="991" loading="lazy" alt="Avviso n. 1: «I paragoni con cugini, fratelli e figli di amici non sono ammessi. Il cugino sistemato non fa testo.»"><figcaption>Avviso n. 1 · paragoni</figcaption></figure></button>
-  </div>
+  <div class="pagine reveal" id="pagine-griglia"></div>
  </div>
 </section>
 
 <section class="white" id="regalo">
  <div class="wrap gift">
-  <div class="foto reveal">
-   <figure><img src="img/foto-scrivania.webp" width="720" height="493" loading="lazy" alt="Ambientazione illustrativa: il libretto su una scrivania di legno accanto a un timbro."></figure>
-   <figure class="seconda"><img src="img/foto-pranzo.webp" width="724" height="493" loading="lazy" alt="Ambientazione illustrativa: il libretto su una tovaglia, a fine pranzo."></figure>
-   <figcaption>Ambientazioni illustrative con la copertina vera applicata; non sono fotografie della copia stampata.</figcaption>
-  </div>
+  <div class="reveal"><img class="sheet-img" id="regalo-img" src="img/famiglia/quarta.webp" width="1400" height="988" loading="lazy" alt="Quarta di copertina."></div>
   <div class="copy reveal">
-   <div class="label">07 · Da regalare</div>
-   <h3>Un regalo per chi se lo sente chiedere ogni anno.</h3>
-   <p>Il regolamento lo dice all’articolo 1: il libretto è personale, le giustificazioni si possono regalare. Sta in una busta, arriva a tavola prima del dolce, e a firmarlo è chi lo riceve.</p>
-   <div class="per">
-    <div>a chi non vuole sposarsi</div><div>a chi non vuole figli</div>
-    <div>a chi non ha il posto fisso</div><div>a chi è stanco dei paragoni</div>
-    <div>a chi fa un lavoro che i parenti non sanno spiegare ai vicini</div><div>a chi sparecchia sempre</div>
-   </div>
+   <div class="label">08 · Da regalare</div>
+   <h3 id="regalo-h"></h3>
+   <p id="regalo-p"></p>
+   <div class="per" id="regalo-per"></div>
   </div>
  </div>
 </section>
@@ -553,36 +534,19 @@ footer a{color:var(--yellow);text-decoration:none}
 <section id="fonti">
  <div class="wrap">
   <div class="head reveal">
-   <div><div class="label">08 · Da dove viene</div><h2>I libri dietro le risposte.</h2></div>
+   <div><div class="label">09 · Da dove viene</div><h2>I libri dietro le risposte.</h2></div>
    <p class="intro">Circolari e avvisi si appoggiano a libri pubblicati da Edizioni Tlon. Se una risposta ti convince, qui trovi da dove viene.</p>
   </div>
-  <ul class="fonti reveal">
-   <li><span class="rif">Circ. 1</span>Alessia Dulbecco, <a href="https://shop.tlon.it/prodotto/si-e-sempre-fatto-cosi-spunti-per-una-pedagogia-di-genere-alessia-dulbecco/"><i>Si è sempre fatto così</i></a> (2023)<span class="materia">in materia di domande ricorrenti</span></li>
-   <li><span class="rif">Circ. 3, 4 e 7 · Avv. 3</span>Helen Hester e Nick Srnicek, <a href="https://shop.tlon.it/prodotto/dopo-il-lavoro-helen-hester-nick-srnicek/"><i>Dopo il lavoro</i></a> (2024)<span class="materia">in materia di lavori veri, tempo libero, lavoro domestico, orario di lavoro</span></li>
-   <li><span class="rif">Circ. 5</span>Darío Sztajnszrajber, <a href="https://shop.tlon.it/prodotto/l-amore-e-impossibile-dario-sztajnszrajber-copia/"><i>L’amore è impossibile</i></a> (2025)<span class="materia">in materia di fidanzamento e matrimonio</span></li>
-   <li><span class="rif">Circ. 6</span>Élisabeth Badinter, <a href="https://shop.tlon.it/prodotto/lamore-in-piu-storia-dellamore-materno-elisabeth-badinter/"><i>L’amore in più</i></a> (2024)<span class="materia">in materia di figli</span></li>
-   <li><span class="rif">Avv. 4</span>Eleonora Marocchini e Federico Dibennardo, <a href="https://shop.tlon.it/prodotto/la-psicologia-e-politica-la-scienza-psicologica-tra-potere-cura-e-giustizia-sociale-eleonora-marocchini-federico-dibennardo/"><i>La psicologia è politica</i></a> (2026)<span class="materia">in materia di ansia e stanchezza</span></li>
-   <li><span class="rif">Avv. 4</span>Giulia Bergamaschi, <a href="https://shop.tlon.it/prodotto/la-terapia-non-ci-salvera-nuove-pratiche-di-vicinanza-oltre-la-vita-psicologizzata/"><i>La terapia non ci salverà</i></a> (2026)<span class="materia">in materia di ansia e stanchezza</span></li>
-   <li><span class="rif">Avv. 6</span>Gabriele Oettingen, <a href="https://shop.tlon.it/prodotto/io-non-penso-positivo-come-realizzare-i-tuoi-desideri-gabriele-oettingen/"><i>Io non penso positivo</i></a> (2017)<span class="materia">in materia di «se vuoi, puoi»</span></li>
-   <li><span class="rif">Avv. 6</span>Laurent de Sutter, <a href="https://shop.tlon.it/prodotto/per-farla-finita-con-se-stessi-laurent-de-sutter/"><i>Per farla finita con sé stessi</i></a> (2022)<span class="materia">in materia di «se vuoi, puoi»</span></li>
-   <li><span class="rif">Moduli · Premessa</span>Maura Gancitano e Andrea Colamedici, <a href="https://shop.tlon.it/prodotto/la-societa-della-performance-maura-gancitano-andrea-colamedici/"><i>La società della performance</i></a> (2018)<span class="materia">in materia di adempimenti</span></li>
-  </ul>
+  <ul class="fonti reveal" id="fonti-lista"></ul>
  </div>
 </section>
 
 <section class="white" id="domande">
  <div class="wrap">
   <div class="head reveal">
-   <div><div class="label">09 · Domande</div><h2>Domande frequenti.</h2></div>
+   <div><div class="label">10 · Domande</div><h2>Domande frequenti.</h2></div>
   </div>
-  <div class="faq reveal">
-   <details><summary>Che cosa contiene il libretto?</summary><p>Trentaquattro fogli da staccare: diciotto giustificazioni, nove circolari e sette avvisi. Prima, la modulistica con le firme depositate, la premessa, il regolamento e il contenuto; dopo, il riepilogo delle giustificazioni, il registro delle affissioni e la richiesta di nuovo libretto. Ottanta facciate in tutto, copertina compresa.</p></details>
-   <details><summary>Che differenza c’è tra giustificazioni, circolari e avvisi?</summary><p>Le giustificazioni si compilano, si firmano, si strappano e si consegnano a una persona. Le circolari e gli avvisi si staccano e si affiggono: in cucina, sul frigorifero, in ufficio, dove serve. Ognuno ha una matrice che resta nel libretto, con la data, il luogo dell’affissione e l’esito: rispettato, ignorato, strappato.</p></details>
-   <details><summary>Quali giustificazioni ci sono?</summary><p>Mancato adempimento (tre), contestazione, dichiarazione sul lavoro svolto, assenza (tre), ritardo (due), uscita anticipata (due), esonero (tre), regalo (due), autocertificazione.</p></details>
-   <details><summary>Il destinatario può rispondere?</summary><p>Sì, sul retro, dove trova le sue caselle: prende atto, accoglie, ne riparlerà più avanti, non accoglie, richiede un colloquio, avrebbe fatto lo stesso, chiedeva per affetto, ne riferirà agli altri parenti. Decorsi inutilmente trenta giorni, la giustificazione si intende accolta.</p></details>
-   <details><summary>Si può scrivere sulla copertina?</summary><p>Sì. Il cartoncino è usomano, non patinato e non plastificato, proprio perché l’etichetta si scrive a penna e sullo spazio del bollo si timbra.</p></details>
-   <details><summary>E quando le giustificazioni finiscono?</summary><p>L’ultima pagina è la richiesta di nuovo libretto. La circolare n. 9 prevede anche l’alternativa: esaurito il libretto, il titolare può continuare a voce.</p></details>
-  </div>
+  <div class="faq reveal" id="faq"></div>
  </div>
 </section>
 
@@ -590,21 +554,22 @@ footer a{color:var(--yellow);text-decoration:none}
  <div class="wrap buy-grid">
   <div>
    <div class="label">Ricreazione · Edizioni Tlon</div>
-   <h2>Libretto delle giustificazioni per grandi.</h2>
+   <h2 id="buy-h">Libretto delle giustificazioni per grandi.</h2>
    <p class="intro" style="margin-top:20px">Valido in ogni periodo dell’anno, fino a esaurimento.</p>
    <div class="prezzo" style="margin-top:26px">€ 10,00</div>
    <dl class="scheda">
-    <div><dt>ISBN</dt><dd style="margin:0">979-12-5554-208-7</dd></div>
-    <div><dt>Formato</dt><dd style="margin:0">17 × 12 cm, orizzontale, 80 facciate</dd></div>
+    <div><dt>Edizione</dt><dd id="buy-ed" style="margin:0"></dd></div>
+    <div><dt>ISBN</dt><dd id="buy-isbn" style="margin:0"></dd></div>
+    <div><dt>Formato</dt><dd style="margin:0">17 × 12 cm, orizzontale, 80 pagine</dd></div>
     <div><dt>Carta</dt><dd style="margin:0">usomano 90 g, scrivibile a penna; copertina in cartoncino 300 g</dd></div>
-    <div><dt>Legatura</dt><dd style="margin:0">punto metallico; fogli da staccare a mano lungo il tratteggio</dd></div>
+    <div><dt>Legatura</dt><dd style="margin:0">brossura; fogli da staccare a mano lungo il tratteggio</dd></div>
     <div><dt>Collana</dt><dd style="margin:0">Ricreazione</dd></div>
    </dl>
   </div>
   <aside class="dove">
    <div class="label">Dove comprarlo</div>
-   <h3>Più libri più liberi · stand G21</h3>
-   <p>Roma, La Nuvola, dal 4 all’8 dicembre 2026. Prima tiratura, a numero limitato.</p>
+   <h3>In uscita nel 2027</h3>
+   <p>Famiglia, Lavoro e Coppia: tre libretti, dieci euro l’uno. A Più libri più liberi 2026 la tiratura di prova è stata il titolo più venduto dello stand Tlon.</p>
    <hr>
    <h3>Libreria Teatro Tlon</h3>
    <p>Via Federico Nansen 14, Roma. È la sede della segreteria: lì si rilasciano i nuovi libretti.</p>
@@ -616,106 +581,182 @@ footer a{color:var(--yellow);text-decoration:none}
 
 <footer><div class="wrap">
  <span>© Edizioni Tlon · <a href="/ricreazione/">Ricreazione</a></span>
- <span>La segreteria non verifica i motivi.</span>
+ <span id="foot-motto">La segreteria non verifica i motivi.</span>
  <a href="/">tlon.it ↗</a>
 </div></footer>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="timbro" viewBox="0 0 200 200"><path id="giro2" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" fill="none"/><circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="100" r="54" fill="none" stroke="currentColor" stroke-width="1.5"/><text font-family="Plex Mono,monospace" font-weight="700" font-size="15.5" letter-spacing="2.2" fill="currentColor"><textPath href="#giro2">FIRMA DEL GENITORE · SEGRETERIA ·</textPath></text><text x="100" y="94" text-anchor="middle" font-family="Plex Cond,sans-serif" font-weight="700" font-size="19" fill="currentColor">NON PIÙ</text><text x="100" y="116" text-anchor="middle" font-family="Plex Cond,sans-serif" font-weight="700" font-size="15" fill="currentColor">NECESSARIA</text></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="timbro" viewBox="0 0 200 200"><path id="giro2" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" fill="none"/><circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="100" r="54" fill="none" stroke="currentColor" stroke-width="1.5"/><text font-family="Plex Mono,monospace" font-weight="700" font-size="15.5" letter-spacing="1.6" fill="currentColor"><textPath href="#giro2" id="timbro-giro">FIRMA DEL GENITORE · SEGRETERIA ·</textPath></text><text x="100" y="94" text-anchor="middle" font-family="Plex Cond,sans-serif" font-weight="700" font-size="19" fill="currentColor">NON PIÙ</text><text x="100" y="116" text-anchor="middle" font-family="Plex Cond,sans-serif" font-weight="700" font-size="15" fill="currentColor">NECESSARIA</text></symbol></defs></svg>
 
 <dialog id="zoom" aria-label="Pagina ingrandita"><button class="chiudi" type="button" autofocus>Chiudi ✕</button><img alt=""><p></p></dialog>
 
+<noscript><p style="padding:20px;background:#FDD721;margin:0">Per sfogliare le tre edizioni e compilare la giustificazione serve JavaScript attivo.</p></noscript>
+
+<script src="dati.js"></script>
 <script>
 (()=>{
-/* Albo: testi del libretto, parola per parola */
-const DEST="Ai titolari, ai parenti e, per conoscenza, agli amici di famiglia";
-const C=[
- ["domande ricorrenti","Si comunica che le domande su fidanzamento, matrimonio, laurea, posto fisso, figli e casa di proprietà vengono poste ogni anno negli stessi termini. Le risposte possono pertanto restare le stesse. Si osserva che tali domande misurano il titolare su un elenco che nessuno gli ha chiesto di approvare. Il titolare è autorizzato a rispondere per iscritto, con i moduli del presente libretto. Chi domanda è tenuto a prenderne visione. Resta ammessa, e gradita, la domanda «come stai?».","Alessia Dulbecco, Si è sempre fatto così (2023)"],
- ["posto fisso","Si comunica che il posto fisso non è più in distribuzione. Il titolare non lo ha smarrito né rifiutato. Contratti, stipendi e affitti vengono decisi altrove: le domande vanno rivolte all’ufficio competente, che non risulta reperibile. Si ricorda che la precarietà è una condizione del lavoro. Sul carattere del titolare non dice nulla. Chi è stato assunto a tempo indeterminato al primo colloquio è pregato di tenerne conto. Il titolare non ne risponde.",""],
- ["lavori veri","Si comunica che l’espressione «un lavoro vero» non è definita da alcuna norma. Risultano lavori ben pagati di cui nessuno sentirebbe la mancanza e lavori indispensabili pagati poco. Lo stipendio misura quanto un lavoro viene pagato. Sulla sua utilità non fornisce indicazioni. Si precisa che un lavoro svolto al computer, da casa o con orari strani resta un lavoro, anche quando i parenti non riescono a spiegarlo ai vicini. In attesa di definizione, si considera vero ogni lavoro che stanca.","Helen Hester e Nick Srnicek, Dopo il lavoro (2024)"],
- ["tempo libero","Si comunica che il tempo libero non richiede giustificazione. Stare sul divano non costituisce assenza. Chi riposa è esonerato dal dimostrare di essere stanco e dal rendere utile il proprio riposo. Si precisa che il tempo libero non ha lo scopo di ricaricare il titolare per il lunedì. Non ha alcuno scopo, e in questo consiste la sua funzione. Corsi, palestra e passatempi restano facoltativi. Alla domanda «e nel tempo libero cosa fai?» è ammessa la risposta «niente».","Helen Hester e Nick Srnicek, Dopo il lavoro (2024)"],
- ["fidanzamento e matrimonio","Si rammenta che l’amore non rientra tra gli adempimenti. Non prevede scadenze, graduatorie o date di consegna, e non si presenta su richiesta dei parenti. Chi è solo non ha pratiche in sospeso e non è in lista d’attesa. Chi è in coppia non è tenuto a comunicare la data. Chi si è lasciato non ha commesso irregolarità. Si precisa che la persona giusta non viene assegnata d’ufficio e che la sua assenza non costituisce inadempienza.","Darío Sztajnszrajber, L’amore è impossibile (2025)"],
- ["figli","Si comunica che l’istinto materno non risulta agli atti. Chi non desidera figli non presenta alcuna anomalia. Chi li desidera e non li ha non è tenuto a spiegare perché. In materia decidono gli interessati. Chi domanda non sa che cosa gli interessati hanno già deciso, o già tentato. Si ricorda che i nipoti non sono dovuti. Le domande dei parenti sono pertanto irricevibili, comprese quelle poste per affetto.","Élisabeth Badinter, L’amore in più (2024)"],
- ["lavoro domestico","Si rende noto che cucinare, apparecchiare, sparecchiare e lavare i piatti costituiscono lavoro, anche quando vengono chiamati «amore». Costituiscono lavoro anche ricordare i compleanni, comprare i regali per tutti e sapere dove sono le cose. Dai controlli effettuati tale lavoro risulta svolto quasi sempre dalle stesse persone, che non risultano più portate delle altre. «Dare una mano» presuppone che il lavoro sia di qualcun altro. Chi resta seduto è invitato ad alzarsi.","Helen Hester e Nick Srnicek, Dopo il lavoro (2024)"],
- ["debiti di riconoscenza","Si precisa che i sacrifici dei genitori risultano agli atti e non maturano interessi. Pranzi, regali e ospitalità non costituiscono un prestito. Una laurea, un matrimonio o un nipote non sono rate. Il titolare ringrazia e non è tenuto a saldare. Ciò che si è ricevuto si passa ad altri, quando e come si può. I conti si chiudono solo con chi non si intende rivedere.",""],
- ["moduli","Si informa che il numero dei moduli richiesti per vivere è in aumento. Si compilano moduli per lavorare, per curarsi, per abitare e per dimostrare di averne diritto. Ogni modulo chiede al titolare di giustificarsi. Il presente libretto ne aggiunge diciotto. Sono i soli che il titolare compila a proprio favore, senza marca da bollo e senza attese allo sportello. Si consiglia di usarli tutti. Esaurito il libretto, il titolare può continuare a voce.",""]
-];
-const A=[
- ["paragoni","I paragoni con cugini, fratelli e figli di amici non sono ammessi. Il cugino sistemato non fa testo.",""],
- ["casa di proprietà","Chi domanda ha comprato casa con altri prezzi e altri stipendi. Si prega di aggiornare la domanda.",""],
- ["orario di lavoro","Per lavorare meno non serve il certificato medico. Volere tempo è motivo sufficiente.","Helen Hester e Nick Srnicek, Dopo il lavoro (2024)"],
- ["ansia e stanchezza","Ansia e stanchezza risultano segnalate da tutti i presenti. Si esclude il guasto del singolo.","Eleonora Marocchini e Federico Dibennardo, La psicologia è politica (2026); Giulia Bergamaschi, La terapia non ci salverà (2026)"],
- ["scadenze","Matrimonio entro i trenta, figli entro i trentacinque: le scadenze in uso in famiglia non hanno valore legale. Al titolare non risultano notificate.",""],
- ["se vuoi, puoi","L’espressione «se vuoi, puoi» è ritirata. Volere resta consentito. Potere dipende da altri uffici.","Gabriele Oettingen, Io non penso positivo (2017); Laurent de Sutter, Per farla finita con sé stessi (2022)"],
- ["laurea","La laurea certifica gli esami sostenuti. Sul valore del titolare non si pronuncia. Gli anni fuori corso non fanno media.",""]
-];
-const $=id=>document.getElementById(id);
+const D=window.LIBRETTO,$=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x};
+const elenca=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" e "+a.at(-1);
+let E=null,tipo="c",testo="";
+
+/* ---------- Albo ---------- */
 const elenco=$("elenco"),aff=$("affisso");
-let tipo="c";
 function mostra(i){
- const L=tipo==="c"?C:A,[ogg,txt,fonte]=L[i],n=i+1,pad=String(n).padStart(2,"0");
+ const L=tipo==="c"?E.circolari:E.avvisi,[n,ogg,txt,fonte]=L[i],pad=String(n).padStart(2,"0");
  aff.classList.toggle("avviso",tipo==="a");
  $("aff-tit").textContent=(tipo==="c"?"Circolare n. ":"Avviso n. ")+n;
  $("aff-prot").textContent="Prot. n. "+pad+"/"+(tipo==="c"?"C":"A");
- $("aff-dest").textContent=tipo==="c"?DEST:"";
- $("aff-dest").hidden=tipo!=="c";
- $("aff-ogg").textContent=tipo==="c"?"Oggetto: "+ogg:"";
- $("aff-ogg").hidden=tipo!=="c";
+ $("aff-dest").textContent=tipo==="c"?E.destinatari:"";$("aff-dest").hidden=tipo!=="c";
+ $("aff-ogg").textContent=tipo==="c"?"Oggetto: "+ogg:"";$("aff-ogg").hidden=tipo!=="c";
  $("aff-text").textContent=txt;
  $("aff-fonte").textContent=fonte?"Riferimento: "+fonte+".":"";
  elenco.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-current",j===i?"true":"false"));
 }
 function lista(){
- const L=tipo==="c"?C:A;
+ const L=tipo==="c"?E.circolari:E.avvisi;
  elenco.innerHTML="";
- L.forEach((x,i)=>{const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.innerHTML='<span class="n">'+(tipo==="c"?"C.":"A.")+" "+String(i+1).padStart(2,"0")+"</span>";b.append(x[0]);b.addEventListener("click",()=>mostra(i));li.append(b);elenco.append(li)});
- mostra(tipo==="c"?5:0);
+ L.forEach((x,i)=>{const li=el("li"),b=el("button");b.type="button";b.append(el("span","n",(tipo==="c"?"C. ":"A. ")+String(x[0]).padStart(2,"0")),x[1]);b.addEventListener("click",()=>mostra(i));li.append(b);elenco.append(li)});
+ const k=tipo==="c"?L.findIndex(x=>x[0]===E.apri):0;
+ mostra(k<0?0:k);
 }
 document.querySelectorAll('[role=tab]').forEach(t=>{
  t.addEventListener("click",()=>{tipo=t.dataset.tipo;document.querySelectorAll('[role=tab]').forEach(x=>{const on=x===t;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1});elenco.setAttribute("aria-labelledby",t.id);lista()});
  t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const o=document.querySelector('[role=tab]:not([aria-selected=true])');o.focus();o.click()}});
 });
-lista();
 
-/* Giustificazione n. 001 */
-const f=$("mod"),err=$("err"),out=$("consegna");
-f.querySelectorAll("[data-altro]").forEach(c=>{const inp=$(c.dataset.altro);inp.addEventListener("input",()=>{c.checked=inp.value.trim()!==""})});
-const vals=(n,altro)=>[...f.querySelectorAll('[name="'+n+'"]:checked')].map(x=>x.value==="altro"?(f[altro]&&f[altro].value.trim())||"altro":x.value);
-const elenca=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" e "+a.at(-1);
-let testo="";
+/* ---------- Giustificazione compilabile ---------- */
+const f=$("mod"),err=$("err"),out=$("consegna"),foglio=$("foglio");
+function costruisciModulo(){
+ const M=E.modulo;
+ f.classList.remove("strappato","fatto");out.classList.remove("on");$("strappa").hidden=false;$("rifai").hidden=true;err.textContent="";
+ $("m-num").textContent="N. "+M.numero;$("m-mat").textContent=M.matrice;$("effettivo").value="";
+ foglio.innerHTML="";
+ const head=el("div","sheet-head");head.append(el("span",null,M.titolo),el("span",null,"N. "+M.numero));foglio.append(head);
+ M.righe.forEach((r,ri)=>{
+  const row=el("div","row");row.dataset.i=ri;
+  if(r[0].t==="firma"){const l=el("label","k","Firma del titolare");l.htmlFor="firma";const inp=el("input","line-in firma-in");inp.id="firma";inp.name="firma";row.append(l,inp);foglio.append(row);return}
+  const soloTesto=r.every(p=>p.t==="testo");
+  r.forEach((p,pi)=>{
+   if(p.t==="testo"){const s=el("span","k",p.v);if(soloTesto||p.v.length>26)s.style.minWidth=soloTesto?"100%":"auto";row.append(s)}
+   else if(p.t==="campo"){const inp=el("input","line-in");inp.dataset.p=pi;inp.setAttribute("aria-label",(r[0].v||"campo"));if(r[0].v&&r[0].v.startsWith("Il/La sottoscritto"))inp.autocomplete="name";if(pi<r.length-1){inp.style.flex="0 1 90px";inp.style.minWidth="70px"}row.append(inp)}
+   else{const l=el("label","chk"),c=el("input");c.type="checkbox";c.dataset.p=pi;l.append(c,p.v);row.append(l);
+    if(p.campo){const inp=el("input","line-in");inp.dataset.di=pi;inp.placeholder="…";inp.setAttribute("aria-label",p.v);if(p.coda){inp.style.flex="0 1 90px";inp.style.minWidth="70px"}inp.addEventListener("input",()=>{c.checked=inp.value.trim()!==""});row.append(inp);if(p.coda){const cd=el("span","k",p.coda);cd.style.minWidth="auto";row.append(cd)}}}
+  });
+  foglio.append(row);
+ });
+ foglio.append(el("p","avvertenza",M.avvertenza));
+}
+function componi(){
+ const M=E.modulo,frasi=[];let dest="",coda=null;
+ M.righe.forEach((r,ri)=>{
+  if(r[0].t==="firma")return;
+  const row=foglio.querySelector('.row[data-i="'+ri+'"]');
+  const scelte=[],pezzi=[];let haOpt=false,haCampo=false,pieno=false;
+  r.forEach((p,pi)=>{
+   if(p.t==="testo")pezzi.push(p.v);
+   else if(p.t==="campo"){haCampo=true;const v=row.querySelector('input[data-p="'+pi+'"]').value.trim();if(v)pieno=true;pezzi.push(v||"…………")}
+   else{if(!haOpt){pezzi.push("\u0000");haOpt=true}
+    const c=row.querySelector('input[type=checkbox][data-p="'+pi+'"]');if(!c.checked)return;
+    const extra=p.campo?row.querySelector('input[data-di="'+pi+'"]').value.trim():"";
+    scelte.push(p.v==="altro"?(extra||"altro"):[p.v,extra,p.coda||""].filter(Boolean).join(" "))}
+  });
+  const primo=r[0].t==="testo"?r[0].v:"";
+  if(haOpt&&!scelte.length)return;
+  if(!haOpt&&haCampo&&!pieno&&!primo.startsWith("Il/La sottoscritto")&&r.length===2)return;
+  const s=pezzi.map(x=>x==="\u0000"?elenca(scelte):x).join(" ").replace(/\s+,/g,",").trim();
+  if(primo==="Destinatario"){dest=s.replace(/^Destinatario\s*/,"Destinatario: ");return}
+  if(r[0].t==="opt"&&frasi.length){
+   const u=frasi.length-1;
+   if(coda&&coda.u===u)coda.voci.push(...scelte);else coda={u,base:frasi[u],voci:[...scelte]};
+   frasi[u]=coda.base+" "+elenca(coda.voci);return}
+  if(frasi.length&&/^[a-zà-ù]/.test(s)){frasi[frasi.length-1]+=(/^e /.test(s)?" ":", ")+s;coda=null;return}
+  frasi.push(s);coda=null;
+ });
+ return {dest,frasi:frasi.map(x=>/[.!?]$/.test(x)?x:x+".")};
+}
 $("strappa").addEventListener("click",()=>{
- if(!f.firma.value.trim()){err.textContent="Manca la firma del titolare. Il titolare firma per sé.";f.firma.focus();return}
- const adem=vals("adem","ademAltro");
- if(!adem.length){err.textContent="Indica almeno un adempimento non ancora adempiuto.";return}
+ const firma=f.firma.value.trim();
+ if(!firma){err.textContent="Manca la firma del titolare. Il titolare firma per sé.";f.firma.focus();return}
+ if(!foglio.querySelector("input[type=checkbox]:checked")){err.textContent="Barra almeno una casella.";return}
  err.textContent="";
- const dest=vals("dest","destAltro"),per=vals("per","perAltro"),rich=vals("rich"),prev=(f.querySelector('[name=prev]:checked')||{}).value;
+ const M=E.modulo,{dest,frasi}=componi();
  const oggi=new Date().toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
- testo=["GIUSTIFICAZIONE DI MANCATO ADEMPIMENTO N. 001",
-  dest.length?"Destinatario: "+elenca(dest):"",
-  "Il/La sottoscritto/a "+(f.nome.value.trim()||"…………")+", interrogato/a, dichiara di non avere ancora adempiuto a: "+elenca(adem)+(per.length?", per "+elenca(per):"")+".",
-  prev?"Adempimento previsto: "+prev+".":"",
-  rich.length?"Si richiede "+elenca(rich)+".":"",
-  "Data: "+oggi+"    Firma del titolare: "+f.firma.value.trim(),
-  "",
-  "Il destinatario può rispondere. Decorsi inutilmente trenta giorni, la presente si intende accolta. La segreteria non verifica i motivi.",
-  "Libretto delle giustificazioni per grandi · tlon.it/libretto"].filter((r,i,a)=>r!==""||i===a.length-3).join("\n");
+ testo=[M.titolo+" N. "+M.numero,dest,...frasi,"Data: "+oggi+"    Firma del titolare: "+firma,"",M.chiusa+" "+E.chiusa,"Libretto delle giustificazioni per grandi · "+E.nome+" · tlon.it/libretto"].filter((r,i,a)=>r!==""||i===a.length-3).join("\n");
  $("testo").textContent=testo;
- f.classList.add("strappato");
- $("strappa").hidden=true;$("rifai").hidden=false;
+ f.classList.add("strappato");$("strappa").hidden=true;$("rifai").hidden=false;
  const ritardo=matchMedia("(prefers-reduced-motion:reduce)").matches?0:700;
  setTimeout(()=>{f.classList.add("fatto");out.classList.add("on");out.focus({preventScroll:true});out.scrollIntoView({behavior:ritardo?"smooth":"auto",block:"nearest"})},ritardo);
 });
-$("rifai").addEventListener("click",()=>{f.reset();f.classList.remove("strappato","fatto");out.classList.remove("on");$("strappa").hidden=false;$("rifai").hidden=true;f.nome.focus()});
+$("rifai").addEventListener("click",()=>{costruisciModulo();const n=foglio.querySelector("input.line-in");n&&n.focus()});
 $("copia").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(testo);e.target.textContent="Copiata"}catch{e.target.textContent="Selezionala e copiala a mano"}setTimeout(()=>e.target.textContent="Copia il testo",2200)});
-if(navigator.share){const s=$("condividi");s.hidden=false;s.addEventListener("click",()=>navigator.share({title:"Giustificazione n. 001",text:testo}).catch(()=>{}))}
+if(navigator.share){const s=$("condividi");s.hidden=false;s.addEventListener("click",()=>navigator.share({title:"Giustificazione n. "+E.modulo.numero,text:testo}).catch(()=>{}))}
 
-/* Pagine vere: ingrandimento */
+/* ---------- Pagine vere ---------- */
 const d=$("zoom");
-document.querySelectorAll(".pagine button").forEach(b=>b.addEventListener("click",()=>{d.querySelector("img").src=b.dataset.src;d.querySelector("img").alt=b.querySelector("img").alt;d.querySelector("p").textContent=b.dataset.cap;d.showModal()}));
+function apri(src,alt,cap){d.querySelector("img").src=src;d.querySelector("img").alt=alt;d.querySelector("p").textContent=cap;d.showModal()}
 d.addEventListener("click",e=>{if(e.target===d||e.target.classList.contains("chiudi"))d.close()});
 
-/* Comparse */
+/* ---------- Schede delle edizioni (costruite una volta) ---------- */
+const schede=$("schede");
+D.ordine.forEach(id=>{const e=D.edizioni[id],b=el("button","scheda-ed");b.type="button";b.dataset.ed=id;b.style.setProperty("--c",e.colore);b.style.setProperty("--cs",e.scuro);
+ b.append(el("span","se-k","Edizione"),el("span","se-n",e.nome),el("span","se-q",e.serie.domanda),el("span","se-t",e.serie.testo),el("span","se-a"));schede.append(b)});
+
+/* ---------- Cambio di edizione ---------- */
+function scegli(id,storia){
+ if(!D.edizioni[id])id=D.ordine[0];
+ E=D.edizioni[id];
+ const R=document.documentElement;R.dataset.ed=id;R.style.setProperty("--red",E.colore);R.style.setProperty("--red-deep",E.scuro);
+ document.querySelector('meta[name=theme-color]').content=E.colore;
+ document.querySelectorAll("[data-ed]").forEach(b=>{if(b===R)return;const on=b.dataset.ed===id;if(b.hasAttribute("aria-pressed"))b.setAttribute("aria-pressed",on);b.classList.toggle("on",on)});
+ schede.querySelectorAll(".se-a").forEach(a=>a.textContent=a.parentNode.dataset.ed===id?"In visione":"Guarda questo →");
+ /* testata */
+ $("h-label").textContent="Libretto delle giustificazioni per grandi · Edizione "+E.nome;
+ const h=$("h-h1");h.innerHTML="";E.domande.forEach(q=>{h.append(el("span","q",q)," ")});
+ h.style.setProperty("--k",Math.min(1,15/Math.max(...E.domande.map(q=>q.length))).toFixed(3));
+ $("h-risposta").textContent=E.risposta;$("h-motto").textContent=E.motto;$("h-lead").textContent=E.lead;
+ const ord=[id,...D.ordine.filter(x=>x!==id)];
+ document.querySelectorAll("#covers .cover").forEach(c=>{const p=ord.indexOf(c.dataset.ed);c.dataset.pos=p;c.tabIndex=p?0:-1;c.setAttribute("aria-label",p?"Passa all’edizione "+D.edizioni[c.dataset.ed].nome:"Edizione "+E.nome)});
+ $("timbro-giro").textContent=E.timbro+" · SEGRETERIA ·";
+ const t=$("ticker");t.innerHTML="";[0,1].forEach(()=>E.ticker.forEach(x=>t.append(el("span",null,x))));
+ /* perché */
+ const p=$("perche-testo");p.innerHTML="";E.perche.forEach(x=>p.append(el("p",null,x)));p.append(el("p","perche-chiusa",E.chiusa));
+ /* prima pagina */
+ const pag=Object.fromEntries(E.pagine.map(x=>[x.id,x]));
+ $("prima-img").src=pag.modulistica.src;$("prima-h").textContent=E.prima_h;$("prima-p").innerHTML=E.prima_p.map(x=>"<p>"+x+"</p>").join("");
+ /* modulo e albo */
+ costruisciModulo();lista();
+ /* regolamento */
+ const rg=$("regolamento");rg.innerHTML="";E.regolamento.forEach((a,i)=>{const x=el("div","art");x.append(el("b",null,"Art. "+(i+1)),el("p",null,a));rg.append(x)});
+ /* pagine */
+ const g=$("pagine-griglia");g.innerHTML="";E.pagine.filter(x=>x.id!=="copertina").forEach(x=>{const b=el("button");b.type="button";const fig=el("figure"),im=el("img");im.src=x.src;im.width=x.w;im.height=x.h;im.loading="lazy";im.alt=x.alt;fig.append(im,el("figcaption",null,x.cap));b.append(fig);b.addEventListener("click",()=>apri(x.src,x.alt,x.cap));g.append(b)});
+ /* regalo */
+ $("regalo-img").src=pag.quarta.src;$("regalo-img").alt=pag.quarta.alt;$("regalo-h").textContent=E.regalo_h;
+ $("regalo-p").textContent="Il regolamento lo dice all’articolo 1: "+E.regolamento[0].charAt(0).toLowerCase()+E.regolamento[0].slice(1)+" "+E.regalo_p;
+ const per=$("regalo-per");per.innerHTML="";E.per.forEach(x=>per.append(el("div",null,x)));
+ /* fonti */
+ const fl=$("fonti-lista");fl.innerHTML="";E.fonti.forEach(x=>{const li=el("li");li.append(el("span","rif",x.rif),x.autore+", ");const i=el("i",null,x.titolo);if(x.url){const a=el("a");a.href=x.url;a.append(i);li.append(a)}else li.append(i);li.append(" ("+x.anno+")");fl.append(li)});
+ /* domande */
+ const faq=[
+  ["Che cosa contiene il libretto?","Trentasei fogli da staccare: dodici giustificazioni, dodici circolari e dodici avvisi. Prima, la modulistica con le firme depositate, la premessa, il regolamento e il contenuto; dopo, «Perché un libretto», l’elenco dei libretti disponibili e la richiesta di nuovo libretto. Ottanta pagine, più la copertina."],
+  ["Che differenza c’è fra le tre edizioni?","Il formato è lo stesso, i fogli sono diversi. Famiglia risponde alle domande dei parenti e si esibisce a tavola. Lavoro risponde a responsabili, colleghi e clienti e si tiene nel cassetto della scrivania. Coppia si firma in due e si appende al frigorifero."],
+  ["Che differenza c’è tra giustificazioni, circolari e avvisi?","Le giustificazioni si compilano, si firmano, si strappano e si consegnano a una persona. Le circolari e gli avvisi si staccano e si affiggono dove serve. Ognuno ha una matrice che resta nel libretto, con la data, il luogo dell’affissione e l’esito: rispettato, ignorato, strappato."],
+  ["Quali giustificazioni ci sono nell’edizione "+E.nome+"?",E.giustificazioni.join(", ")+"."],
+  ["Il destinatario può rispondere?","Sì, sul retro, dove trova le sue caselle: "+E.retro.join(", ")+". "+E.modulo.chiusa],
+  ["Si può scrivere sul libretto?","Sì. La carta è usomano, non patinata, e la copertina non è plastificata: nome, caselle e firme si scrivono a penna."],
+  ["E quando le giustificazioni finiscono?","L’ultima pagina è la richiesta di nuovo libretto, per sé o per conto terzi."]
+ ];
+ const fq=$("faq");fq.innerHTML="";faq.forEach(([q,a])=>{const dt=el("details");dt.append(el("summary",null,q),el("p",null,a));fq.append(dt)});
+ /* acquisto */
+ $("buy-h").textContent="Libretto delle giustificazioni per grandi. "+E.nome+".";$("buy-ed").textContent=E.nome+" · "+E.per_chi;$("buy-isbn").textContent=E.isbn;
+ $("foot-motto").textContent=E.chiusa;
+ if(storia){const u=new URL(location);u.searchParams.set("edizione",id);history.replaceState(null,"",u)}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-ed]");if(!b)return;const era=E&&E.id;scegli(b.dataset.ed,true);if(b.classList.contains("scheda-ed")&&era!==b.dataset.ed)$("perche").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+scegli(new URLSearchParams(location.search).get("edizione")||document.documentElement.dataset.ed||D.ordine[0],false);
+
+/* ---------- Comparse ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+document.querySelectorAll(".reveal").forEach(x=>io.observe(x));
 })();
 </script>
 </body>
