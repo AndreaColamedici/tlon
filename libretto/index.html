@@ -359,7 +359,7 @@ section[id],header{scroll-margin-top:48px}
 
 <div class="topbar"><div class="wrap">
  <span>Ricreazione · Edizioni Tlon</span>
- <nav aria-label="Sezioni"><a href="#edizioni">Edizioni</a><a href="#perche">Perché</a><a href="#modulo">Compila</a><a href="#albo">Albo</a><a href="#pagine">Pagine</a><a href="#acquista">Dove comprarlo</a></nav>
+ <nav aria-label="Sezioni"><a href="#edizioni">Edizioni</a><a href="#perche">Perché</a><a href="#modulo">Compila</a><a href="#albo">Albo</a><a href="#acquista">Dove comprarlo</a></nav>
 </div></div>
 
 <div class="edbar"><div class="wrap">
@@ -500,31 +500,11 @@ section[id],header{scroll-margin-top:48px}
  </div>
 </section>
 
-<section class="white" id="istruzioni">
- <div class="wrap">
-  <div class="head reveal">
-   <div><div class="label">06 · Regole</div><h2>Le regole del libretto.</h2></div>
-   <p class="intro">Sono stampate nelle prime pagine e cambiano da un’edizione all’altra. I fogli non sono perforati: si piegano lungo la linea tratteggiata e si strappano a mano.</p>
-  </div>
-  <div class="regolamento reveal" id="regolamento" aria-label="Regolamento" style="margin-top:0"></div>
- </div>
-</section>
-
-<section id="pagine">
- <div class="wrap">
-  <div class="head reveal">
-   <div><div class="label">07 · Le pagine</div><h2>Com’è fatto.</h2></div>
-   <p class="intro">La quarta di copertina e alcune pagine interne, prese dal file di stampa. Tocca una pagina per ingrandirla.</p>
-  </div>
-  <div class="pagine reveal" id="pagine-griglia"></div>
- </div>
-</section>
-
 <section class="white" id="regalo">
  <div class="wrap gift">
   <div class="reveal"><img class="sheet-img" id="regalo-img" src="img/famiglia/quarta.webp" width="1400" height="988" loading="lazy" alt="Quarta di copertina."></div>
   <div class="copy reveal">
-   <div class="label">08 · Da regalare</div>
+   <div class="label">06 · Da regalare</div>
    <h3 id="regalo-h"></h3>
    <p id="regalo-p"></p>
    <div class="per" id="regalo-per"></div>
@@ -532,20 +512,10 @@ section[id],header{scroll-margin-top:48px}
  </div>
 </section>
 
-<section id="fonti">
- <div class="wrap">
-  <div class="head reveal">
-   <div><div class="label">09 · Da dove viene</div><h2>I libri dietro le risposte.</h2></div>
-   <p class="intro">Circolari e avvisi si appoggiano a libri pubblicati da Edizioni Tlon. Se una risposta ti convince, qui trovi da dove viene.</p>
-  </div>
-  <ul class="fonti reveal" id="fonti-lista"></ul>
- </div>
-</section>
-
 <section class="white" id="domande">
  <div class="wrap">
   <div class="head reveal">
-   <div><div class="label">10 · Domande</div><h2>Domande frequenti.</h2></div>
+   <div><div class="label">07 · Domande</div><h2>Domande frequenti.</h2></div>
   </div>
   <div class="faq reveal" id="faq"></div>
  </div>
@@ -558,14 +528,6 @@ section[id],header{scroll-margin-top:48px}
    <h2 id="buy-h">Libretto delle giustificazioni per grandi.</h2>
    <p class="intro" style="margin-top:20px">Valido in ogni periodo dell’anno, fino a esaurimento.</p>
    <div class="prezzo" style="margin-top:26px">€ 10,00</div>
-   <dl class="scheda">
-    <div><dt>Edizione</dt><dd id="buy-ed" style="margin:0"></dd></div>
-    <div><dt>ISBN</dt><dd id="buy-isbn" style="margin:0"></dd></div>
-    <div><dt>Formato</dt><dd style="margin:0">17 × 12 cm, orizzontale, 80 pagine</dd></div>
-    <div><dt>Carta</dt><dd style="margin:0">usomano 90 g, scrivibile a penna; copertina in cartoncino 300 g</dd></div>
-    <div><dt>Legatura</dt><dd style="margin:0">brossura; fogli da staccare a mano lungo il tratteggio</dd></div>
-    <div><dt>Collana</dt><dd style="margin:0">Ricreazione</dd></div>
-   </dl>
   </div>
   <aside class="dove">
    <div class="label">Dove comprarlo</div>
@@ -587,8 +549,6 @@ section[id],header{scroll-margin-top:48px}
 </div></footer>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="timbro" viewBox="0 0 200 200"><path id="giro2" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" fill="none"/><circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="100" r="54" fill="none" stroke="currentColor" stroke-width="1.5"/><text font-family="Plex Mono,monospace" font-weight="700" font-size="15.5" letter-spacing="1.6" fill="currentColor"><textPath href="#giro2" id="timbro-giro">FIRMA DEL GENITORE · SEGRETERIA ·</textPath></text><text x="100" y="94" text-anchor="middle" font-family="Plex Cond,sans-serif" font-weight="700" font-size="19" fill="currentColor">NON PIÙ</text><text x="100" y="116" text-anchor="middle" font-family="Plex Cond,sans-serif" font-weight="700" font-size="15" fill="currentColor">NECESSARIA</text></symbol></defs></svg>
-
-<dialog id="zoom" aria-label="Pagina ingrandita"><button class="chiudi" type="button" autofocus>Chiudi ✕</button><img alt=""><p></p></dialog>
 
 <noscript><p style="padding:20px;background:#FDD721;margin:0">Per sfogliare le tre edizioni e compilare la giustificazione serve JavaScript attivo.</p></noscript>
 
@@ -692,11 +652,6 @@ $("rifai").addEventListener("click",()=>{costruisciModulo();const n=foglio.query
 $("copia").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(testo);e.target.textContent="Copiata"}catch{e.target.textContent="Selezionala e copiala a mano"}setTimeout(()=>e.target.textContent="Copia il testo",2200)});
 if(navigator.share){const s=$("condividi");s.hidden=false;s.addEventListener("click",()=>navigator.share({title:"Giustificazione n. "+E.modulo.numero,text:testo}).catch(()=>{}))}
 
-/* ---------- Pagine vere ---------- */
-const d=$("zoom");
-function apri(src,alt,cap){d.querySelector("img").src=src;d.querySelector("img").alt=alt;d.querySelector("p").textContent=cap;d.showModal()}
-d.addEventListener("click",e=>{if(e.target===d||e.target.classList.contains("chiudi"))d.close()});
-
 /* ---------- Schede delle edizioni (costruite una volta) ---------- */
 const schede=$("schede");
 D.ordine.forEach(id=>{const e=D.edizioni[id],b=el("button","scheda-ed");b.type="button";b.dataset.ed=id;b.style.setProperty("--c",e.colore);b.style.setProperty("--cs",e.scuro);
@@ -726,29 +681,19 @@ function scegli(id,storia){
  $("prima-img").src=pag.modulistica.src;$("prima-h").textContent=E.prima_h;$("prima-p").innerHTML=E.prima_p.map(x=>"<p>"+x+"</p>").join("");
  /* modulo e albo */
  costruisciModulo();lista();
- /* regolamento */
- const rg=$("regolamento");rg.innerHTML="";E.regolamento.forEach((a,i)=>{const x=el("div","art");x.append(el("b",null,"Art. "+(i+1)),el("p",null,a));rg.append(x)});
- /* pagine */
- const g=$("pagine-griglia");g.innerHTML="";E.pagine.filter(x=>x.id!=="copertina").forEach(x=>{const b=el("button");b.type="button";const fig=el("figure"),im=el("img");im.src=x.src;im.width=x.w;im.height=x.h;im.loading="lazy";im.alt=x.alt;fig.append(im,el("figcaption",null,x.cap));b.append(fig);b.addEventListener("click",()=>apri(x.src,x.alt,x.cap));g.append(b)});
  /* regalo */
  $("regalo-img").src=pag.quarta.src;$("regalo-img").alt=pag.quarta.alt;$("regalo-h").textContent=E.regalo_h;
  $("regalo-p").textContent="Il regolamento lo dice all’articolo 1: "+E.regolamento[0].charAt(0).toLowerCase()+E.regolamento[0].slice(1)+" "+E.regalo_p;
  const per=$("regalo-per");per.innerHTML="";E.per.forEach(x=>per.append(el("div",null,x)));
- /* fonti */
- const fl=$("fonti-lista");fl.innerHTML="";E.fonti.forEach(x=>{const li=el("li");li.append(el("span","rif",x.rif),x.autore+", ");const i=el("i",null,x.titolo);if(x.url){const a=el("a");a.href=x.url;a.append(i);li.append(a)}else li.append(i);li.append(" ("+x.anno+")");fl.append(li)});
  /* domande */
  const faq=[
   ["Che cosa contiene il libretto?","Trentasei fogli da staccare: dodici giustificazioni, dodici circolari e dodici avvisi. Prima, la modulistica con le firme depositate, la premessa, il regolamento e il contenuto; dopo, «Perché un libretto», l’elenco dei libretti disponibili e la richiesta di nuovo libretto. Ottanta pagine, più la copertina."],
   ["Che differenza c’è fra le tre edizioni?","Il formato è lo stesso, i fogli sono diversi. Famiglia risponde alle domande dei parenti e si esibisce a tavola. Lavoro risponde a responsabili, colleghi e clienti e si tiene nel cassetto della scrivania. Coppia si firma in due e si appende al frigorifero."],
-  ["Che differenza c’è tra giustificazioni, circolari e avvisi?","Le giustificazioni si compilano, si firmano, si strappano e si consegnano a una persona. Le circolari e gli avvisi si staccano e si affiggono dove serve. Ognuno ha una matrice che resta nel libretto, con la data, il luogo dell’affissione e l’esito: rispettato, ignorato, strappato."],
-  ["Quali giustificazioni ci sono nell’edizione "+E.nome+"?",E.giustificazioni.join(", ")+"."],
-  ["Il destinatario può rispondere?","Sì, sul retro, dove trova le sue caselle: "+E.retro.join(", ")+". "+E.modulo.chiusa],
-  ["Si può scrivere sul libretto?","Sì. La carta è usomano, non patinata, e la copertina non è plastificata: nome, caselle e firme si scrivono a penna."],
-  ["E quando le giustificazioni finiscono?","L’ultima pagina è la richiesta di nuovo libretto, per sé o per conto terzi."]
+  ["Che differenza c’è tra giustificazioni, circolari e avvisi?","Le giustificazioni si compilano, si firmano, si strappano e si consegnano a una persona. Le circolari e gli avvisi si staccano e si affiggono dove serve. Ognuno ha una matrice che resta nel libretto, con la data, il luogo dell’affissione e l’esito: rispettato, ignorato, strappato."]
  ];
  const fq=$("faq");fq.innerHTML="";faq.forEach(([q,a])=>{const dt=el("details");dt.append(el("summary",null,q),el("p",null,a));fq.append(dt)});
  /* acquisto */
- $("buy-h").textContent="Libretto delle giustificazioni per grandi. "+E.nome+".";$("buy-ed").textContent=E.nome+" · "+E.per_chi;$("buy-isbn").textContent=E.isbn;
+ $("buy-h").textContent="Libretto delle giustificazioni per grandi. "+E.nome+".";
  $("foot-motto").textContent=E.chiusa;
  if(storia){const u=new URL(location);u.searchParams.set("edizione",id);history.replaceState(null,"",u)}
 }
