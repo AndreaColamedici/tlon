@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forma. Festival internazionale dell'imparare, Torino</title>
+<title>Festival internazionale dell'imparare, Torino</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0B1A2E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,10 +44,9 @@
 
   h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(2.5rem,1rem + 4.6vw,6rem);line-height:1;letter-spacing:-.018em}
   h1 span{display:block}
-  h1 .r1{font-size:1.6em;letter-spacing:-.03em}
-  h1 .r2,h1 .r3{font-size:.36em;letter-spacing:-.006em;line-height:1.12}
-  h1 .r2{margin-top:.35em}
-  h1 .r3{font-style:italic;color:var(--oro)}
+  h1 .r2{font-size:1.18em;letter-spacing:-.03em;margin-top:.06em}
+  h1 .r1,h1 .r3{font-size:.36em;letter-spacing:-.006em;line-height:1.12}
+  h1 .r3{margin-top:.35em;font-style:italic;color:var(--oro)}
   .claim{margin:clamp(1rem,2vw,1.5rem) 0 0;font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(1.3rem,1rem + 1.2vw,2.2rem);line-height:1.15;color:var(--oro)}
 
   .modulo{margin-top:clamp(2.25rem,5vw,3.25rem);max-width:31rem}
@@ -73,11 +72,11 @@
 <main class="porta">
   <div class="velo" aria-hidden="true"></div>
   <div class="testata avvolgi">
-    <span>Torino, inizio 2028 · Road to Forma nel 2027</span>
+    <span>Torino, inizio 2028 · tappe di avvicinamento nel 2027</span>
     <span>Dossier di progetto riservato</span>
   </div>
   <div class="apertura avvolgi">
-    <h1><span class="r1">Forma</span> <span class="r2">Festival internazionale dell'imparare</span> <span class="r3">Torino</span></h1>
+    <h1><span class="r1">Festival internazionale</span> <span class="r2">dell’imparare</span> <span class="r3">Torino</span></h1>
     <p class="claim">Formare chi forma, educare tutti alla formazione.</p>
     <form class="modulo" id="modulo" novalidate>
       <label for="chiave">Password del dossier</label>
@@ -291,10 +290,10 @@ function Fioritura(campo, opz) {
   /* la lingua del dossier: ?lang=en apre la versione inglese */
   var LINGUA = /[?&]lang=en\b/.test(location.search) ? "en" : "it";
   var T = LINGUA === "en" ? {
-    titolo: "Forma. International Festival of Learning, Turin",
-    righe: ["Forma", "International Festival of Learning", "Turin"],
+    titolo: "International Festival of Learning, Turin",
+    righe: ["International Festival", "of Learning", "Turin"],
     claim: "Train those who train, make learning everyone's business.",
-    testata: ["Turin, early 2028 · Road to Forma in 2027", "Confidential project dossier"],
+    testata: ["Turin, early 2028 · Road to the Festival in 2027", "Confidential project dossier"],
     etichetta: "Dossier password", bottone: "Open the dossier",
     piede: ["Promoted by ENGIM, in dialogue with ETF \u2013 European Training Foundation and ITC ILO \u2013 International Training Centre of the ILO", "Curated by Tlon"],
     altra: "Italiano", altraHref: "?lang=it",
@@ -331,7 +330,7 @@ function Fioritura(campo, opz) {
     var dove = document.querySelectorAll(".testata span")[1];
     dove.appendChild(document.createTextNode(" \u00b7 ")); dove.appendChild(a);
   })();
-  var primaRiga = document.querySelector("h1 span");
+  var primaRiga = document.querySelector("h1 .r2");
   function destraDelTitolo(){
     if(!primaRiga || !document.createRange) return 0;
     var tratto = document.createRange();
