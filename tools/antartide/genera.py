@@ -65,6 +65,14 @@ T = {
     foto_cap="Villa Las Estrellas, il villaggio cileno accanto alla base Frei, in un giorno di gennaio. Fotografia di SnowSwan, 22 gennaio 2011, licenza CC BY-SA 3.0, da Wikimedia Commons.",
     t_h2="Il testo che arriva alla base", lang_aria="Lingua del testo",
     fonte="Fonte",
+    w_h2="Prima della dichiarazione, un paper in quattro livelli",
+    w_p="Nel 2026 Andrea Colamedici e Maura Gancitano hanno depositato su SSRN «Cognitive Sovereignty: A Four-Level Disambiguation for AI Policy». La parola «IA» copre quattro cose diverse, e a ciascuna spetta un verbo politico.",
+    livelli=(("Epistemico", "La ricerca scientifica. Il verbo è sottrarre: liberarla dalla dipendenza da chi la finanzia."),
+             ("Tecnico-capacitativo", "L’infrastruttura di calcolo. Il verbo è creare: capacità pubblica per la ricerca, la sanità, la scuola."),
+             ("Industriale-produttivo", "I prodotti commerciali. Il verbo è disciplinare: trasparenza, responsabilità, divieto di pratiche manipolative."),
+             ("Politico-proprietario", "La struttura proprietaria che li controlla. Il verbo è disarticolare la concentrazione, lavorando sugli altri tre livelli.")),
+    w_cta="Leggi il paper su SSRN",
+    w_audit="Dallo stesso lavoro nasce la Cognitive Sovereignty Audit, una procedura con cui chi usa un sistema ospitato misura da sé che cosa può verificare e che cosa può possedere di ciò che elabora il suo pensiero. La prima versione è del giugno 2026.",
     d_h2="Dopo la firma, un anno per vedere che cosa ne è stato",
     fasi=(("Gennaio 2027", "La firma alla base Frei. Se il meteo chiude il volo, a Punta Arenas."),
           ("Dal giorno dopo", "Il testo va nei paesi e nelle discipline di chi l’ha firmato, e si apre alle adesioni."),
@@ -108,6 +116,14 @@ T = {
     foto_cap="Villa Las Estrellas, el poblado chileno junto a la base Frei, un día de enero. Fotografía de SnowSwan, 22 de enero de 2011, licencia CC BY-SA 3.0, de Wikimedia Commons.",
     t_h2="El texto que llega a la base", lang_aria="Idioma del texto",
     fonte="Fuente",
+    w_h2="Antes de la declaración, un artículo en cuatro niveles",
+    w_p="En 2026 Andrea Colamedici y Maura Gancitano depositaron en SSRN «Cognitive Sovereignty: A Four-Level Disambiguation for AI Policy». La palabra «IA» cubre cuatro cosas distintas, y a cada una le corresponde un verbo político.",
+    livelli=(("Epistémico", "La investigación científica. El verbo es sustraer: liberarla de la dependencia de quien la financia."),
+             ("Técnico-capacitativo", "La infraestructura de cómputo. El verbo es crear: capacidad pública para la investigación, la salud, la escuela."),
+             ("Industrial-productivo", "Los productos comerciales. El verbo es disciplinar: transparencia, responsabilidad, prohibición de prácticas manipuladoras."),
+             ("Político-propietario", "La estructura de propiedad que los controla. El verbo es desarticular la concentración, trabajando sobre los otros tres niveles.")),
+    w_cta="Leer el artículo en SSRN",
+    w_audit="Del mismo trabajo nace la Cognitive Sovereignty Audit, un procedimiento con el que quien usa un sistema alojado mide por sí mismo qué puede verificar y qué puede poseer de aquello que procesa su pensamiento. La primera versión es de junio de 2026.",
     d_h2="Después de la firma, un año para ver qué ha sido de ella",
     fasi=(("Enero de 2027", "La firma en la base Frei. Si el clima cierra el vuelo, en Punta Arenas."),
           ("Desde el día siguiente", "El texto va a los países y a las disciplinas de quienes lo firmaron, y se abre a las adhesiones."),
@@ -255,6 +271,7 @@ def pagina(l):
     chiavi = ("before", "signed", "review")
     fasi = "".join(f'<li data-phase="{chiavi[i]}"><b>{e(a)}</b><span>{e(c)}</span></li>' for i, (a, c) in enumerate(t["fasi"]))
     bozza = f"<p>{e(t['bozza'])}</p>" if STATO == "before" else ""
+    livelli = "".join(f"<li><b>{e(a)}</b><span>{e(c)}</span></li>" for a, c in t["livelli"])
     bottoni = (f'<button type="button" data-set="{l}" aria-pressed="true">{NOMI_LINGUA[l]}</button>'
                f'<button type="button" data-set="{altra}" aria-pressed="false">{NOMI_LINGUA[altra]}</button>')
     return f'''<!doctype html>
@@ -358,6 +375,18 @@ def pagina(l):
   <div class="decl">
 {dichiarazione(l, False)}
 {dichiarazione(altra, True)}
+  </div>
+</section>
+
+<section class="work container" id="paper">
+  <div class="after-grid">
+    <h2 class="rise">{e(t["w_h2"])}</h2>
+    <ol class="rows rows--dated rows--levels rise">{livelli}</ol>
+    <aside class="rise">
+      <p>{e(t["w_p"])}</p>
+      <p><a class="btn" href="https://doi.org/10.2139/ssrn.6857038" rel="noopener">{e(t["w_cta"])}</a></p>
+      <p>{e(t["w_audit"])}</p>
+    </aside>
   </div>
 </section>
 

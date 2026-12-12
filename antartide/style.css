@@ -159,10 +159,12 @@ html:not(.js) .gauge { display: none; }
 /* after */
 .after { background: var(--color-paper-2); margin-block-start: var(--section-gap-l); padding-block: var(--section-gap-s); }
 .after-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-2xl); }
-.after h2 { grid-column: 1 / span 8; font-size: var(--text-section); line-height: 1.08; font-weight: 400; letter-spacing: var(--tracking-display); }
-.after .rows { grid-column: 1 / span 8; }
-.after aside { grid-column: 10 / -1; display: grid; gap: var(--space-md); align-content: start; }
-.after aside p { font-size: var(--text-md); }
+.work { padding-block: var(--section-gap-l) 0; }
+.rows--levels li { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); }
+.after h2, .work h2 { grid-column: 1 / span 8; font-size: var(--text-section); line-height: 1.08; font-weight: 400; letter-spacing: var(--tracking-display); }
+.after .rows, .work .rows { grid-column: 1 / span 8; }
+.after aside, .work aside { grid-column: 10 / -1; display: grid; gap: var(--space-md); align-content: start; }
+.after aside p, .work aside p { font-size: var(--text-md); }
 
 /* footer */
 .foot { padding-block: var(--space-3xl) var(--space-2xl); display: grid; gap: var(--space-lg); }
@@ -207,7 +209,7 @@ html:not(.js) .gauge { display: none; }
   .principle .n { grid-column: 1 / -1; position: static; font-size: var(--text-figure); }
   .principle .p-body { grid-column: 1 / -1; }
   .signers { columns: 1; }
-  .after h2, .after .rows, .after aside { grid-column: 1 / -1; }
+  .after h2, .after .rows, .after aside, .work h2, .work .rows, .work aside { grid-column: 1 / -1; }
   .rows--dated li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
   .gauge-rail { display: none; }
   .gauge, .gauge[data-tone="sea"] { inset-block-start: auto; inset-inline-end: var(--space-sm); inset-block-end: var(--space-sm); transform: none; padding: var(--space-xs) var(--space-sm); background: var(--color-ice); color: var(--color-gauge); border-radius: var(--radius-card); }
