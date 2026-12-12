@@ -449,7 +449,7 @@ def costruisci(recs, lang):
 </main>
 <footer>
 <div>&copy; {anno} Tlon Srl &mdash; Via Nicol&ograve; da Pistoia, 12, 00154 Roma &mdash; P.IVA 13583341006</div>
-<div class="footer-links"><a href="./">Home</a><a href="./il-progetto.html">Il Progetto</a><a href="https://www.tlonletter.it">Tlonletter</a><a href="./contatti/">Contatti</a></div>
+<div class="footer-links"><a href="./">Home</a><a href="./il-progetto.html">Il Progetto</a><a href="https://www.tlonletter.it">Tlonletter</a><a href="./contatti/">Contatti</a><a href="./privacy.html">Privacy</a></div>
 </footer>
 <script>
 (function(){{
