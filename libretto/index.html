@@ -353,6 +353,53 @@ section[id],header{scroll-margin-top:48px}
 @media (max-width:900px){.schede{grid-template-columns:1fr}.scheda-ed{min-height:0}.cover-wrap{padding:0 30px 30px 0}.cover[data-pos="1"],.cover[data-pos="2"]{inset:0 30px 30px 0}.cover[data-pos="1"]{transform:translate(15px,14px) rotate(1.5deg)}.cover[data-pos="2"]{transform:translate(30px,28px) rotate(5deg)}}
 @media (max-width:640px){.edbar-k{display:none}.edbar .wrap{width:100%}.edbar-tabs{flex:1}.edbar-tabs button{flex:1;justify-content:center;padding:0 6px}.edbar-tabs button:first-child{border-left:0}.edbar-tabs button:last-child{border-right:0}}
 </style>
+<style id="moto">
+/* ---------- Movimento (dic 2026): tutto additivo, si toglie cancellando questo blocco e lo script «moto» in fondo ---------- */
+:root{--molla:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1)}
+/* le domande arrivano una dopo l'altra, insistenti */
+h1 .q{transform-origin:0 60%;animation:domanda .8s var(--molla) both;animation-delay:calc(var(--i,0)*.17s + .1s)}
+h1 .q:nth-child(2){--i:1}h1 .q:nth-child(3){--i:2}h1 .q:nth-child(4){--i:3}h1 .q:nth-child(5){--i:4}
+@keyframes domanda{from{opacity:0;transform:translateY(.55em) rotate(-5deg) scale(.82)}}
+.answer.vai span{animation:riga .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:.85s}
+.answer.vai span+span{animation-delay:1s}
+@keyframes riga{from{opacity:0;clip-path:inset(0 100% 0 0);translate:-12px 0}to{clip-path:inset(0 0 0 0)}}
+/* il timbro batte */
+.stamp.batti{animation:timbra .7s var(--molla) both;animation-delay:1.15s}
+@keyframes timbra{from{opacity:0;scale:2.9;rotate:-28deg}12%{opacity:1}}
+/* le copertine seguono il puntatore, a profondità diverse */
+#covers .cover{translate:calc(var(--px,0)*var(--d,0)*1px) calc(var(--py,0)*var(--d,0)*1px)}
+#covers .cover[data-pos="0"]{--d:-7}#covers .cover[data-pos="1"]{--d:7}#covers .cover[data-pos="2"]{--d:19}
+#covers .stamp{translate:calc(var(--px,0)*-16px) calc(var(--py,0)*-16px)}
+/* crocette */
+.chk input:checked::after{animation:crocetta .32s var(--molla) both}
+@keyframes crocetta{from{opacity:0;scale:2.6;rotate:-24deg}}
+/* il foglio affisso si riappende a ogni cambio */
+.affisso.cambio{animation:affiggi .6s var(--molla) both;transform-origin:50% 0}
+.affisso.cambio .mini-stamp{animation:timbra .55s var(--molla) both;animation-delay:.28s}
+@keyframes affiggi{from{opacity:.3;rotate:-3.5deg;translate:0 -22px}}
+/* cambio di edizione: il colore nuovo si apre dal punto del clic */
+::view-transition-old(root){animation:none;z-index:0}
+::view-transition-new(root){animation:apri .75s cubic-bezier(.65,0,.2,1) both;z-index:1}
+@keyframes apri{from{clip-path:circle(0 at var(--vx,50%) var(--vy,50%))}to{clip-path:circle(150vmax at var(--vx,50%) var(--vy,50%))}}
+/* legati allo scorrimento, dove il browser lo sa fare */
+@supports (animation-timeline:view()){
+ h1 .q{animation:domanda .8s var(--molla) both,deriva linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 90vh;animation-delay:calc(var(--i,0)*.17s + .1s),0s}
+ h1 .q:nth-child(odd){--dx:-4vw}h1 .q:nth-child(even){--dx:6vw}
+ @keyframes deriva{to{translate:var(--dx) 0}}
+ #covers{animation:scivola linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+ @keyframes scivola{to{translate:0 -70px;rotate:4deg}}
+ .sheet-img{animation:posa linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
+ @keyframes posa{from{rotate:-7deg;translate:0 70px;scale:.9}}
+ .scheda-ed{animation:ventaglio linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+ .scheda-ed:nth-child(1){--r:-9deg;--tx:60px}.scheda-ed:nth-child(2){--r:0deg;--tx:0px}.scheda-ed:nth-child(3){--r:9deg;--tx:-60px}
+ @keyframes ventaglio{from{rotate:var(--r);translate:var(--tx) 90px}}
+ .head h2{animation:titolo linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
+ @keyframes titolo{from{letter-spacing:.06em;opacity:.25;translate:-28px 0}}
+ .count strong{display:inline-block;animation:conta linear both;animation-timeline:view();animation-range:entry 0% cover 35%;transform-origin:0 100%}
+ @keyframes conta{from{scale:.4;rotate:-10deg}}
+}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#edizioni">Salta al contenuto</a>
@@ -697,12 +744,51 @@ function scegli(id,storia){
  $("foot-motto").textContent=E.chiusa;
  if(storia){const u=new URL(location);u.searchParams.set("edizione",id);history.replaceState(null,"",u)}
 }
-document.addEventListener("click",e=>{const b=e.target.closest("button[data-ed]");if(!b)return;const era=E&&E.id;scegli(b.dataset.ed,true);if(b.classList.contains("scheda-ed")&&era!==b.dataset.ed)$("perche").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-ed]");if(!b)return;const era=E&&E.id,fai=()=>scegli(b.dataset.ed,true);era!==b.dataset.ed&&window.passaggio?window.passaggio(fai,e):fai();if(b.classList.contains("scheda-ed")&&era!==b.dataset.ed)$("perche").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
 scegli(new URLSearchParams(location.search).get("edizione")||document.documentElement.dataset.ed||D.ordine[0],false);
 
 /* ---------- Comparse ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".reveal").forEach(x=>io.observe(x));
+})();
+</script>
+<script id="moto">
+/* Movimento: nastro che accelera con lo scorrimento, copertine col puntatore, timbro, passaggio di edizione. */
+(()=>{
+const fermo=matchMedia("(prefers-reduced-motion:reduce)"),R=document.documentElement,$=id=>document.getElementById(id);
+/* passaggio di edizione: il colore nuovo si apre dal clic */
+window.passaggio=(fai,e)=>{
+ if(!document.startViewTransition||fermo.matches){fai();return}
+ R.style.setProperty("--vx",(e&&e.clientX||innerWidth/2)+"px");R.style.setProperty("--vy",(e&&e.clientY||innerHeight/2)+"px");
+ document.startViewTransition(fai);
+};
+/* timbro e risposta ripartono a ogni cambio di edizione */
+const stamp=document.querySelector("#covers .stamp"),ans=document.querySelector(".answer");
+const ribatti=()=>{[[stamp,"batti"],[ans,"vai"]].forEach(([x,c])=>{if(!x)return;x.classList.remove(c);void x.offsetWidth;x.classList.add(c)})};
+ribatti();
+const giro=$("timbro-giro");giro&&new MutationObserver(ribatti).observe(giro,{childList:true,characterData:true,subtree:true});
+/* il foglio affisso si riappende */
+const aff=$("affisso"),at=$("aff-text");
+at&&new MutationObserver(()=>{aff.classList.remove("cambio");void aff.offsetWidth;aff.classList.add("cambio")}).observe(at,{childList:true,characterData:true,subtree:true});
+if(fermo.matches)return;
+/* copertine: seguono il puntatore */
+const cv=$("covers"),hero=document.querySelector(".hero");
+if(cv&&hero&&matchMedia("(hover:hover)").matches){
+ let tx=0,ty=0,x=0,y=0,vivo=false;
+ const passo=()=>{x+=(tx-x)*.12;y+=(ty-y)*.12;cv.style.setProperty("--px",x.toFixed(3));cv.style.setProperty("--py",y.toFixed(3));
+  if(Math.abs(tx-x)+Math.abs(ty-y)>.002)requestAnimationFrame(passo);else vivo=false};
+ const vai=()=>{if(!vivo){vivo=true;requestAnimationFrame(passo)}};
+ hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;vai()});
+ hero.addEventListener("pointerleave",()=>{tx=ty=0;vai()});
+}
+/* nastro: accelera e cambia verso con lo scorrimento */
+const nastro=$("ticker");
+if(nastro&&nastro.getAnimations){
+ let ultimo=scrollY,spinta=0,gira=false;
+ const an=()=>nastro.getAnimations()[0];
+ const frena=()=>{spinta*=.93;const a=an();if(a)a.playbackRate=1+spinta;if(Math.abs(spinta)>.02)requestAnimationFrame(frena);else{gira=false;if(a)a.playbackRate=1}};
+ addEventListener("scroll",()=>{const d=scrollY-ultimo;ultimo=scrollY;spinta=Math.max(-14,Math.min(14,spinta+d*.09));if(!gira){gira=true;requestAnimationFrame(frena)}},{passive:true});
+}
 })();
 </script>
 </body>
