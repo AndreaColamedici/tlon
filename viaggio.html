@@ -865,6 +865,12 @@ details.info, details.tools { background: transparent; border: 1.5px solid var(-
 .packnote p { margin: 6px 0 0; }
 .quote.grande { font: italic 600 clamp(1.3rem, 4.4vw, 1.6rem)/1.3 var(--cond); color: var(--ink); border-left: 4px solid var(--ed); padding-left: 16px; }
 .quote.grande cite { display: block; margin-top: 10px; font-style: normal; color: var(--ed); }
+
+/* Schermi stretti: la colonna non si allarga oltre lo schermo e la barra in alto si restringe */
+.app { grid-template-columns: minmax(0, 1fr); }
+.trail .dots { min-width: 0; }
+.trail .dots span:not(.walker) { flex: 0 1 8px; min-width: 4px; }
+@media (max-width: 440px) { .trail::before { content: "Il viaggio dell’anno"; } }
 </style>
 
 <div class="app">
