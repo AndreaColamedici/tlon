@@ -67,17 +67,18 @@ h1 span:nth-child(even){color:var(--yellow)}
 .cov hr{border:0;border-top:.6cqw solid currentColor;margin:5cqw 0 4cqw;width:100%}
 .cov i{font:italic 400 11.5cqw/1.05 var(--serif);display:block}
 .cov small{margin-top:auto;font:400 4cqw/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+img.cov{padding:0;display:block;height:auto;object-fit:cover}
 .cov-z{background:var(--zizek);color:#151210}.cov-z i{color:#FFE7DC}
 .cov-b{background:var(--braidotti);color:#151210}.cov-b i{color:#2A3BA8}
 .cov-w{background:var(--wang);color:#151210}.cov-w i{color:#2F6B3F}
-.stack{position:relative;width:min(100%,460px);margin-inline:auto;aspect-ratio:1/1.02}
-.stack .cov{position:absolute;width:46%}
-.stack .cov-z{left:0;top:10%;transform:rotate(-6deg);z-index:1}
-.stack .cov-b{left:27%;top:0;transform:rotate(2deg);z-index:2}
-.stack .cov-w{left:54%;top:16%;transform:rotate(7deg);z-index:3}
+.stack{position:relative;width:min(100%,520px);margin-inline:auto;aspect-ratio:1/.78}
+.stack .cov{position:absolute;width:37%}
+.stack .cov-z{left:0;top:12%;transform:rotate(-5deg);z-index:1}
+.stack .cov-b{left:31.5%;top:2%;transform:rotate(1deg);z-index:2}
+.stack .cov-w{left:63%;top:13%;transform:rotate(5deg);z-index:3}
 .stack .cov{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.stack:hover .cov-z{transform:rotate(-9deg) translate(-8px,-6px)}
-.stack:hover .cov-w{transform:rotate(10deg) translate(8px,-6px)}
+.stack:hover .cov-z{transform:rotate(-7deg) translate(-6px,-6px)}
+.stack:hover .cov-w{transform:rotate(7deg) translate(6px,-6px)}
 .price{position:absolute;right:-6px;bottom:-4px;z-index:5;width:clamp(96px,11vw,132px);aspect-ratio:1;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;text-align:center;transform:rotate(-12deg);box-shadow:0 10px 24px #00000050;font:700 clamp(30px,3.6vw,44px)/.85 var(--cond)}
 .price small{display:block;font:700 10px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
 .caption{font:400 11px/1.5 var(--mono);color:#ffffffcc;letter-spacing:.04em;margin-top:18px;text-align:center}
@@ -251,14 +252,13 @@ footer a{color:#fff}
    </div>
   </div>
   <div>
-   <div class="stack" aria-label="Le prime tre copertine della collana Tre Oci, in lavorazione">
-    <div class="cov cov-z"><b>Slavoj Žižek</b><b>Oleksandra Matvijčuk</b><hr><i>L’eresia europea</i><small>Tre Oci</small></div>
-    <div class="cov cov-b"><b>Rosi Braidotti</b><hr><i>Post-nazionalismo</i><small>Tre Oci</small></div>
-    <div class="cov cov-w"><b>Wang Hui</b><hr><i>Che cos’è l’uguaglianza?</i><small>Tre Oci</small></div>
+   <div class="stack" aria-label="Le prime tre copertine della collana Tre Oci">
+    <img class="cov cov-z" src="img/zizek-matvijcuk-eresia-europea.webp" width="900" height="1473" alt="Copertina: Slavoj Žižek, Oleksandra Matvijčuk, L’eresia europea">
+    <img class="cov cov-b" src="img/braidotti-post-nazionalismo.webp" width="900" height="1473" alt="Copertina: Rosi Braidotti, Post-nazionalismo">
+    <img class="cov cov-w" src="img/wang-hui-uguaglianza.webp" width="900" height="1473" alt="Copertina: Wang Hui, Che cos’è l’uguaglianza?">
     <div class="price" aria-hidden="true"><div>10 €<small>l’uno</small></div></div>
    </div>
-   <p class="caption">Copertine in lavorazione</p>
-  </div>
+     </div>
  </div>
 </header>
 
@@ -308,7 +308,7 @@ footer a{color:#fff}
 
   <article class="libro reveal">
    <div class="col-cov">
-    <div class="cov cov-z"><b>Slavoj Žižek</b><b>Oleksandra Matvijčuk</b><hr><i>L’eresia europea</i><small>Tre Oci</small></div>
+    <img class="cov cov-z" src="img/zizek-matvijcuk-eresia-europea.webp" width="900" height="1473" alt="Copertina: Slavoj Žižek, Oleksandra Matvijčuk, L’eresia europea">
     <p class="dati"><b>Marzo 2027</b><br>Tre Oci · 100 pagine · 11 × 18 cm<br><b>10 euro</b><br>ISBN 9791255542018</p>
    </div>
    <div>
@@ -336,7 +336,7 @@ footer a{color:#fff}
 
   <article class="libro reveal">
    <div class="col-cov">
-    <div class="cov cov-b"><b>Rosi Braidotti</b><hr><i>Post-nazionalismo</i><small>Tre Oci</small></div>
+    <img class="cov cov-b" src="img/braidotti-post-nazionalismo.webp" width="900" height="1473" alt="Copertina: Rosi Braidotti, Post-nazionalismo">
     <p class="dati"><b>Marzo 2027</b><br>Tre Oci · 80 pagine · 11 × 18 cm<br><b>10 euro</b><br>ISBN 9791255541998</p>
    </div>
    <div>
@@ -359,7 +359,7 @@ footer a{color:#fff}
 
   <article class="libro reveal">
    <div class="col-cov">
-    <div class="cov cov-w"><b>Wang Hui</b><hr><i>Che cos’è l’uguaglianza?</i><small>Tre Oci</small></div>
+    <img class="cov cov-w" src="img/wang-hui-uguaglianza.webp" width="900" height="1473" alt="Copertina: Wang Hui, Che cos’è l’uguaglianza?">
     <p class="dati"><b>Aprile 2027</b><br>Tre Oci · 80 pagine · 11 × 18 cm<br><b>10 euro</b><br>ISBN 9791255542056</p>
    </div>
    <div>
@@ -437,7 +437,7 @@ footer a{color:#fff}
  <div class="wrap">
   <div class="head reveal">
    <div><div class="label">05 · Il calendario</div><h2>Tre mesi, cinque libri.</h2></div>
-   <p class="intro">Le copertine sono in lavorazione. Per materiali, estratti e copie di lettura scrivete a noi.</p>
+   <p class="intro">Le copertine di Cornelio e Battilocchi sono in lavorazione. Per materiali, estratti e copie di lettura scrivete a noi.</p>
   </div>
   <div class="cal reveal">
    <div><h3>Marzo</h3><ul>
