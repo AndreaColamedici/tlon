@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cedola 2 · marzo–maggio 2027 · Edizioni Tlon</title>
+<meta name="description" content="Le novità di Edizioni Tlon da marzo a maggio 2027, raccontate per chi le porta in libreria: la collana Tre Oci, Giorgiomaria Cornelio, Bianca Battilocchi.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#D91F29">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../libretto/fonts/IBMPlexSansCond-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Plex Cond";src:url(../libretto/fonts/IBMPlexSansCond-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Cond";src:url(../libretto/fonts/IBMPlexSansCond-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plex Cond";src:url(../libretto/fonts/IBMPlexSansCond-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(../libretto/fonts/IBMPlexMono-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(../libretto/fonts/IBMPlexMono-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+ --red:#D91F29;--yellow:#FDD721;--ink:#1A1918;--paper:#F5F1E8;--sheet:#FFFEFB;
+ --muted:#6E6A63;--line:#D9D2C5;--line-dark:#3A3835;
+ --pink:#FF2D9B;--navy:#1B2A5C;
+ --zizek:#E2492B;--braidotti:#F3DCD6;--wang:#EFE9D2;
+ --cond:"Plex Cond","IBM Plex Sans Condensed","Arial Narrow",sans-serif;
+ --mono:"Plex Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;
+ --serif:"Hoefler Text","Iowan Old Style",Georgia,serif;
+ --wrap:min(1180px,calc(100% - 40px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 19px/1.5 var(--cond)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{width:var(--wrap);margin-inline:auto}
+.label{font:400 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+p{margin:0 0 16px}
+
+/* barra */
+.topbar{position:sticky;top:0;z-index:30;background:var(--ink);color:#EDE7DC;font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
+.topbar nav{display:flex;gap:20px;overflow-x:auto;white-space:nowrap}
+.topbar a{text-decoration:none;border-bottom:1px solid #ffffff55;padding-bottom:2px}
+.topbar a:hover{border-color:var(--yellow);color:var(--yellow)}
+
+/* hero */
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden;padding:clamp(40px,6vw,84px) 0 clamp(64px,8vw,104px)}
+.hero::before{content:"";position:absolute;inset:14px;border:1px solid #ffffff60;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center;position:relative;z-index:1}
+.hero .label{color:#FFE9A6}
+h1{font:700 clamp(46px,8.4vw,124px)/.86 var(--cond);letter-spacing:-.035em;text-transform:uppercase;margin:18px 0 24px}
+h1 span{display:block}
+h1 span:nth-child(even){color:var(--yellow)}
+.answer{font:700 clamp(21px,2.4vw,30px)/1.2 var(--cond);text-transform:uppercase;margin:0 0 22px}
+.answer span{display:block}.answer span+span{color:var(--yellow)}
+.hero-lead{font-size:clamp(18px,1.6vw,21px);line-height:1.45;color:#ffffffe8;max-width:540px;margin:0 0 16px}
+.hero-meta{font:400 12px/1.9 var(--mono);color:#ffffffcc;letter-spacing:.06em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:14px 22px;font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn-yellow{background:var(--yellow);color:var(--ink)}.btn-yellow:hover{box-shadow:4px 4px 0 var(--ink)}
+.btn-ghost{border-color:#ffffffb0;color:#fff;background:transparent}.btn-ghost:hover{background:#ffffff14}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{box-shadow:4px 4px 0 var(--red)}
+
+/* copertine disegnate */
+.cov{aspect-ratio:11/18;padding:9% 9% 8%;display:flex;flex-direction:column;box-shadow:0 26px 50px -12px #00000080,0 6px 14px #00000040;position:relative;container-type:inline-size}
+.cov b{font:700 12.5cqw/.95 var(--cond);letter-spacing:-.01em;text-transform:uppercase;display:block}
+.cov hr{border:0;border-top:.6cqw solid currentColor;margin:5cqw 0 4cqw;width:100%}
+.cov i{font:italic 400 11.5cqw/1.05 var(--serif);display:block}
+.cov small{margin-top:auto;font:400 4cqw/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.cov-z{background:var(--zizek);color:#151210}.cov-z i{color:#FFE7DC}
+.cov-b{background:var(--braidotti);color:#151210}.cov-b i{color:#2A3BA8}
+.cov-w{background:var(--wang);color:#151210}.cov-w i{color:#2F6B3F}
+.stack{position:relative;width:min(100%,460px);margin-inline:auto;aspect-ratio:1/1.02}
+.stack .cov{position:absolute;width:46%}
+.stack .cov-z{left:0;top:10%;transform:rotate(-6deg);z-index:1}
+.stack .cov-b{left:27%;top:0;transform:rotate(2deg);z-index:2}
+.stack .cov-w{left:54%;top:16%;transform:rotate(7deg);z-index:3}
+.stack .cov{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.stack:hover .cov-z{transform:rotate(-9deg) translate(-8px,-6px)}
+.stack:hover .cov-w{transform:rotate(10deg) translate(8px,-6px)}
+.price{position:absolute;right:-6px;bottom:-4px;z-index:5;width:clamp(96px,11vw,132px);aspect-ratio:1;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;text-align:center;transform:rotate(-12deg);box-shadow:0 10px 24px #00000050;font:700 clamp(30px,3.6vw,44px)/.85 var(--cond)}
+.price small{display:block;font:700 10px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+.caption{font:400 11px/1.5 var(--mono);color:#ffffffcc;letter-spacing:.04em;margin-top:18px;text-align:center}
+
+/* nastro */
+.ticker{background:var(--yellow);overflow:hidden;border-block:1.5px solid var(--ink)}
+.ticker-track{display:flex;width:max-content;animation:scorri 60s linear infinite}
+.ticker span{font:700 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:15px 0;white-space:nowrap}
+.ticker span::after{content:"✕";margin:0 24px;color:var(--red)}
+@keyframes scorri{to{transform:translateX(-50%)}}
+
+/* sezioni */
+section{padding:clamp(60px,8vw,108px) 0}
+.head{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px 56px;align-items:end;margin-bottom:clamp(30px,4.5vw,52px)}
+.head .label{color:var(--red)}
+h2{font:700 clamp(40px,5.8vw,78px)/.9 var(--cond);letter-spacing:-.03em;text-transform:uppercase;margin:12px 0 0}
+.intro{font-size:clamp(19px,1.8vw,23px);line-height:1.45;margin:0;max-width:620px;color:#34312D}
+.white{background:var(--sheet)}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .head .label{color:var(--yellow)}.dark .intro{color:#CFC8BC}
+
+/* da dire */
+.dire{background:var(--ink);color:var(--paper);padding:clamp(24px,3.4vw,40px);position:relative;margin:0 0 clamp(28px,4vw,44px)}
+.dire .label{color:var(--yellow);margin-bottom:12px}
+.dire blockquote{margin:0 0 20px;font:600 clamp(22px,2.5vw,32px)/1.25 var(--cond)}
+.dire blockquote em{font-style:normal;color:var(--yellow)}
+.pink .dire{background:var(--ink)}
+.pink .dire .label{color:var(--yellow)}
+.copia{all:unset;cursor:pointer;font:700 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1.5px solid #ffffff80;padding:12px 16px;color:#fff}
+.copia:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+
+.counts{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink);margin-bottom:clamp(28px,4vw,44px)}
+.count{padding:22px 20px;border-left:1.5px solid var(--ink)}
+.count:first-child{border-left:0}
+.count strong{display:block;font:700 clamp(40px,5vw,68px)/.9 var(--cond);letter-spacing:-.03em;color:var(--red)}
+.count b{display:block;font:700 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:10px 0 6px}
+.count p{font-size:16px;line-height:1.35;margin:0;color:#4a4641}
+
+.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tre article{border-top:4px solid var(--red);padding-top:16px}
+.tre h3{font:700 26px/1.05 var(--cond);text-transform:uppercase;letter-spacing:-.01em;margin:0 0 8px}
+.tre p{font-size:18px;margin:0;color:#34312D}
+
+.settanta{margin-top:clamp(32px,5vw,56px);background:var(--yellow);border:1.5px solid var(--ink);padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,40px);align-items:center}
+.settanta strong{font:700 clamp(64px,10vw,140px)/.8 var(--cond);letter-spacing:-.05em}
+.settanta p{font:600 clamp(20px,2.1vw,27px)/1.25 var(--cond);margin:0}
+.settanta span{display:block;font:400 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+
+/* schede libro */
+.libro{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4.5vw,64px);padding:clamp(36px,5vw,60px) 0;border-top:1.5px solid var(--ink)}
+.libro:first-of-type{border-top:0;padding-top:0}
+.libro .col-cov{position:sticky;top:70px;align-self:start}
+.libro .col-cov .cov{width:min(100%,260px)}
+.dati{font:400 12px/1.9 var(--mono);letter-spacing:.04em;margin-top:20px;color:#4a4641}
+.dati b{color:var(--ink)}
+.mese{display:inline-block;background:var(--ink);color:#fff;font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:8px 10px;margin-bottom:14px}
+.libro h3{font:700 clamp(34px,4.4vw,58px)/.92 var(--cond);letter-spacing:-.03em;text-transform:uppercase;margin:0 0 6px}
+.autori{font:600 clamp(19px,1.8vw,23px)/1.25 var(--cond);margin:0 0 20px;color:var(--red)}
+.frase{font:700 clamp(23px,2.5vw,32px)/1.18 var(--cond);margin:0 0 22px;padding-left:16px;border-left:6px solid var(--red)}
+.libro p{max-width:700px}
+.k{font:700 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:26px 0 10px}
+.chips{display:grid;gap:8px;margin:0;padding:0;list-style:none;max-width:700px}
+.chips li{background:var(--sheet);border:1px solid var(--line);padding:11px 14px;font-size:18px;line-height:1.35}
+.white .chips li{background:var(--paper)}
+.cit{font:italic 400 clamp(21px,2.2vw,27px)/1.3 var(--serif);margin:0 0 10px;max-width:700px}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:8px 32px;max-width:700px}
+.due p{font-size:17.5px;margin:0;line-height:1.4}
+
+/* cornelio */
+.pink{background:var(--pink);color:#120A0E;position:relative;overflow:hidden}
+.pink .label{color:#120A0E}
+.pink h2{font-size:clamp(62px,13vw,200px);line-height:.8;letter-spacing:-.045em;margin:14px 0 22px}
+.pink h2 span{display:block}.pink h2 span:last-child{color:#fff}
+.sotto{font:700 clamp(22px,2.6vw,34px)/1.1 var(--cond);margin:0 0 clamp(28px,4vw,48px)}
+.sotto small{display:block;font:400 12px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-top:10px}
+.c-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4.5vw,64px);align-items:start}
+.grido{font:700 clamp(28px,3.4vw,46px)/1.05 var(--cond);text-transform:uppercase;letter-spacing:-.02em;margin:0 0 22px}
+.grido span{background:#120A0E;color:#fff;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pink p{font-size:clamp(19px,1.7vw,22px);line-height:1.45;max-width:640px}
+.pink p strong{font-weight:700}
+.insulti-k{font:700 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px}
+.insulti{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px;padding:0;list-style:none}
+.insulti li{display:flex}
+.ins{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;width:100%;cursor:pointer;background:#120A0E;color:#fff;padding:16px 16px 14px;min-height:150px;position:relative;transition:background .25s,color .25s,transform .2s}
+.ins:hover{transform:translate(-2px,-2px)}
+.ins .n{font:400 10px/1 var(--mono);letter-spacing:.12em;opacity:.7}
+.ins .w{display:block;font:700 clamp(26px,3vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:-.02em;margin-top:8px;text-decoration:line-through transparent 4px;transition:text-decoration-color .25s}
+.ins .g{display:block;font:600 16px/1.25 var(--cond);margin-top:8px;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s}
+.ins[aria-pressed="true"],.ins:hover{background:#fff;color:#120A0E}
+.ins[aria-pressed="true"] .w,.ins:hover .w{text-decoration-color:var(--pink)}
+.ins[aria-pressed="true"] .g,.ins:hover .g{opacity:1;transform:none}
+.tocca{font:400 11px/1.5 var(--mono);letter-spacing:.06em}
+.pink .dire{margin-top:clamp(32px,5vw,56px)}
+.pink .due{max-width:none;margin-top:8px}
+.pink .due p{font-size:18px}
+.pink .k{color:#120A0E}
+.pink .dati{color:#120A0E}
+
+/* battilocchi */
+.navy{background:var(--navy);color:#F3EFE6}
+.navy .label{color:#F0A08C}
+.b-grid{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:clamp(24px,4.5vw,64px);align-items:center}
+.cov-q{aspect-ratio:1;background:#172452;border:1px solid #ffffff30;padding:12%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 26px 50px -12px #00000080;container-type:inline-size}
+.cov-q small{font:400 4.6cqw/1 var(--cond);letter-spacing:.22em;text-transform:uppercase}
+.cov-q i{font:400 17cqw/1.02 var(--serif);font-style:normal}
+.cov-q i em{color:#F0A08C}
+.navy h2{font-size:clamp(40px,5.4vw,72px)}
+.navy p{font-size:clamp(19px,1.7vw,22px);max-width:640px;color:#E4DFD4}
+.navy .frase{border-color:#F0A08C;color:#fff}
+.navy .dati{color:#C9C3B6}.navy .dati b{color:#fff}
+
+/* calendario */
+.cal{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink)}
+.cal div{padding:22px;border-left:1.5px solid var(--ink)}
+.cal div:first-child{border-left:0}
+.cal h3{font:700 clamp(34px,4vw,54px)/.9 var(--cond);text-transform:uppercase;letter-spacing:-.03em;margin:0 0 14px;color:var(--red)}
+.cal ul{margin:0;padding:0;list-style:none}
+.cal li{padding:10px 0;border-top:1px solid var(--line);font-size:18px;line-height:1.3}
+.cal li b{display:block;font-weight:700}
+.cal li span{font:400 12px/1.6 var(--mono);color:var(--muted)}
+
+footer{background:var(--ink);color:#CFC8BC;padding:36px 0;font:400 12px/1.8 var(--mono);letter-spacing:.04em}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#fff}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+ .hero-grid,.head,.c-grid,.b-grid,.libro{grid-template-columns:1fr}
+ .libro .col-cov{position:static}
+ .libro .col-cov .cov{width:min(60%,220px)}
+ .cov-q{width:min(70%,260px)}
+ .counts{grid-template-columns:1fr 1fr}
+ .count:nth-child(3){border-left:0}
+ .count:nth-child(n+3){border-top:1.5px solid var(--ink)}
+ .tre,.cal,.due{grid-template-columns:1fr}
+ .cal div{border-left:0;border-top:1.5px solid var(--ink)}.cal div:first-child{border-top:0}
+ .settanta{grid-template-columns:1fr}
+ .topbar .wrap>span{display:none}
+ .stack{margin-top:10px}
+}
+@media (max-width:460px){.insulti{grid-template-columns:1fr}.ins{min-height:0}}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .ticker-track{animation:none}
+ .reveal{opacity:1;transform:none;transition:none}
+ .btn,.ins,.stack .cov{transition:none}
+}
+@media print{.topbar,.ticker,.copia,.actions{display:none}.reveal{opacity:1;transform:none}.ins .g{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+ <span>Edizioni Tlon · Cedola 2 · 2027</span>
+ <nav aria-label="Sezioni"><a href="#treoci">Tre Oci</a><a href="#libri">I tre titoli</a><a href="#cornelio">Cornelio</a><a href="#battilocchi">Battilocchi</a><a href="#calendario">Calendario</a></nav>
+</div></div>
+
+<header class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="label">Cedola 2 · marzo–maggio 2027 · per chi li porta in libreria</div>
+   <h1><span>«La migliore</span><span>collana</span><span>di libri</span><span>al mondo».</span></h1>
+   <p class="answer"><span>Lo dice Slavoj Žižek.</span><span>Da marzo è in italiano. A 10 euro.</span></p>
+   <p class="hero-lead">Cinque novità in tre mesi. Tre aprono Tre Oci, la collana del Berggruen Institute che arriva in Italia per la prima volta. Una è il pamphlet di cui si discuterà questa primavera. Una è la poesia che gioca.</p>
+   <p class="hero-meta">Žižek e Matvijčuk · Braidotti · Wang Hui · Cornelio · Battilocchi</p>
+   <div class="actions">
+    <a class="btn btn-yellow" href="#treoci">Tre Oci in venti secondi</a>
+    <a class="btn btn-ghost" href="#cornelio">Perché ci vogliono tristi?</a>
+   </div>
+  </div>
+  <div>
+   <div class="stack" aria-label="Le prime tre copertine della collana Tre Oci, in lavorazione">
+    <div class="cov cov-z"><b>Slavoj Žižek</b><b>Oleksandra Matvijčuk</b><hr><i>L’eresia europea</i><small>Tre Oci</small></div>
+    <div class="cov cov-b"><b>Rosi Braidotti</b><hr><i>Post-nazionalismo</i><small>Tre Oci</small></div>
+    <div class="cov cov-w"><b>Wang Hui</b><hr><i>Che cos’è l’uguaglianza?</i><small>Tre Oci</small></div>
+    <div class="price" aria-hidden="true"><div>10 €<small>l’uno</small></div></div>
+   </div>
+   <p class="caption">Copertine in lavorazione</p>
+  </div>
+ </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<main>
+
+<section id="treoci" class="white">
+ <div class="wrap">
+  <div class="head reveal">
+   <div><div class="label">01 · La collana nuova</div><h2>Un’idea sola, fino in fondo.</h2></div>
+   <p class="intro">Alla Giudecca c’è un palazzo che guarda la laguna da tre grandi finestre: i veneziani le chiamano «tre oci», tre occhi. È la sede europea del Berggruen Institute. Lì i filosofi più ascoltati del mondo vengono a fare lezione, e ogni lezione diventa un libro breve.</p>
+  </div>
+
+  <div class="dire reveal">
+   <div class="label">Da dire al libraio, in venti secondi</div>
+   <blockquote id="p-treoci">Žižek l’ha chiamata <em>«la migliore collana di libri al mondo»</em>. Sono le lezioni che i grandi filosofi tengono a Venezia, alla Casa dei Tre Oci: libri da cento pagine, un’idea sola portata fino in fondo. Escono in italiano per la prima volta, <em>a 10 euro</em>. Si aprono con Žižek, Braidotti e Wang Hui, nei giorni in cui l’Europa compie settant’anni.</blockquote>
+   <button class="copia" type="button" data-copia="p-treoci">Copia il testo</button>
+  </div>
+
+  <div class="counts reveal">
+   <div class="count"><strong>10 €</strong><b>Il prezzo</b><p>Nomi da saggistica maggiore al prezzo di un acquisto d’impulso.</p></div>
+   <div class="count"><strong>80–100</strong><b>Le pagine</b><p>Si leggono in una sera. Formato tascabile, 11 × 18 cm.</p></div>
+   <div class="count"><strong>3</strong><b>I titoli d’apertura</b><p>Due a marzo, uno ad aprile. Stanno in pila insieme.</p></div>
+   <div class="count"><strong>1ª</strong><b>Volta in italiano</b><p>La serie che il Berggruen pubblica in inglese, diretta da Laurent de Sutter.</p></div>
+  </div>
+
+  <div class="tre reveal">
+   <article><h3>Tre nomi, tre pubblici</h3><p>Žižek per chi segue la politica e il pensiero pop. Braidotti per scuole, festival, lettrici e lettori di filosofia italiana. Wang Hui per chi vuole capire come pensa la Cina.</p></article>
+   <article><h3>Una pila sola</h3><p>Stesso formato, stesso prezzo, stessa mano grafica: la collana si riconosce da lontano. Tre libri fanno 30 euro e si vendono anche in terna.</p></article>
+   <article><h3>Due filoni</h3><p>Geofilosofia, che mette in dialogo tradizioni di pensiero diverse. Europa2057, che guarda al centenario dei Trattati di Roma per ripensare l’Europa di oggi.</p></article>
+  </div>
+
+  <div class="settanta reveal">
+   <strong>70</strong>
+   <p><span>25 marzo 1957 → 25 marzo 2027</span>I Trattati di Roma compiono settant’anni proprio nel mese in cui la collana arriva in libreria. L’Europa sarà su tutti i giornali, e questi sono i libri per parlarne.</p>
+  </div>
+ </div>
+</section>
+
+<section id="libri">
+ <div class="wrap">
+  <div class="head reveal">
+   <div><div class="label">02 · I tre titoli d’apertura</div><h2>Di che cosa parlano.</h2></div>
+   <p class="intro">Per ognuno: la frase che lo vende, che cosa c’è dentro, le immagini che restano in testa e una citazione da ripetere così com’è.</p>
+  </div>
+
+  <article class="libro reveal">
+   <div class="col-cov">
+    <div class="cov cov-z"><b>Slavoj Žižek</b><b>Oleksandra Matvijčuk</b><hr><i>L’eresia europea</i><small>Tre Oci</small></div>
+    <p class="dati"><b>Marzo 2027</b><br>Tre Oci · 100 pagine · 11 × 18 cm<br><b>10 euro</b><br>ISBN 9791255542018</p>
+   </div>
+   <div>
+    <span class="mese">Marzo 2027</span>
+    <h3>L’eresia europea</h3>
+    <p class="autori">Slavoj Žižek, Oleksandra Matvijčuk</p>
+    <p class="frase">Per salvare l’Europa bisogna diventare eretici. Lo dice Žižek, e gli risponde da Kiev una premio Nobel per la pace.</p>
+    <p>Il vecchio ordine mondiale è finito, e a smontarlo sono state le grandi potenze. Trump e Putin accusano l’Europa di cancellare la civiltà mentre lo fanno loro. Per Žižek l’idea europea di un’emancipazione che valga per tutti si salva con un gesto solo: staccarsi dal corpo esausto della democrazia liberale e proclamare l’indipendenza dell’Europa unita.</p>
+    <p>Poi parla Oleksandra Matvijčuk, che guida il Center for Civil Liberties di Kiev, Nobel per la pace 2022. Racconta un ordine internazionale crollato e un’Europa di «consumatori di democrazia», e chiede un nuovo Illuminismo. I due testi nascono dallo stesso incontro in Campidoglio, il 25 marzo 2026.</p>
+    <div class="k">Le immagini che restano</div>
+    <ul class="chips">
+     <li>Il governatore di Kaliningrad che dà a Kant la colpa della guerra in Ucraina.</li>
+     <li>Von der Leyen, Putin e Trump interrogano Dio. Alla fine Dio scoppia a piangere.</li>
+     <li>L’insegnante di Kiev che fa lezione al gelo, accanto a un generatore.</li>
+     <li>Il filosofo ucraino che in cella tiene lezioni di filosofia ai ratti.</li>
+    </ul>
+    <div class="k">Da ripetere</div>
+    <p class="cit">«I pacifisti dimenticano che gli occupanti vogliono sempre la pace.»</p>
+    <div class="due">
+     <div><div class="k">A chi</div><p>A chi legge Žižek e a chi vuole cominciare da un testo breve. A chi si chiede che fine farà l’Europa tra Trump, Putin e Xi.</p></div>
+     <div><div class="k">Sullo scaffale con</div><p>Žižek, <em>Contro il progresso</em> (Ponte alle Grazie). Da Empoli, <em>L’ora dei predatori</em> (Einaudi).</p></div>
+    </div>
+   </div>
+  </article>
+
+  <article class="libro reveal">
+   <div class="col-cov">
+    <div class="cov cov-b"><b>Rosi Braidotti</b><hr><i>Post-nazionalismo</i><small>Tre Oci</small></div>
+    <p class="dati"><b>Marzo 2027</b><br>Tre Oci · 80 pagine · 11 × 18 cm<br><b>10 euro</b><br>ISBN 9791255541998</p>
+   </div>
+   <div>
+    <span class="mese">Marzo 2027</span>
+    <h3>Post-nazionalismo</h3>
+    <p class="autori">Rosi Braidotti</p>
+    <p class="frase">All’Europa non mancano le regole. Manca l’amore. Europei non si nasce, si diventa.</p>
+    <p>Perché l’Europa non riesce a farsi amare, mentre nazioni e campanili tengono così forte? Braidotti lo chiama deficit d’amore. L’Unione funziona meglio di quanto crediamo, ma ci manca un immaginario per la vita postnazionale che già facciamo.</p>
+    <p>Lei parte da sé: nata sul confine friulano, emigrata in Australia, formata a Parigi, professoressa in Olanda. Ha scoperto di essere europea quando ha lasciato l’Europa. E ricorda da dove viene l’Unione: da Ventotene, da Spinelli, Rossi, Colorni e Ursula Hirschmann. È un progetto nato antifascista. Contro il catastrofismo e la «retorica del lamento», chiede di innamorarsi di nuovo del sogno europeo.</p>
+    <div class="k">Da ripetere</div>
+    <p class="cit">«Non sogniamo abbastanza sogni europei.»</p>
+    <p class="cit">«La disperazione non è un progetto.»</p>
+    <p class="cit">«Il fascismo è il colonialismo che torna a casa.»</p>
+    <div class="due">
+     <div><div class="k">A chi</div><p>È il più accessibile dei tre. Per scuole, festival, gruppi di lettura, e per il 9 maggio, Festa dell’Europa: il libro nasce da una lezione tenuta quel giorno.</p></div>
+     <div><div class="k">Sullo scaffale con</div><p>Spinelli, Rossi, Colorni, <em>Il manifesto di Ventotene</em> (People). Garton Ash, <em>Patrie</em> (Garzanti).</p></div>
+    </div>
+   </div>
+  </article>
+
+  <article class="libro reveal">
+   <div class="col-cov">
+    <div class="cov cov-w"><b>Wang Hui</b><hr><i>Che cos’è l’uguaglianza?</i><small>Tre Oci</small></div>
+    <p class="dati"><b>Aprile 2027</b><br>Tre Oci · 80 pagine · 11 × 18 cm<br><b>10 euro</b><br>ISBN 9791255542056</p>
+   </div>
+   <div>
+    <span class="mese">Aprile 2027</span>
+    <h3>Che cos’è l’uguaglianza?</h3>
+    <p class="autori">Wang Hui</p>
+    <p class="frase">Perché nessuno si sente più rappresentato? La risposta di uno dei più influenti intellettuali cinesi: abbiamo un’idea troppo povera di uguaglianza.</p>
+    <p>Partiti, media e istituzioni non corrispondono più alle società che governano, in Europa come in Cina. Wang Hui la chiama frattura della rappresentanza. Sotto c’è il modo in cui pensiamo l’uguaglianza: pari opportunità, redistribuzione, capacità. Lui ne aggiunge una quarta, presa dal pensiero cinese: l’uguaglianza di tutte le cose, che parte dalle differenze e non le cancella, e toglie persone e natura dalla logica dello scambio.</p>
+    <p>Poi guarda l’Unione europea nello specchio della storia cinese: un centro debole tenuto insieme da leggi, come la Cina antica prima dell’unificazione. E propone un’idea che serve anche a noi: una società che sta insieme senza essere omogenea.</p>
+    <div class="k">Da ripetere</div>
+    <p class="cit">«L’identità implica sempre un’esclusione: non soltanto dell’altro, ma anche della propria stessa ricchezza.»</p>
+    <div class="due">
+     <div><div class="k">A chi</div><p>A chi legge filosofia politica e a chi vuole capire la Cina da dentro. Wang Hui insegna a Tsinghua, a Pechino. Nel 2026 i Lincei gli hanno dato il premio Feltrinelli.</p></div>
+     <div><div class="k">Sullo scaffale con</div><p>Piketty, <em>Il capitale nel XXI secolo</em> (Bompiani). Sen, <em>Lo sviluppo è libertà</em> (Mondadori).</p></div>
+    </div>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section id="cornelio" class="pink">
+ <div class="wrap">
+  <div class="label reveal">03 · Aprile 2027 · il pamphlet della primavera</div>
+  <h2 class="reveal"><span>Perché</span><span>ci vogliono</span><span>tristi?</span></h2>
+  <p class="sotto reveal">La gioia per dispetto<small>Giorgiomaria Cornelio</small></p>
+
+  <div class="c-grid">
+   <div class="reveal">
+    <p class="grido"><span>Un insulto vuole renderti triste. La risposta più alta è la gioia.</span></p>
+    <p>Il 30 settembre 2026, a Bologna, un uomo con una bottiglia in mano urla a Giorgiomaria Cornelio e ai suoi amici: <strong>«Froci, stranieri, vi ammazzo»</strong>. Per lui non è la prima volta. Da bambino, a Vallecascia, lui e i suoi compagni erano «froci per colpa dei fumi della fornace». Oggi <em>I fumi della fornace</em> è il nome della festa di poesia che dirige.</p>
+    <p><strong>Questo libro racconta come si fa: come si prende un insulto e se ne fa una festa.</strong></p>
+    <p>La tesi dà fastidio a tutti, ed è per questo che se ne parlerà. Chi ti insulta ti vuole triste. Ma anche chi ti difende in nome della purezza ha bisogno della tua ferita. Cornelio sceglie la risposta che nessuno dei due sopporta: essere felici, per dispetto.</p>
+    <p>Dentro ci sono Cicciolina e Tony Effe, Michela Murgia e le sfilate, Melania Trump che copia Michelle Obama, Dürer accanto al selfie di Paris Hilton, Wanna Marchi e TikTok.</p>
+   </div>
+   <div class="reveal">
+    <p class="insulti-k">Otto insulti, otto capitoli</p>
+    <ul class="insulti" id="insulti"></ul>
+    <p class="tocca">Tocca un insulto: sotto c’è la gioia che ne è nata.</p>
+   </div>
+  </div>
+
+  <div class="dire reveal">
+   <div class="label">Da dire al libraio, in venti secondi</div>
+   <blockquote id="p-cornelio">Gli hanno urlato <em>«froci, stranieri, vi ammazzo»</em> e lui ha risposto con un libro sulla gioia. Otto insulti, otto capitoli: Cornelio ti spiega come si prende una parola che ferisce e se ne fa una festa. Novanta pagine, <em>12 euro</em>: si legge in una sera, si regala, e fa litigare per settimane.</blockquote>
+   <button class="copia" type="button" data-copia="p-cornelio">Copia il testo</button>
+  </div>
+
+  <div class="due reveal">
+   <div><div class="k">A chi</div><p>A chi è stato insultato, a scuola, al lavoro o online. A lettrici e lettori queer, a genitori e insegnanti. A chi ama la poesia e a chi arriva dalla moda e dall’arte.</p></div>
+   <div><div class="k">Sullo scaffale con</div><p>Baldwin, <em>La prossima volta il fuoco</em> (Fandango). Murgia, <em>Stai zitta</em> (Einaudi). Mieli, <em>Elementi di critica omosessuale</em> (Feltrinelli).</p></div>
+   <div><div class="k">L’autore</div><p>Poeta, scrittore, regista. Scrive su «la Repubblica», «Domani», «Il Tascabile». Con noi ha già pubblicato <em>La specie storta</em>, <em>Fossili di rivolta</em> e <em>L’ufficio delle tenebre</em>.</p></div>
+   <div><div class="k">Il libro</div><p class="dati" style="margin:0">Hrönir · 90 pagine · 11 × 18 cm<br><b>12 euro</b> · ISBN 9791255542070</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="battilocchi" class="navy">
+ <div class="wrap b-grid">
+  <div class="reveal">
+   <div class="cov-q"><small>Bianca Battilocchi</small><i>Dove vanno <em>i piedi</em></i></div>
+  </div>
+  <div class="reveal">
+   <div class="label">04 · Maggio 2027 · poesia</div>
+   <h2>Dove vanno i piedi</h2>
+   <p class="autori" style="color:#F0A08C">Bianca Battilocchi</p>
+   <p class="frase">Il dovere ci tiene a terra, il desiderio spinge altrove. In mezzo c’è questo libro, giocoso e inquieto.</p>
+   <p>Poesie e brevi prose in tre movimenti: amore, follia, riti, visioni d’artista. Battilocchi procede per filastrocche, collage e cortocircuiti di immagini. Ha studiato a Parma, alla Sorbonne Nouvelle e al Trinity College di Dublino, dove ha lavorato sui tarocchi di Emilio Villa.</p>
+   <p>Per chi legge poesia contemporanea e ama la linea sperimentale italiana. Per chi nella poesia cerca il gioco, l’ironia e la visione.</p>
+   <p class="dati"><b>Maggio 2027</b> · Controcielo · 120 pagine · 16 × 16 cm · <b>16 euro</b> · ISBN 9791255542063<br>Sullo scaffale con Szymborska, Gualtieri e <em>La specie storta</em> di Cornelio</p>
+  </div>
+ </div>
+</section>
+
+<section id="calendario" class="white">
+ <div class="wrap">
+  <div class="head reveal">
+   <div><div class="label">05 · Il calendario</div><h2>Tre mesi, cinque libri.</h2></div>
+   <p class="intro">Le copertine sono in lavorazione. Per materiali, estratti e copie di lettura scrivete a noi.</p>
+  </div>
+  <div class="cal reveal">
+   <div><h3>Marzo</h3><ul>
+    <li><b>L’eresia europea</b>Žižek, Matvijčuk<br><span>Tre Oci · 10 €</span></li>
+    <li><b>Post-nazionalismo</b>Rosi Braidotti<br><span>Tre Oci · 10 €</span></li>
+   </ul></div>
+   <div><h3>Aprile</h3><ul>
+    <li><b>Che cos’è l’uguaglianza?</b>Wang Hui<br><span>Tre Oci · 10 €</span></li>
+    <li><b>Perché ci vogliono tristi?</b>Giorgiomaria Cornelio<br><span>Hrönir · 12 €</span></li>
+   </ul></div>
+   <div><h3>Maggio</h3><ul>
+    <li><b>Dove vanno i piedi</b>Bianca Battilocchi<br><span>Controcielo · 16 €</span></li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+ <span>Edizioni Tlon · Cedola 2 · marzo–maggio 2027</span>
+ <span><a href="mailto:commerciale@tlon.it">commerciale@tlon.it</a></span>
+</div></footer>
+
+<script>
+(function(){
+ var voci=["Slavoj Žižek","Oleksandra Matvijčuk","Rosi Braidotti","Wang Hui","Tre Oci a 10 euro","Giorgiomaria Cornelio","La gioia per dispetto","Bianca Battilocchi","25 marzo 2027: l’Europa compie settant’anni","Per la prima volta in italiano"];
+ var t=document.getElementById("ticker");
+ for(var r=0;r<2;r++){voci.forEach(function(v){var s=document.createElement("span");s.textContent=v;t.appendChild(s);});}
+
+ var ins=[
+  ["Frocio","La festa che porta il nome dell’insulto."],
+  ["Straniero","Rifiutare la parte della vittima."],
+  ["Pervertito","Il piacere del gioco e della maschera."],
+  ["Puttana","«Gioia e rivoluzione»."],
+  ["Frivolo","L’abito come festa del corpo."],
+  ["Copione","Il piacere di rubare e riscrivere."],
+  ["Tossico","Convivere con l’impuro, con stile."],
+  ["Narcisista","Il selfie come metamorfosi."]
+ ];
+ var ul=document.getElementById("insulti");
+ ins.forEach(function(x,i){
+  var li=document.createElement("li"),b=document.createElement("button");
+  b.type="button";b.className="ins";b.setAttribute("aria-pressed","false");
+  var n=document.createElement("span");n.className="n";n.textContent="0"+(i+1);
+  var w=document.createElement("span");w.className="w";w.textContent=x[0];
+  var g=document.createElement("span");g.className="g";g.textContent=x[1];
+  b.appendChild(n);b.appendChild(w);b.appendChild(g);
+  b.addEventListener("click",function(){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");});
+  li.appendChild(b);ul.appendChild(li);
+ });
+
+ document.querySelectorAll(".copia").forEach(function(b){
+  b.addEventListener("click",function(){
+   var testo=document.getElementById(b.dataset.copia).textContent.trim();
+   var ok=function(){var o=b.textContent;b.textContent="Copiato";setTimeout(function(){b.textContent=o;},1600);};
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(testo).then(ok,function(){});}
+  });
+ });
+
+ var els=document.querySelectorAll(".reveal");
+ if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px"});
+  els.forEach(function(x){io.observe(x);});
+ }else{els.forEach(function(x){x.classList.add("in");});}
+})();
+</script>
+</body>
+</html>
