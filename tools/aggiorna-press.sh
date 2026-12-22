@@ -1,6 +1,6 @@
 #!/bin/bash
 # Rigenera press.html e press-en.html dal dossier mappatura-citazioni del Castello
-# e pubblica su tlon.it se qualcosa e' cambiato. Gira da launchd (it.tlon.press).
+# e pubblica su tlon.it se qualcosa e' cambiato. Gira da launchd (it.tlon.press), ogni lunedi alle 7:30.
 # Legge il dossier da origin/main del Castello (non dal clone locale, che puo'
 # essere disallineato) e lavora in un worktree temporaneo, senza toccare il clone
 # di lavoro di tlon-site.
