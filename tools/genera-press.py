@@ -11,7 +11,8 @@ Uso:  python3 tools/genera-press.py
 """
 import os, re, io, glob, html, collections, datetime
 
-DOSSIER = os.path.expanduser('~/castello/lavori/mappatura-citazioni/citazioni')
+# PRESS_DOSSIER permette di leggere il dossier da una copia di origin/main (tools/aggiorna-press.sh)
+DOSSIER = os.environ.get('PRESS_DOSSIER') or os.path.expanduser('~/castello/lavori/mappatura-citazioni/citazioni')
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 LINGUE = {'it': 'Italiano', 'en': 'English', 'es': 'Español', 'fr': 'Français',
