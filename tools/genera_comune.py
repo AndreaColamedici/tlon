@@ -189,7 +189,7 @@ def guscio(lang, nav, attiva, css, jsonld, title, desc, canonical, ogimg,
 {metodo}
 </main>
 <footer>
-<div>&copy; {anno} Tlon Srl &mdash; Via Nicol&ograve; da Pistoia, 12, 00154 Roma &mdash; P.IVA 13583341006</div>
+<div>&copy; {anno} Tlon Srl &mdash; Via Federico Nansen, 14, 00154 Roma &mdash; P.IVA 13583341006</div>
 <div class="footer-links"><a href="./">{home}</a><a href="{progetto_url}">{progetto}</a><a href="https://www.tlonletter.it">Tlonletter</a><a href="{contatti_url}">{contatti}</a><a href="./privacy.html">Privacy</a></div>
 </footer>
 <script>{script_header}{script}</script>

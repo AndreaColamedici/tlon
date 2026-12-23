@@ -30,7 +30,7 @@ LIBRERIE = [
     {"name": "Libreria Teatro Tlon", "street": "Via Federico Nansen, 14",
      "postal": "00154", "city": "Roma", "email": "libreriateatro@tlon.it"},
     {"name": "Villa Medici", "street": "Viale della Trinità dei Monti, 1",
-     "postal": "00187", "city": "Roma", "email": "michele.trionfera@tlon.it"},
+     "postal": "00187", "city": "Roma"},
     {"name": "Libreria Giovanni", "street": "Campo Santa Maria Formosa, 5252",
      "postal": "30122", "city": "Venezia", "email": "tlon@querinistampalia.org"},
 ]
@@ -38,7 +38,7 @@ LIBRERIE = [
 
 def bookstore(b, i):
     return {"@type": "ListItem", "position": i + 1, "item": {
-        "@type": "BookStore", "name": b["name"], "email": b["email"],
+        "@type": "BookStore", "name": b["name"], **({"email": b["email"]} if "email" in b else {}),
         "parentOrganization": {"@id": "https://www.tlon.it/#organization"},
         "address": {"@type": "PostalAddress", "streetAddress": b["street"],
                     "postalCode": b["postal"], "addressLocality": b["city"],

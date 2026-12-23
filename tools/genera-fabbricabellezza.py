@@ -734,7 +734,7 @@ footer{{padding:var(--s6) var(--pad) var(--s4);display:grid;grid-template-column
   </div>
   <div>
     <p class="crediti">{CREDITS}</p>
-    <p class="legale">© 2026 Tlon Srl. Sede legale: Via Nicolò da Pistoia 12, 00154 Roma. P.IVA 13583341006</p>
+    <p class="legale">© 2026 Tlon Srl. Sede legale: Via Federico Nansen 14, 00154 Roma. P.IVA 13583341006</p>
   </div>
 </footer>
 
