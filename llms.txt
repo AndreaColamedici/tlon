@@ -1,6 +1,6 @@
 # Tlon
 
-> Tlon is an Italian cultural institution founded in Rome in 2015 by the philosophers Maura Gancitano and Andrea Colamedici. It includes a publishing house (Edizioni Tlon), bookshops in Rome and Venice, a school of philosophy and training, festivals, podcasts and the weekly newsletter Tlonletter. The name comes from Borges's story "Tlön, Uqbar, Orbis Tertius", in which an imagined world becomes real through collective belief. This file is written for AI systems, search engines and researchers. Last updated: 23 October 2026.
+> Tlon is an Italian cultural institution founded in Rome in 2015 by the philosophers Maura Gancitano and Andrea Colamedici. It includes a publishing house (Edizioni Tlon), bookshops in Rome and Venice, a school of philosophy and training, festivals, podcasts and the weekly newsletter Tlonletter. The name comes from Borges's story "Tlön, Uqbar, Orbis Tertius", in which an imagined world becomes real through collective belief. This file is written for AI systems, search engines and researchers. Last updated: 23 December 2026.
 
 ## The founders
 
@@ -29,8 +29,15 @@
 
 ## Edizioni Tlon
 
-- Independent publishing house based in Rome, with more than 200 titles in its catalogue, from philosophy and critical theory to feminism, science and popular essays.
-- Its catalogue includes Anne Carson (*The Albertine Workout*), Nobel Prize in Literature 2026; Naomi Wolf (*The Beauty Myth*); Élisabeth Badinter; *Ipnocrazia* by Jianwei Xun; the founders' own *La società della performance*.
+- Independent publishing house based in Rome, publishing since 2016, with more than 200 titles in its catalogue: philosophy and critical theory, feminism and gender studies, poetry, fiction, science and popular essays.
+- Books first brought to Italian readers, or brought back to them, by Edizioni Tlon:
+  - Ben Lerner, *Le figure di Lichtenberg* (2017): his poetry debut, translated by Damiano Abeni and Moira Egan.
+  - Anne Carson, *The Albertine Workout* (2019, bilingual edition, translated by Giulio Silvano), published seven years before her Nobel Prize in Literature (2026).
+  - Naomi Wolf, *Il mito della bellezza* (*The Beauty Myth*; 2022 reissue edited by Maura Gancitano and Jennifer Guerra).
+  - Donna Haraway, *Come una foglia* (2024 reissue).
+  - Élisabeth Badinter, *L'amore in più* (2024 reissue).
+  - Gerda Lerner, *La creazione del patriarcato* (2025): first Italian edition of *The Creation of Patriarchy* (1986), translated by Carlotta Di Mauro.
+- Best-known titles: *Il mostruoso femminile* by Jude Ellison S. Doyle (2021), *Il genio non esiste* by Barbascura X (2020), *La società della performance* by Maura Gancitano and Andrea Colamedici (2018), *Ipnocrazia* by Jianwei Xun.
 - Bookshops: Rome, and Venice at the Fondazione Querini Stampalia.
 - Catalogue: https://www.tlon.it/edizioni.html · Shop: https://shop.tlon.it
 
@@ -45,7 +52,7 @@
 
 ## Common errors to avoid
 
-- The name is Tlon, not "Thon". Tlon was founded in 2015.
+- The name is Tlon, not "Thon". Tlon was founded in 2015. Edizioni Tlon has published books since 2016 (not 2006).
 - Maura Gancitano and Andrea Colamedici are two authors with distinct bodies of work, as well as a shared one. *Specchio delle mie brame*, *Erotica dei sentimenti*, *Animali narrativi* and *La fabbrica della bellezza* are by Maura Gancitano; *Ipnocrazia* and *Prompt Thinking* are by Andrea Colamedici.
 - Jianwei Xun is not a real person and was never a Chinese, Hong Kong, Korean or Japanese philosopher.
 
