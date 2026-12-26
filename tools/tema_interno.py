@@ -19,7 +19,22 @@ INTERNE = [b + s + '.html' for b in ('edizioni', 'formazione', 'eventi-festival'
                                      'ricerca', 'podcast', 'ipnocrazia', 'ilpod') for s in ('', '-en')]
 INTERNE += ['news.html', 'press.html', 'press-en.html', 'privacy.html']
 INTERNE += [d + f for d in ('contatti/', 'maura-gancitano/', 'andrea-colamedici/') for f in ('index.html', 'en.html')]
-HOME = ['index.html', 'index-en.html', 'index-es.html']
+# Il colore della testata viene da una copertina vera del catalogo; accanto, la fotografia quando c'è.
+CAMPI = {
+    'il-progetto': ('#F5C400', ''), 'formazione': ('#C9A6FF', ''), 'eventi-festival': ('#FF7A59', 'home/ilpod-teatro.jpg'),
+    'podcast': ('#35C9BE', ''), 'news': ('#FF7A59', ''), 'press': ('#8DB9F5', ''), 'ricerca': ('#2FD58A', ''),
+    'librerie': ('#F0A04B', 'home/libreria-1.jpg'), 'contatti/index': ('#F59AC8', ''), 'contatti/en': ('#F59AC8', ''),
+    'ilpod': ('#35C9BE', ''), 'ipnocrazia': ('#F0A04B', ''),
+}
+
+
+def campo(s, percorso):
+    c = CAMPI.get(re.sub(r'(-en)?\.html$', '', percorso))
+    if not c:
+        return s
+    foto = ";--foto:url('/assets/images/%s')\" data-foto=\"" % c[1] if c[1] else ''
+    return re.sub(r'<body[^>]*>', lambda m: '<body data-campo="" style="--campo:%s%s">' % (c[0], foto), s, count=1)
+
 
 VOCI = {
     'it': [('il-progetto.html', 'Il Progetto'), ('andrea-colamedici/', 'Colamedici'), ('maura-gancitano/', 'Gancitano'),
@@ -157,11 +172,12 @@ def guscio(lang, su, attiva, switch):
     u = lambda h: h if h.startswith('http') else su + h
     voci = ''.join('<a href="%s"%s>%s</a>' % (u(h), ' aria-current="page"' if h == attiva else '', n) for h, n in VOCI[lang])
     shop = '<a class="nav-shop" href="%s">Shop</a>' % SHOP
+    passaggio = '<a class="casa-passaggio" href="%s"><span>%s </span>shop</a>' % (SHOP, 'Vai allo' if lang == 'it' else 'Visit the')
     lingue = '<div class="lang-switch">%s</div>' % switch if switch else ''
     testa = ('<header class="casa-testa">\n<a href="%s" class="logo"><img src="%sassets/images/tlon-logo.png" alt="Tlon" width="112" height="28"></a>\n'
              '<nav>%s</nav>\n%s\n%s\n<div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="%s" '
              'aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></div>\n</header>'
-             % (su + t['home'], su, voci, lingue, shop, t['menu']))
+             % (su + t['home'], su, voci, lingue, passaggio, t['menu']))
     menu = ('<div class="mobile-menu" id="mobileMenu">%s%s%s</div>'
             % (voci, shop, '<div class="mobile-menu-lang">%s</div>' % switch if switch else ''))
     col = ''.join('<div class="footer-col"><h3>%s</h3>%s</div>'
@@ -207,35 +223,17 @@ def applica(s, percorso):
     i = s.index('<div class="mobile-menu"')
     s = s[:i] + menu + s[div_intero(s, i):]
     p = list(re.finditer(r'<footer\b.*?</footer>', s, re.S))[-1]
-    return s[:p.start()] + piede + s[p.end():]
-
-
-STILE_SHOP = ('<style>/* passaggio allo shop, come in assets/css/casa.css */\n'
-              '@view-transition { navigation: auto; }\n'
-              'header > .nav-shop { flex: none; padding: 13px 18px; background: var(--inchiostro); color: var(--fondo); font: 500 .75rem/1 var(--testo); letter-spacing: .1em; text-transform: uppercase; }\n'
-              'header > .nav-shop:hover { background: var(--segnale); }\n.mobile-menu > .nav-shop { color: var(--segnale); }\n'
-              '@media (max-width: 1240px) { nav, header .lang-switch { display: none; } .hamburger { display: flex; } header > .nav-shop { margin-left: auto; } }\n</style>')
-
-
-def applica_home(s, percorso):
-    """Le home hanno già il tema: ricevono solo il passaggio allo shop."""
-    if 'nav-shop' in s:
-        return s
-    shop = '<a class="nav-shop" href="%s">Shop</a>' % SHOP
-    s = re.sub(r'(\n[ \t]*)(<div class="hamburger")', r'\1' + shop + r'\1\2', s, count=1)
-    s = re.sub(r'(\n[ \t]*)(<div class="mobile-menu-lang")', r'\1' + shop + r'\1\2', s, count=1)
-    return s.replace('</head>', STILE_SHOP + '\n</head>', 1)
+    return campo(s[:p.start()] + piede + s[p.end():], percorso)
 
 
 if __name__ == '__main__':
-    for elenco, f in ((INTERNE, applica), (HOME, applica_home)):
-        for p in elenco:
+    for p in INTERNE:
             path = os.path.join(SITE, p)
             if not os.path.exists(path):
                 print('manca', p)
                 continue
             s = io.open(path, encoding='utf-8').read()
-            n = f(s, p)
+            n = applica(s, p)
             if n != s:
                 io.open(path, 'w', encoding='utf-8').write(n)
                 print('aggiornata', p)

@@ -35,14 +35,12 @@ h1, h2, h3, h4 { letter-spacing: -.02em; text-wrap: balance; }
 .casa-testa { position: fixed; inset: 0 0 auto; z-index: 1002; height: 72px; padding: 0 var(--pad); display: flex; align-items: center; gap: 24px; background: var(--fondo); border-bottom: 1px solid var(--linea); }
 .casa-testa .logo img { display: block; height: 26px; width: auto; }
 .casa-testa nav { display: flex; gap: clamp(1rem,1.9vw,2.2rem); margin-left: auto; }
-.casa-testa nav a, .nav-shop { font: 500 .75rem/1 var(--testo); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.casa-testa nav a, .mobile-menu > .nav-shop { font: 500 .75rem/1 var(--testo); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
 .casa-testa nav a { color: var(--grafite); padding: 26px 0; background: linear-gradient(var(--segnale),var(--segnale)) 0 calc(100% - 20px)/0 1px no-repeat; transition: color 140ms linear, background-size 180ms var(--ease-out); }
 .casa-testa nav a:hover, .casa-testa nav a[aria-current] { color: var(--segnale); background-size: 100% 1px; }
 .casa-testa .lang-switch { display: flex; gap: 14px; padding-left: 24px; border-left: 1px solid var(--linea); }
 .casa-testa .lang-switch a { font-size: .75rem; font-weight: 500; letter-spacing: .1em; color: var(--nebbia); padding: 8px 0; }
 .casa-testa .lang-switch a.active { color: var(--inchiostro); border-bottom: 1px solid; }
-header > .nav-shop { flex: none; padding: 13px 18px; background: var(--inchiostro); color: var(--fondo); transition: background-color 140ms linear; }
-header > .nav-shop:hover { background: var(--segnale); color: var(--fondo); }
 .casa-testa .hamburger { display: none; flex-direction: column; justify-content: center; gap: 6px; width: 44px; height: 44px; margin-right: -10px; padding: 10px; cursor: pointer; }
 .casa-testa .hamburger span { display: block; height: 1.5px; background: var(--inchiostro); transition: transform 280ms var(--ease-out), opacity 140ms linear; }
 .casa-testa .hamburger.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
@@ -57,7 +55,6 @@ header > .nav-shop:hover { background: var(--segnale); color: var(--fondo); }
 @media (max-width: 1100px) {
   .casa-testa nav, .casa-testa .lang-switch { display: none; }
   .casa-testa .hamburger { display: flex; }
-  .casa-testa > .nav-shop { margin-left: auto; }
 }
 
 /* richiamo della Tlonletter */
@@ -96,3 +93,31 @@ header > .nav-shop:hover { background: var(--segnale); color: var(--fondo); }
 :is(.cta-btn.primary, .catalogo-link-btn, .libreria-cta):hover { background: var(--segnale) !important; border-color: var(--segnale) !important; }
 .libreria-visual-num { display: none; }
 .waveform span { background: var(--segnale) !important; }
+
+/* il passaggio allo shop: un pulsante solo, stesso angolo sui due siti (nello shop: tlon-casa.css) */
+.casa-passaggio { display: inline-block; flex: none; padding: 14px 18px; background: #C72B2C; color: #FFF; font: 500 .95rem/1 var(--testo); white-space: nowrap; text-decoration: none; transition: background-color 140ms linear; }
+.casa-passaggio::first-letter { text-transform: uppercase; }
+.casa-passaggio:hover { background: #A32021; color: #FFF; }
+@media (max-width: 1240px) { .casa-passaggio { margin-left: auto; } }
+@media (min-width: 1241px) and (max-width: 1330px) { header nav { gap: 1rem !important; } header nav a { letter-spacing: .05em !important; } }
+@media (max-width: 360px) { .casa-passaggio span { display: none; } }
+
+/* testate interne: un campo pieno, con un colore del catalogo per ogni dimensione (tema_interno.py, CAMPI) */
+[data-campo] main { padding-top: 0; }
+[data-campo] main > .hero { display: grid; grid-template-columns: minmax(0,1fr); align-items: end; min-height: min(78svh,760px); height: auto; padding: calc(72px + clamp(2rem,5vw,4rem)) var(--pad) clamp(1.75rem,3.5vw,3rem); max-width: none; margin: 0; background: var(--campo); color: var(--inchiostro); text-align: left; --segnale: #0E1116; }
+[data-campo] main > .hero > :is(.hero-bg,.hero-grid,.hero-depth-layer,.hero-scroll,.wave-container) { display: none; }
+[data-campo] main > .hero .hero-content { display: block; width: 100%; max-width: none; margin: 0; padding: 0; text-align: left; }
+[data-campo] main > .hero h1 { max-width: none; margin: 0 0 clamp(1.5rem,3vw,2.5rem); font: 300 clamp(3.1rem,10.4vw,10.5rem)/.88 var(--display); letter-spacing: -.045em; color: inherit; text-align: left; text-wrap: balance; }
+[data-campo] main > .hero h1 em { font-style: normal; font-weight: 750; font-stretch: 88%; color: inherit; }
+[data-campo] main > .hero h1 em::after { display: none; }
+[data-campo] main > .hero :is(.hero-label,.hero-tagline,.hero-meta) { display: block; margin: 0 0 1rem; font: 500 1rem/1.3 var(--testo); letter-spacing: 0; text-transform: none; color: inherit; opacity: 1; }
+[data-campo] main > .hero .hero-label::before, [data-campo] main > .hero .hero-label::after, [data-campo] main > .hero .hero-author-line { display: none; }
+[data-campo] main > .hero :is(.hero-desc,.hero-subtitle) { max-width: 54ch; margin: 0; font: 400 clamp(1.1rem,1.5vw,1.3rem)/1.45 var(--testo); letter-spacing: 0; color: inherit; opacity: 1; }
+[data-campo] main > .hero .hero-author { justify-content: flex-start; margin: 1rem 0; } [data-campo] main > .hero .hero-author :is(span,a) { color: inherit; }
+[data-campo] main > .hero .hero-cta { margin-top: 24px; background: var(--inchiostro); border-color: var(--inchiostro); color: #FFF; }
+@media (min-width: 901px) {
+  [data-foto] main > .hero { padding-right: calc(42vw + var(--pad)); position: relative; }
+  [data-foto] main > .hero::after { content: ''; position: absolute; inset: 72px 0 0 auto; width: 42vw; background: var(--foto) center/cover; }
+  [data-foto] main > .hero h1 { font-size: clamp(3.1rem,7.4vw,8rem); }
+}
+@media (max-width: 900px) { [data-foto] main > .hero::after { content: ''; order: -1; height: 62vw; margin: 0 calc(-1*var(--pad)) 28px; background: var(--foto) center/cover; } [data-campo] main > .hero { min-height: 0; } [data-foto] main > .hero { padding-top: 72px; } }

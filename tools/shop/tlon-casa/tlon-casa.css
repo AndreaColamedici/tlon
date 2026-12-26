@@ -17,13 +17,13 @@ body :is(button, input, select, textarea, .button, .menu-link, .price, p, li, td
 body :is(h1, h2, h3, h4, .entry-title, .woocommerce-loop-product__title) { font-family: var(--display) !important; font-weight: 400 !important; letter-spacing: -.02em; color: var(--inchiostro) !important; }
 :focus-visible { outline: 2px solid var(--segnale) !important; outline-offset: 3px; }
 
-/* barra di casa */
-.casa-barra { display: flex; gap: clamp(1rem,2.2vw,2rem); padding: 0 var(--casa-pad); background: var(--inchiostro); overflow-x: auto; scrollbar-width: none; }
-.casa-barra a { flex: none; padding: 12px 0; font: 400 .9rem/1.2 var(--testo); color: var(--fondo); text-decoration: none; }
-.casa-barra a:hover { color: var(--segnale-notte); }
-.casa-barra .casa-barra-casa { font-weight: 600; }
-
-/* testata */
+/* testata: a tutta larghezza come su tlon.it, con il pulsante rosso nello stesso angolo */
+.casa-passaggio, .casa-passaggio:visited { display: inline-block; flex: none; margin-left: 20px; padding: 14px 18px !important; background: var(--segnale); color: #FFF !important; font: 500 .95rem/1 var(--testo); white-space: nowrap; text-decoration: none; transition: background-color 140ms linear; }
+.casa-passaggio:hover, .casa-passaggio:focus { background: #A32021; color: #FFF !important; }
+.site-header .ast-builder-grid-row-container.ast-container { max-width: none; padding-left: var(--casa-pad); padding-right: var(--casa-pad); }
+#ast-desktop-header .main-header-menu > .menu-item > .menu-link { font: 500 .75rem/1 var(--testo) !important; letter-spacing: .1em; text-transform: uppercase; }
+#ast-mobile-header .casa-passaggio { margin: 0 6px 0 0; }
+@media (max-width: 420px) { #ast-mobile-header .casa-passaggio { padding: 12px 11px !important; } .casa-passaggio span { display: none; } #ast-mobile-header .custom-logo { width: 100px !important; } }
 .custom-logo { content: url(tlon-logo.png); width: 112px !important; height: auto !important; }
 :is(.ast-above-header-bar, .ast-primary-header-bar, .main-header-bar, .ast-below-header-bar, .ast-below-header, .ast-mobile-header-content) { background: var(--fondo) !important; }
 .ast-primary-header-bar { border-bottom: 1px solid var(--linea) !important; }
@@ -39,13 +39,37 @@ body :is(h1, h2, h3, h4, .entry-title, .woocommerce-loop-product__title) { font-
 body :is(.button, .ast-custom-button, .single_add_to_cart_button, button[type="submit"], .checkout-button, #place_order) { background: var(--inchiostro) !important; color: var(--fondo) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; font-family: var(--testo) !important; font-weight: 500 !important; transition: background-color 140ms linear; }
 body :is(.button, .ast-custom-button, .single_add_to_cart_button, button[type="submit"], .checkout-button, #place_order):hover { background: var(--segnale) !important; }
 
-/* home: le fasce colorate prendono il fondo di casa */
-.home .vc_row-has-fill { background: var(--fondo) !important; }
+@media (max-width: 1240px) { #ast-desktop-header .main-header-menu > .menu-item > .menu-link { font-size: .7rem !important; letter-spacing: 0; padding-left: 6px; padding-right: 6px; } .casa-passaggio { margin-left: 10px; } }
+@media (max-width: 350px) { #ast-mobile-header .custom-logo { width: 78px !important; } #ast-mobile-header .casa-passaggio { padding: 12px 8px !important; margin-right: 0; } }
+
+/* home: campi pieni di colore come su tlon.it; titoli grandi, a sinistra */
+.home .vc_row-has-fill { background: var(--fondo) !important; padding-left: 0 !important; padding-right: 0 !important; }
 .home .vc_row-has-fill :is(h2, p, span, strong) { color: var(--inchiostro) !important; }
-.home .vc_row-has-fill a[style*="background"] { background: var(--inchiostro) !important; color: var(--fondo) !important; border-radius: 0 !important; }
-.home .vc_row-has-fill a[style*="background"]:hover { background: var(--segnale) !important; }
-.home .wpb_text_column h2 { text-align: left !important; font-size: clamp(2.2rem,5.5vw,4.6rem) !important; line-height: .95 !important; font-weight: 300 !important; }
-.home .vc_row-has-fill img { box-shadow: none !important; border-radius: 0 !important; }
+.home .vc_row-has-fill:has(.tlon-nobel), .home .hp-promo { --campo: #2B4A8C; background: var(--campo) !important; }
+.home .hp-argomenti { background: var(--inchiostro) !important; padding-top: 48px !important; padding-bottom: 32px !important; }
+.home :is(.vc_row-has-fill:has(.tlon-nobel), .hp-promo, .hp-argomenti) :is(h2, p, span, strong) { color: #FFF !important; }
+.home :is(.wpb_text_column h2, h2.vc_custom_heading) { text-align: left !important; font-size: clamp(2.2rem,5.5vw,4.6rem) !important; line-height: .95 !important; font-weight: 300 !important; letter-spacing: -.035em; }
+.home .hp-argomenti + .vc_row-full-width + .vc_row, .home .hp-promo + .vc_row-full-width + .vc_row { padding-top: 40px !important; }
+.home .wpb_text_column h2 { margin-left: 0 !important; padding-left: 0 !important; }
+.home .hp-promo { padding-top: 56px !important; padding-bottom: 56px !important; } .home .hp-promo p { text-align: left !important; font-size: 1.1rem; }
+.home .vc_row-has-fill .vc_btn3-container { text-align: left !important; }
+.home .vc_row-has-fill p { text-align: left !important; } .home .hp-argomenti p { text-align: center !important; }
+.home .vc_row-has-fill a[style*="background"], .home p > a[style*="background"] { background: var(--inchiostro) !important; color: var(--fondo) !important; border-radius: 0 !important; font-weight: 500 !important; }
+.home :is(.vc_row-has-fill, p) a[style*="background"]:hover { background: var(--segnale) !important; }
+.home :is(.vc_row-has-fill:has(.tlon-nobel), .hp-promo) a[style*="background"] { background: #FFF !important; color: var(--campo) !important; }
+.home :is(.vc_row-has-fill:has(.tlon-nobel), .hp-promo) a[style*="background"]:hover { text-decoration: underline !important; }
+/* il libro in apertura: testo a sinistra, copertina a filo a destra */
+.home .vc_row:has(.tlon-nobel) { margin-bottom: 0 !important; padding: 0 !important; }
+.home .vc_row:not(.vc_inner):has(.tlon-nobel) > .vc_column_container > .vc_column-inner { padding: 0 !important; }
+.home .vc_row:has(.tlon-nobel) .wpb_content_element { margin: 0; }
+.home .tlon-nobel { display: grid !important; grid-template-columns: minmax(0,1fr) min(46vw,680px); gap: 0 !important; max-width: none !important; }
+.home .tlon-nobel > p { grid-column: 2; grid-row: 1; margin: 0 !important; }
+.home .tlon-nobel > p img { width: 100% !important; max-width: none !important; aspect-ratio: 1; object-fit: cover; box-shadow: none !important; }
+.home .tlon-nobel > div { display: flex; flex-direction: column; justify-content: center; max-width: none !important; padding: clamp(1.5rem,4vw,3.5rem) var(--casa-pad); }
+.home .tlon-nobel h2 { font-size: clamp(2.8rem,6.4vw,6.4rem) !important; line-height: .9 !important; margin: 0 0 24px !important; text-wrap: balance; overflow-wrap: break-word; }
+.home .tlon-nobel > div p { max-width: 46ch; font-size: 1.05rem !important; } .home .tlon-nobel > div p:first-child { letter-spacing: 0 !important; text-transform: none !important; font-weight: 500 !important; font-size: 1rem !important; }
+.home .tlon-nobel > div p:last-child { margin-top: 16px; }
+@media (max-width: 800px) { .home .tlon-nobel { grid-template-columns: minmax(0,1fr); } .home .tlon-nobel > p { grid-column: 1; } }
 
 /* griglie di libri */
 .woocommerce ul.products li.product .ast-woo-product-category { color: var(--nebbia) !important; }
@@ -89,7 +113,7 @@ body .site-content a:not(.button):hover, .site-header a:hover { color: var(--seg
 .woocommerce-info::before { background: none !important; color: var(--segnale) !important; }
 /* un solo margine per tutte le fasce della home */
 .home .vc_row:not(.vc_inner) > .vc_column_container > .vc_column-inner { padding-left: var(--casa-pad) !important; padding-right: var(--casa-pad) !important; }
-.home .vc_row-has-fill:has(h2) { padding-top: 24px !important; padding-bottom: 0 !important; }
+.home .vc_row-has-fill:has(h2):not(.hp-argomenti, .hp-promo, :has(.tlon-nobel)) { padding-top: 24px !important; padding-bottom: 0 !important; }
 /* sfondo di Natale nel CSS aggiuntivo del tema (body !important, caricato dopo): serve un selettore più forte */
 html body, html body .site-content { background-image: none !important; }
 /* avviso dei cookie, passi della cassa, ritorno in cima, link in fondo */

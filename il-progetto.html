@@ -30,11 +30,6 @@
     <meta name="twitter:image" content="https://www.tlon.it/assets/images/og-tlon.png">
     <link rel="stylesheet" href="/assets/fonts/fonts.css">
     <style>
-.loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--fondo); z-index: 9999; display: flex; align-items: center; justify-content: center; transition: opacity 0.8s ease, visibility 0.8s ease; }
-.loader.hidden { opacity: 0; visibility: hidden; }
-.loader-text { font-family: var(--display); font-size: 4rem; font-style: normal; color: var(--segnale); opacity: 0; animation: loaderPulse 1.5s ease-in-out infinite; }
-@keyframes loaderPulse {0%, 100% { opacity: 0.3; }
-            50% { opacity: 1; }}
 .hero { height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
 .hero-content { text-align: center; z-index: 1; }
 .hero-label { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 2rem; opacity: 0; transform: translateY(30px); }
@@ -255,14 +250,10 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "@id": "https://www.tlon.it/il-progetto.html", "url": "https://www.tlon.it/il-progetto.html", "name": "Il Progetto — Tlon", "inLanguage": "it", "isPartOf": {"@id": "https://www.tlon.it/#website"}, "publisher": {"@id": "https://www.tlon.it/#organization"}, "about": {"@id": "https://www.tlon.it/#organization"}, "description": "Un pianeta immaginario. Che esiste."}</script>
 <link rel="stylesheet" href="/assets/css/casa.css">
 </head>
-<body>
+<body data-campo="" style="--campo:#F5C400">
 <a class="skip-link" href="#contenuto">Vai al contenuto</a>
 
     <!-- LOADER -->
-    <div class="loader" id="loader">
-        <span class="loader-text">Tlon</span>
-    </div>
-
     <!-- CURSOR -->
     <div class="cursor" id="cursor"></div>
     <div class="cursor-follower" id="cursor-follower"></div>
@@ -274,7 +265,7 @@
 <a href="./" class="logo"><img src="./assets/images/tlon-logo.png" alt="Tlon" width="112" height="28"></a>
 <nav><a href="./il-progetto.html" aria-current="page">Il Progetto</a><a href="./andrea-colamedici/">Colamedici</a><a href="./maura-gancitano/">Gancitano</a><a href="./edizioni.html">Edizioni</a><a href="./formazione.html">Formazione</a><a href="./eventi-festival.html">Eventi</a><a href="./contatti/">Contatti</a></nav>
 <div class="lang-switch"><a href="./il-progetto.html" class="active">IT</a><a href="./il-progetto-en.html">EN</a></div>
-<a class="nav-shop" href="https://shop.tlon.it/">Shop</a>
+<a class="casa-passaggio" href="https://shop.tlon.it/"><span>Vai allo </span>shop</a>
 <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Apri il menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></div>
 </header>
 
@@ -844,10 +835,7 @@
 
         // LOADER
         window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('loader').classList.add('hidden');
-                initAnimations();
-            }, 1000);
+            initAnimations();
         });
 
         // CURSOR

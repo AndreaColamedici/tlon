@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--campo:#2B4A8C;--su-campo:#FFFFFF">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -86,9 +86,9 @@
         h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; letter-spacing: -0.02em; line-height: 1; }
 
         /* --- primitive --- */
-        .eti, .hero-label, .news-label, .news-stat-label, .news-gruppo, .news-item-tag, .tl-label, .dimensione-link,
-        .evidenza-label, .ultime-uscite-label, .uu-cta, .evidenza-cta, .luogo-type, .footer-col h3, .tl-prova-txt,
-        .cost-eyebrow, .cost-etichetta, .prossimo-label, .lt-titolo, .lt-oggi {
+
+        
+        .eti, .hero-label, .news-label, .news-stat-label, .news-gruppo, .news-item-tag, .tl-label, .luogo-type, .footer-col h3, .tl-prova-txt, .prossimo-label, .lt-titolo, .lt-oggi {
             font-family: var(--testo);
             font-size: 0.72rem;
             font-weight: 500;
@@ -351,190 +351,6 @@
         .lt-evento.lt-destra .lt-tip { left: auto; right: 0; transform: none; }
         @media (max-width: 900px) { .lt { height: 5.8rem; } }
 
-        /* ============ COSTELLAZIONE ============ */
-        .costellazione {
-            padding: 7rem 3rem 8rem;
-            background: var(--fondo);
-            border-top: 1px solid var(--linea);
-            display: flex;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cost-wrap {
-            width: 100%;
-            max-width: var(--max, 1400px);
-            position: relative;
-            z-index: 1;
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
-            gap: var(--s4, 40px) var(--s5, 64px);
-            justify-items: center;
-            align-items: center;
-        }
-        .cost-intro, .cost-didascalia { grid-column: 1 / -1; width: 100%; }
-        .cost-scena { max-width: 980px; }
-        .mappa-colonna { max-width: 760px; width: 100%; }
-        @media (min-width: 1200px) {
-            .cost-wrap { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); justify-items: stretch; }
-            .cost-scena, .mappa-colonna { max-width: none; }
-            .cost-scena { padding-right: 40px; }
-        }
-        .cost-nodo.acceso { color: var(--segnale); border-color: var(--inchiostro); }
-        .cost-nodo.acceso .cost-punto { background: var(--segnale); }
-
-        .cost-intro {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 2rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .cost-eyebrow {
-            color: var(--nebbia);
-        }
-
-        .cost-hint {
-            font-family: var(--testo);
-            font-size: 0.8rem;
-            color: var(--nebbia);
-            white-space: nowrap;
-        }
-
-        .cost-scena {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 10.5;
-            touch-action: pan-y;
-            cursor: grab;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-        .cost-scena.cost-presa { cursor: grabbing; }
-
-        .cost-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
-        .cost-nodi { list-style: none; margin: 0; padding: 0; }
-
-        .cost-nodo {
-            position: absolute;
-            left: 0;
-            top: 0;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 0.32rem 0.62rem 0.32rem 0.32rem;
-            border-radius: 0;
-            border: 1px solid var(--linea);
-            white-space: nowrap;
-            transform: translate3d(0, -50%, 0);
-            transform-origin: 14px 50%;
-            will-change: transform, opacity;
-            transition: color var(--t-micro) linear, border-color var(--t-micro) linear;
-            color: var(--inchiostro);
-            background: var(--foglio);
-            text-decoration: none;
-        }
-
-        .cost-nodo--sinistra {
-            flex-direction: row-reverse;
-            padding: 0.32rem 0.32rem 0.32rem 0.62rem;
-            transform-origin: calc(100% - 14px) 50%;
-        }
-
-        .cost-punto {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            flex: none;
-            background: var(--foglio);
-            border: 1.5px solid var(--segnale);
-            transition: background-color var(--t-micro) linear;
-        }
-
-        .cost-etichetta { }
-
-        .cost-nodo:hover,
-        .cost-nodo:focus-visible {
-            color: var(--segnale);
-            border-color: var(--inchiostro);
-        }
-
-        .cost-nodo:hover .cost-punto,
-        .cost-nodo:focus-visible .cost-punto {
-            background: var(--segnale);
-        }
-
-        .cost-nome {
-            position: absolute;
-            left: 0;
-            top: 0;
-            transform: translate3d(0, -50%, 0);
-            pointer-events: none;
-            white-space: nowrap;
-            display: flex;
-            flex-direction: column;
-            gap: 0.15rem;
-            padding-left: 0.9rem;
-        }
-        .cost-nome strong {
-            font-family: var(--display);
-            font-weight: 500;
-            font-size: clamp(1.35rem, 2vw, 1.7rem);
-            letter-spacing: -0.01em;
-            line-height: 1;
-            color: var(--inchiostro);
-        }
-        .cost-nome em {
-            font-family: var(--testo);
-            font-style: normal;
-            font-size: 0.85rem;
-            color: var(--nebbia);
-        }
-
-        .cost-didascalia {
-            margin-top: 2.5rem;
-            text-align: center;
-            font-size: 0.9rem;
-            color: var(--nebbia);
-        }
-
-        @media (max-width: 900px) {
-            .costellazione { padding: 4rem 1.25rem 6rem; }
-            .cost-scena { aspect-ratio: 1 / 1; }
-            .cost-etichetta { font-size: 0.62rem; letter-spacing: 0.1em; }
-            .cost-nodo { gap: 0.4rem; padding: 0.25rem 0.45rem 0.25rem 0.25rem; }
-            .cost-hint { display: none; }
-        }
-
-        @media (max-width: 640px) {
-            .cost-scena { aspect-ratio: auto; display: grid; cursor: default; }
-            .cost-canvas { position: relative; aspect-ratio: 1 / 1; height: auto; }
-            .cost-nome { position: relative; transform: none; padding: 0 0 1rem; text-align: center; align-items: center; order: -1; }
-            .cost-nodi {
-                position: relative;
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 0.35rem 0.5rem;
-                padding: 1.5rem 0.25rem 1.5rem;
-            }
-            .cost-nodo {
-                position: relative;
-                transform: none !important;
-                opacity: 1 !important;
-                justify-content: flex-start;
-            }
-            .cost-nodo--sinistra { flex-direction: row; }
-        }
-
         /* ============ STATEMENT ============ */
         .statement {
             background: var(--foglio);
@@ -637,213 +453,6 @@
         .lt-evento.lt-destra .lt-tip { left: auto; right: 0; transform: none; }
         @media (max-width: 900px) { .lt { height: 5.8rem; } }
 
-        /* ============ COSTELLAZIONE ============ */
-        .costellazione {
-            padding: 7rem 3rem 8rem;
-            background: var(--fondo);
-            border-top: 1px solid var(--linea);
-            display: flex;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cost-wrap {
-            width: 100%;
-            max-width: var(--max, 1400px);
-            position: relative;
-            z-index: 1;
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
-            gap: var(--s4, 40px) var(--s5, 64px);
-            justify-items: center;
-            align-items: center;
-        }
-        .cost-intro, .cost-didascalia { grid-column: 1 / -1; width: 100%; }
-        .cost-scena { max-width: 980px; }
-        .mappa-colonna { max-width: 760px; width: 100%; }
-        @media (min-width: 1200px) {
-            .cost-wrap { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); justify-items: stretch; }
-            .cost-scena, .mappa-colonna { max-width: none; }
-            .cost-scena { padding-right: 40px; }
-        }
-        .cost-nodo.acceso { color: var(--segnale); border-color: var(--inchiostro); }
-        .cost-nodo.acceso .cost-punto { background: var(--segnale); }
-
-        .cost-intro {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 2rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .cost-eyebrow {
-            color: var(--nebbia);
-        }
-
-        .cost-hint {
-            font-family: var(--testo);
-            font-size: 0.8rem;
-            color: var(--nebbia);
-            white-space: nowrap;
-        }
-
-        .cost-scena {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 10.5;
-            touch-action: pan-y;
-            cursor: grab;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-        .cost-scena.cost-presa { cursor: grabbing; }
-
-        .cost-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
-        .cost-nodi { list-style: none; margin: 0; padding: 0; }
-
-        .cost-nodo {
-            position: absolute;
-            left: 0;
-            top: 0;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 0.32rem 0.62rem 0.32rem 0.32rem;
-            border-radius: 0;
-            border: 1px solid var(--linea);
-            white-space: nowrap;
-            transform: translate3d(0, -50%, 0);
-            transform-origin: 14px 50%;
-            will-change: transform, opacity;
-            transition: color var(--t-micro) linear, border-color var(--t-micro) linear;
-            color: var(--inchiostro);
-            background: var(--foglio);
-            text-decoration: none;
-        }
-
-        .cost-nodo--sinistra {
-            flex-direction: row-reverse;
-            padding: 0.32rem 0.32rem 0.32rem 0.62rem;
-            transform-origin: calc(100% - 14px) 50%;
-        }
-
-        .cost-punto {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            flex: none;
-            background: var(--foglio);
-            border: 1.5px solid var(--segnale);
-            transition: background-color var(--t-micro) linear;
-        }
-
-        .cost-etichetta { }
-
-        .cost-nodo:hover,
-        .cost-nodo:focus-visible {
-            color: var(--segnale);
-            border-color: var(--inchiostro);
-        }
-
-        .cost-nodo:hover .cost-punto,
-        .cost-nodo:focus-visible .cost-punto {
-            background: var(--segnale);
-        }
-
-        .cost-nome {
-            position: absolute;
-            left: 0;
-            top: 0;
-            transform: translate3d(0, -50%, 0);
-            pointer-events: none;
-            white-space: nowrap;
-            display: flex;
-            flex-direction: column;
-            gap: 0.15rem;
-            padding-left: 0.9rem;
-        }
-        .cost-nome strong {
-            font-family: var(--display);
-            font-weight: 500;
-            font-size: clamp(1.35rem, 2vw, 1.7rem);
-            letter-spacing: -0.01em;
-            line-height: 1;
-            color: var(--inchiostro);
-        }
-        .cost-nome em {
-            font-family: var(--testo);
-            font-style: normal;
-            font-size: 0.85rem;
-            color: var(--nebbia);
-        }
-
-        .cost-didascalia {
-            margin-top: 2.5rem;
-            text-align: center;
-            font-size: 0.9rem;
-            color: var(--nebbia);
-        }
-
-        @media (max-width: 900px) {
-            .costellazione { padding: 4rem 1.25rem 6rem; }
-            .cost-scena { aspect-ratio: 1 / 1; }
-            .cost-etichetta { font-size: 0.62rem; letter-spacing: 0.1em; }
-            .cost-nodo { gap: 0.4rem; padding: 0.25rem 0.45rem 0.25rem 0.25rem; }
-            .cost-hint { display: none; }
-        }
-
-        @media (max-width: 640px) {
-            .cost-scena { aspect-ratio: auto; display: grid; cursor: default; }
-            .cost-canvas { position: relative; aspect-ratio: 1 / 1; height: auto; }
-            .cost-nome { position: relative; transform: none; padding: 0 0 1rem; text-align: center; align-items: center; order: -1; }
-            .cost-nodi {
-                position: relative;
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 0.35rem 0.5rem;
-                padding: 1.5rem 0.25rem 1.5rem;
-            }
-            .cost-nodo {
-                position: relative;
-                transform: none !important;
-                opacity: 1 !important;
-                justify-content: flex-start;
-            }
-            .cost-nodo--sinistra { flex-direction: row; }
-        }
-
-        /* ============ MAPPA DI TLON ============ */
-        .mappa { position: relative; width: 100%; aspect-ratio: 2 / 1; border: 1px solid var(--inchiostro); background: var(--foglio); overflow: hidden; cursor: crosshair; }
-        .mappa-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-        .mappa-nomi { list-style: none; margin: 0; padding: 0; }
-        .mappa-nome {
-            position: absolute; transform: translate(-50%, -50%);
-            padding: 3px 6px; background: var(--foglio); border: 1px solid var(--linea);
-            font-size: 0.6rem; letter-spacing: 0.12em; white-space: nowrap;
-            color: var(--inchiostro); opacity: 0;
-            transition: opacity var(--t-ui) var(--ease-out), color var(--t-micro) linear, border-color var(--t-micro) linear;
-        }
-        .mappa-nome.visibile { opacity: 1; }
-        .mappa-nome:hover, .mappa-nome.acceso { color: var(--segnale); border-color: var(--segnale); }
-        .mappa-titolo { position: absolute; left: 10px; top: 10px; display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; background: var(--foglio); border: 1px solid var(--inchiostro); pointer-events: none; }
-        .mappa-titolo strong { font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: -0.01em; line-height: 1; }
-        .mappa-titolo span { font-size: 0.62rem; color: var(--nebbia); }
-        .mappa-coord { position: absolute; left: 10px; bottom: 8px; min-width: 14ch; font-size: 0.7rem; color: var(--segnale); pointer-events: none; opacity: 0; transition: opacity var(--t-micro) linear; }
-        .mappa-coord.visibile { opacity: 1; }
-        .mappa-colonna { display: flex; flex-direction: column; gap: var(--s2); align-self: center; }
-        .mappa-didascalia { font-size: 0.85rem; line-height: 1.5; color: var(--nebbia); max-width: 44ch; margin: 0; }
-        .mappa-meridiano { font-family: var(--mono); font-size: 0.7rem; color: var(--segnale); }
-        @media (max-width: 640px) { .mappa-nome { font-size: 0.52rem; padding: 2px 4px; } .mappa-titolo strong { font-size: 0.85rem; } }
-
         /* ============ TLONLETTER ============ */
         .tl-rivista { position: relative; overflow: visible; padding: var(--s6) var(--pad); background: var(--fondo); color: var(--inchiostro); border-top: 1px solid var(--linea); }
         .tl-rivista::before, .tl-rivista::after { content: none; }
@@ -886,72 +495,9 @@
         .section-num { display: none; }
 
         /* ============ DIMENSIONI ============ */
-        .dimensioni { background: var(--foglio); border-top: 1px solid var(--linea); padding: var(--s6) var(--pad); }
-        .dimensioni-grid {
-            max-width: var(--max); margin: 0 auto;
-            display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px;
-            background: var(--linea); border: 1px solid var(--linea);
-        }
-        .dimensione {
-            background: var(--foglio); padding: var(--s3) var(--s3) var(--s4);
-            display: flex; flex-direction: column; gap: var(--s2); min-height: 100%;
-            transition: background-color var(--t-micro) linear;
-        }
-        .dimensione:hover { background: var(--fondo); }
-        .dimensione-icona { width: 36px; height: 36px; color: var(--inchiostro); margin-bottom: var(--s2); }
-        .dimensione-num { display: none; }
-        .dimensione-title { font-size: 1.4rem; font-weight: 500; letter-spacing: -0.015em; font-variation-settings: 'opsz' 40; transition: color var(--t-micro) linear; }
-        .dimensione:hover .dimensione-title { color: var(--segnale); }
-        .dimensione-desc { font-size: 0.92rem; line-height: 1.55; color: var(--grafite); flex: 1; }
-        .dimensione-link { color: var(--inchiostro); display: inline-flex; align-items: center; gap: 0.5rem; align-self: flex-start; transition: color var(--t-micro) linear; }
-        .dimensione-link::after { content: '\2192'; font-family: var(--testo); transition: transform var(--t-ui) var(--ease-out); }
-        .dimensione-link:hover { color: var(--segnale); }
-        .dimensione-link:hover::after { transform: translateX(4px); }
 
         /* ============ EVIDENZA ============ */
-        .evidenza { background: var(--fondo); color: var(--inchiostro); padding: var(--s6) var(--pad); border-top: 1px solid var(--linea); }
         .ev-deco-ring, .ev-dot, .ev-line-deco, .ev-constellation { display: none; }
-        .evidenza-grid { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: var(--s4); align-items: start; }
-        .evidenza-main {
-            display: grid; grid-template-columns: 240px 1fr; gap: var(--s4); align-items: center;
-            padding: var(--s4); background: var(--foglio); border: 1px solid var(--linea);
-            transition: border-color var(--t-micro) linear;
-        }
-        .evidenza-main:hover { border-color: var(--inchiostro); }
-        .evidenza-main-visual { position: relative; }
-        .evidenza-book-frame { transform: none; }
-        .evidenza-book-cover { width: 100%; display: block; border: 1px solid var(--linea); box-shadow: none; }
-        .evidenza-book-glow { display: none; }
-        .evidenza-main-content { display: flex; flex-direction: column; gap: var(--s2); }
-        .evidenza-label { color: var(--segnale); display: flex; align-items: center; gap: var(--s2); }
-        .evidenza-label::before { content: ''; width: 28px; height: 1px; background: var(--segnale); }
-        .evidenza-main-title { font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.02; letter-spacing: -0.02em; font-variation-settings: 'opsz' 60; color: var(--inchiostro); transition: color var(--t-micro) linear; }
-        .evidenza-main:hover .evidenza-main-title { color: var(--segnale); }
-        .evidenza-authors { font-size: 0.95rem; color: var(--grafite); }
-        .evidenza-excerpt { font-size: 1rem; line-height: 1.6; color: var(--grafite); }
-        .evidenza-cta { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--inchiostro); margin-top: var(--s1); }
-        .evidenza-cta svg { width: 16px; height: 16px; transition: transform var(--t-ui) var(--ease-out); }
-        .evidenza-main:hover .evidenza-cta svg { transform: translateX(4px); }
-        .evidenza-list { display: flex; flex-direction: column; border-top: 1px solid var(--linea); }
-        .evidenza-item { display: flex; flex-direction: column; gap: 4px; padding: var(--s3) 0; border-bottom: 1px solid var(--linea); }
-        .evidenza-item-title { font-size: 1.35rem; font-weight: 500; letter-spacing: -0.015em; font-variation-settings: 'opsz' 40; transition: color var(--t-micro) linear; }
-        .evidenza-item:hover .evidenza-item-title { color: var(--segnale); }
-        .evidenza-item-meta { font-size: 0.9rem; color: var(--nebbia); }
-        .ultime-uscite { max-width: var(--max); margin: var(--s5) auto 0; padding-top: var(--s4); border-top: 1px solid var(--linea); }
-        .ultime-uscite-label { color: var(--nebbia); margin-bottom: var(--s3); }
-        .ultime-uscite-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--linea); border: 1px solid var(--linea); }
-        .ultime-uscite--due .ultime-uscite-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .uu-card { display: grid; grid-template-columns: 110px 1fr; gap: var(--s3); align-items: start; padding: var(--s3); background: var(--foglio); transition: background-color var(--t-micro) linear; }
-        .uu-card:hover { background: var(--fondo); }
-        .uu-cover img { width: 100%; display: block; border: 1px solid var(--linea); box-shadow: none; transform: none; }
-        .uu-info { display: flex; flex-direction: column; gap: 6px; min-height: 100%; }
-        .uu-title { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.015em; font-variation-settings: 'opsz' 40; line-height: 1.15; color: var(--inchiostro); transition: color var(--t-micro) linear; }
-        .uu-card:hover .uu-title { color: var(--segnale); }
-        .uu-author { font-size: 0.9rem; color: var(--grafite); }
-        .uu-desc { font-size: 0.88rem; line-height: 1.55; color: var(--grafite); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-        .uu-cta { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--inchiostro); margin-top: auto; padding-top: var(--s1); }
-        .uu-cta svg { width: 14px; height: 14px; transition: transform var(--t-ui) var(--ease-out); }
-        .uu-card:hover .uu-cta svg { transform: translateX(4px); }
 
         /* ============ LUOGHI ============ */
         .luoghi { background: var(--foglio); border-top: 1px solid var(--linea); padding: var(--s6) var(--pad); }
@@ -986,15 +532,13 @@
         /* ============ RIVELAZIONI ============ */
         .reveal { opacity: 0; transform: translateY(12px); transition: opacity var(--t-rivela) var(--ease-out), transform var(--t-rivela) var(--ease-out); }
         .reveal.visible { opacity: 1; transform: none; }
-        .dimensioni-grid .reveal:nth-child(2), .luoghi-grid .reveal:nth-child(2), .evidenza-list .reveal:nth-child(2), .news-preview .reveal:nth-child(2) { transition-delay: calc(var(--scalino) * 1); }
-        .dimensioni-grid .reveal:nth-child(3), .luoghi-grid .reveal:nth-child(3), .evidenza-list .reveal:nth-child(3), .news-preview .reveal:nth-child(3) { transition-delay: calc(var(--scalino) * 2); }
-        .dimensioni-grid .reveal:nth-child(4), .luoghi-grid .reveal:nth-child(4), .evidenza-list .reveal:nth-child(4), .news-preview .reveal:nth-child(4) { transition-delay: calc(var(--scalino) * 3); }
-        .dimensioni-grid .reveal:nth-child(5), .news-preview .reveal:nth-child(5) { transition-delay: calc(var(--scalino) * 4); }
-        .dimensioni-grid .reveal:nth-child(6), .news-preview .reveal:nth-child(6) { transition-delay: calc(var(--scalino) * 5); }
-        .dimensioni-grid .reveal:nth-child(7), .news-preview .reveal:nth-child(7) { transition-delay: calc(var(--scalino) * 6); }
-        .dimensioni-grid .reveal:nth-child(8), .news-preview .reveal:nth-child(8) { transition-delay: calc(var(--scalino) * 7); }
-        .dimensioni-grid .reveal:nth-child(9) { transition-delay: calc(var(--scalino) * 8); }
-        .dimensioni-grid .reveal:nth-child(10) { transition-delay: calc(var(--scalino) * 9); }
+        .luoghi-grid .reveal:nth-child(2), .news-preview .reveal:nth-child(2) { transition-delay: calc(var(--scalino) * 1); }
+        .luoghi-grid .reveal:nth-child(3), .news-preview .reveal:nth-child(3) { transition-delay: calc(var(--scalino) * 2); }
+        .luoghi-grid .reveal:nth-child(4), .news-preview .reveal:nth-child(4) { transition-delay: calc(var(--scalino) * 3); }
+        .news-preview .reveal:nth-child(5) { transition-delay: calc(var(--scalino) * 4); }
+        .news-preview .reveal:nth-child(6) { transition-delay: calc(var(--scalino) * 5); }
+        .news-preview .reveal:nth-child(7) { transition-delay: calc(var(--scalino) * 6); }
+        .news-preview .reveal:nth-child(8) { transition-delay: calc(var(--scalino) * 7); }
 
         @media (prefers-reduced-motion: reduce) {
             .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
@@ -1005,14 +549,9 @@
         }
 
         /* ============ RESPONSIVE ============ */
-        @media (max-width: 1200px) {
-            .dimensioni-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-        }
         @media (max-width: 1024px) {
             .news-content { grid-template-columns: 1fr; }
-            .evidenza-grid { grid-template-columns: 1fr; }
             .luoghi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .ultime-uscite-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 900px) {
             nav, .lang-switch { display: none; }
@@ -1022,13 +561,9 @@
             .hero-founders { flex-direction: row; }
             .founder { flex: 1; }
             .statement { padding: var(--s5) var(--pad); }
-            .news-section, .tl-rivista, .dimensioni, .evidenza, .luoghi { padding: var(--s5) var(--pad); }
+            .news-section, .tl-rivista, .luoghi { padding: var(--s5) var(--pad); }
             .news-header { grid-template-columns: 1fr; }
             .news-stats { align-items: flex-start; text-align: left; }
-            .dimensioni-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .evidenza-main { grid-template-columns: 1fr; padding: var(--s3); }
-            .evidenza-main-visual { max-width: 200px; }
-            .ultime-uscite-grid, .ultime-uscite--due .ultime-uscite-grid { grid-template-columns: 1fr; }
             .footer-grid { grid-template-columns: 1fr; gap: var(--s4); }
             .tl-inner { grid-template-columns: 1fr; gap: var(--s4); }
             .tl-prove { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--linea); }
@@ -1040,14 +575,12 @@
             .news-item-date { grid-row: auto; grid-column: 1; order: 0; }
             .news-item-tag, .news-item-title, .news-item-meta { grid-column: 1; }
             .luoghi-grid { grid-template-columns: 1fr; }
-            .dimensioni-grid { grid-template-columns: 1fr; }
             .footer-links { grid-template-columns: 1fr; }
             .footer-bottom { flex-direction: column; }
             .tl-prove { grid-template-columns: 1fr; }
             .tl-form { flex-direction: column; }
             .tl-input { padding: 14px var(--s2); }
             .tl-submit { margin: 0; }
-            .uu-card { grid-template-columns: 90px 1fr; }
         }
     </style>
     <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
@@ -1093,11 +626,10 @@
     </script>
 <style>/* passaggio allo shop, come in assets/css/casa.css */
 @view-transition { navigation: auto; }
-header > .nav-shop { flex: none; padding: 13px 18px; background: var(--inchiostro); color: var(--fondo); font: 500 .75rem/1 var(--testo); letter-spacing: .1em; text-transform: uppercase; }
-header > .nav-shop:hover { background: var(--segnale); }
 .mobile-menu > .nav-shop { color: var(--segnale); }
-@media (max-width: 1240px) { nav, header .lang-switch { display: none; } .hamburger { display: flex; } header > .nav-shop { margin-left: auto; } }
+@media (max-width: 1240px) { nav, header .lang-switch { display: none; } .hamburger { display: flex; } }
 </style>
+<link rel="stylesheet" href="./assets/css/home.css">
 </head>
 <body>
 <a class="skip-link" href="#contenuto">Skip to content</a>
@@ -1119,7 +651,7 @@ header > .nav-shop:hover { background: var(--segnale); }
         <a href="./index-en.html" class="active">EN</a>
         <a href="./index-es.html">ES</a>
     </div>
-    <a class="nav-shop" href="https://shop.tlon.it/">Shop</a>
+    <a class="casa-passaggio" href="https://shop.tlon.it/"><span>Visit the </span>shop</a>
     <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Apri il menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span>
         <span></span>
@@ -1141,16 +673,236 @@ header > .nav-shop:hover { background: var(--segnale); }
     </div>
 
     <section id="contenuto" class="hero">
-        <div class="hero-content">
-            <div class="hero-main">
-                <p class="hero-label">Independent cultural institution</p>
-                <h1 class="hero-title">Ideas, thought together, can create <em>a whole world</em></h1>
+        <div class="hero-main">
+            <h1 class="hero-title">Ideas, thought together, can create <em>a whole world</em></h1>
+            <div class="hero-piede">
                 <p class="hero-desc">Public philosophy, publishing and media. Since 2015 we have published books, opened bookstores, produced podcasts, festivals and courses: an independent cultural institution, sustained by the people who read it, listen to it and walk through it.</p>
+<!-- info:inizio -->
+<div class="libro-info" aria-live="polite"><p class="libro-titolo">La fabbrica della bellezza</p><p class="libro-autore">Maura Gancitano<br>Rizzoli, 2026</p>
+<p class="libro-azioni"><a class="libro-compra" href="https://shop.tlon.it/prodotto/la-fabbrica-della-bellezza-linvenzione-del-corpo-perfetto-dalla-fotografia-allintelligenza-artificiale-maura-gancitano-autografato/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=apertura">See the book in the shop</a><a class="libro-pagina" href="./fabbricabellezza/">About the book</a><button type="button" class="libro-altro" hidden>Another book</button></p></div>
+<!-- info:fine -->
             </div>
+        </div>
+<!-- libro:inizio -->
+<a class="libro-foto" href="https://shop.tlon.it/prodotto/la-fabbrica-della-bellezza-linvenzione-del-corpo-perfetto-dalla-fotografia-allintelligenza-artificiale-maura-gancitano-autografato/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=apertura"><img src="./assets/images/nostri/108809.webp" alt="La fabbrica della bellezza" width="940" height="1400" fetchpriority="high"></a>
+<!-- libro:fine -->
+    </section>
+
+    <!-- I LIBRI DI ANDREA E MAURA -->
+    <section class="nostri" aria-labelledby="nostriTitolo">
+<!-- nostri:inizio -->
+<div class="nostri-testa"><h2 id="nostriTitolo">Books by Andrea and Maura</h2><div class="nostri-passo"><button type="button" data-passo="-1" aria-label="Back">←</button><button type="button" data-passo="1" aria-label="Next">→</button></div></div>
+<ul class="nostri-fila">
+<li><a href="https://shop.tlon.it/prodotto/la-fabbrica-della-bellezza-linvenzione-del-corpo-perfetto-dalla-fotografia-allintelligenza-artificiale-maura-gancitano-autografato/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=nostri"><img src="./assets/images/nostri/108809.webp" alt="" width="940" height="1400" loading="lazy" decoding="async"><strong>La fabbrica della bellezza</strong><span>Maura Gancitano</span></a></li>
+<li><a href="https://shop.tlon.it/prodotto/animali-narrativi-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=nostri"><img src="./assets/images/nostri/107715.webp" alt="" width="700" height="1014" loading="lazy" decoding="async"><strong>Animali narrativi</strong><span>Maura Gancitano</span></a></li>
+<li><a href="https://shop.tlon.it/prodotto/arcipelago-delle-realta-andrea-colamedici/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=nostri"><img src="./assets/images/nostri/107578.webp" alt="" width="700" height="1098" loading="lazy" decoding="async"><strong>Arcipelago delle realtà</strong><span>Andrea Colamedici</span></a></li>
+<li><a href="https://andreacolamedici.com/prompt-thinking.html"><img src="./assets/images/nostri/prompt-thinking.webp" alt="" width="326" height="500" loading="lazy" decoding="async"><strong>Prompt Thinking</strong><span>Jianwei Xun / Andrea Colamedici</span></a></li>
+<li><a href="https://shop.tlon.it/prodotto/botanica-della-meraviglia-andrea-colamedici-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=nostri"><img src="./assets/images/nostri/106419.webp" alt="" width="667" height="1000" loading="lazy" decoding="async"><strong>Botanica della meraviglia</strong><span>Andrea Colamedici, Maura Gancitano</span></a></li>
+<li><a href="https://shop.tlon.it/prodotto/ipnocrazia-trump-musk-e-la-nuova-architettura-della-realta-janwei-xun/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=nostri"><img src="./assets/images/nostri/105093.webp" alt="" width="710" height="1000" loading="lazy" decoding="async"><strong>Ipnocrazia</strong><span>Jianwei Xun / Andrea Colamedici</span></a></li>
+<li><a href="https://shop.tlon.it/prodotto/l-algoritmo-di-babele-storia-e-miti-dell-intelligenza-artificiale-andrea-colamedici-simone-arcagni/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=nostri"><img src="./assets/images/nostri/104642.webp" alt="" width="595" height="900" loading="lazy" decoding="async"><strong>L’algoritmo di Babele</strong><span>Andrea Colamedici, Simone Arcagni</span></a></li>
+<li><a href="https://shop.tlon.it/prodotto/erotica-dei-sentimenti-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=nostri"><img src="./assets/images/nostri/103839.webp" alt="" width="412" height="680" loading="lazy" decoding="async"><strong>Erotica dei sentimenti</strong><span>Maura Gancitano</span></a></li>
+<li><a href="https://shop.tlon.it/prodotto/perche-studiare-filosofia-non-e-noioso-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=nostri"><img src="./assets/images/nostri/103539.webp" alt="" width="246" height="350" loading="lazy" decoding="async"><strong>Perché studiare filosofia (non) è noioso</strong><span>Maura Gancitano</span></a></li>
+<li><a href="https://shop.tlon.it/prodotto/ma-chi-me-lo-fa-fare-paperback-andrea-colamedici-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=nostri"><img src="./assets/images/nostri/106768.webp" alt="" width="226" height="350" loading="lazy" decoding="async"><strong>Ma chi me lo fa fare?</strong><span>Andrea Colamedici, Maura Gancitano</span></a></li>
+<li><a href="https://shop.tlon.it/prodotto/specchio-delle-mie-brame-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=nostri"><img src="./assets/images/nostri/96360.webp" alt="" width="408" height="614" loading="lazy" decoding="async"><strong>Specchio delle mie brame</strong><span>Maura Gancitano</span></a></li>
+<li><a href="https://shop.tlon.it/prodotto/lalba-dei-nuovi-dei-andrea-colamedici-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=nostri"><img src="./assets/images/nostri/91733.webp" alt="" width="250" height="350" loading="lazy" decoding="async"><strong>L’alba dei nuovi dèi</strong><span>Andrea Colamedici, Maura Gancitano</span></a></li>
+<li><a href="https://shop.tlon.it/prodotto/prendila-con-filosofia-paperback-andrea-colamedici-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=nostri"><img src="./assets/images/nostri/103702.webp" alt="" width="235" height="350" loading="lazy" decoding="async"><strong>Prendila con filosofia</strong><span>Andrea Colamedici, Maura Gancitano</span></a></li>
+<li><a href="https://shop.tlon.it/prodotto/liberati-della-brava-bambina-paperback-maura-gancitano-andrea-colamedici/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=nostri"><img src="./assets/images/nostri/103704.webp" alt="" width="235" height="350" loading="lazy" decoding="async"><strong>Liberati della brava bambina</strong><span>Maura Gancitano, Andrea Colamedici</span></a></li>
+<li><a href="https://shop.tlon.it/prodotto/la-societa-della-performance-maura-gancitano-andrea-colamedici/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=nostri"><img src="./assets/images/nostri/8726.webp" alt="" width="430" height="610" loading="lazy" decoding="async"><strong>La società della performance</strong><span>Maura Gancitano, Andrea Colamedici</span></a></li>
+<li><a href="https://shop.tlon.it/prodotto/il-codice-del-mito-il-sogno-di-platone-e-lincubo-delloccidente-andrea-colamedici/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=nostri"><img src="./assets/images/nostri/58083.webp" alt="" width="406" height="614" loading="lazy" decoding="async"><strong>Il codice del mito</strong><span>Andrea Colamedici</span></a></li>
+<li><a href="https://shop.tlon.it/prodotto/lezioni-di-meraviglia-andrea-colamedici-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=nostri"><img src="./assets/images/nostri/5031.webp" alt="" width="430" height="608" loading="lazy" decoding="async"><strong>Lezioni di meraviglia</strong><span>Andrea Colamedici, Maura Gancitano</span></a></li>
+<li><a href="https://shop.tlon.it/prodotto/tu-non-sei-dio-andrea-colamedici-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=nostri"><img src="./assets/images/nostri/1309.webp" alt="" width="419" height="596" loading="lazy" decoding="async"><strong>Tu non sei Dio</strong><span>Andrea Colamedici, Maura Gancitano</span></a></li>
+<li><a href="https://shop.tlon.it/prodotto/madda-sulla-luna-andrea-colamedici/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=nostri"><img src="./assets/images/nostri/1219.webp" alt="" width="632" height="539" loading="lazy" decoding="async"><strong>Madda sulla luna</strong><span>Andrea Colamedici</span></a></li>
+</ul>
+<!-- nostri:fine -->
+    </section>
+
+    <!-- MURO: la casa editrice -->
+    <section class="muro" id="libri" aria-labelledby="muroTitolo">
+<!-- muro:inizio -->
+<div class="muro-testa"><h2 class="muro-titolo" id="muroTitolo"><span>All the books from our publishing house</span></h2>
+<div class="muro-ordine" role="group" aria-label="Sort the covers"><button type="button" data-ordine="colore" aria-pressed="true">By colour</button><button type="button" data-ordine="data" aria-pressed="false">Newest first</button></div></div>
+<ul class="muro-griglia" style="--resto16:span 10;--resto11:span 10">
+<li style="--d:64"><a href="https://shop.tlon.it/prodotto/non-siamo-ancora-stati-salvati-saggi-dopo-heidegger-peter-sloterdijk/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Peter Sloterdijk"><img src="./assets/images/muro/103219.webp" alt="Non siamo ancora stati salvati. Saggi dopo Heidegger" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:84"><a href="https://shop.tlon.it/prodotto/divin-azione-e-sincronicita-marie-louise-von-franz/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Marie-Louise von Franz"><img src="./assets/images/muro/101230.webp" alt="Divinazione e sincronicità. Psicologia delle coincidenze significative" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:139"><a href="https://shop.tlon.it/prodotto/controcielo-rene-daumal/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="René Daumal"><img src="./assets/images/muro/57838.webp" alt="Controcielo" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:51"><a href="https://shop.tlon.it/prodotto/lamore-in-piu-storia-dellamore-materno-elisabeth-badinter/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Élisabeth Badinter"><img src="./assets/images/muro/104610.webp" alt="L’amore in più. Storia dell’amore materno" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:14"><a href="https://shop.tlon.it/prodotto/la-psicologia-e-politica-la-scienza-psicologica-tra-potere-cura-e-giustizia-sociale-eleonora-marocchini-federico-dibennardo/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Eleonora Marocchini, Federico Dibennardo"><img src="./assets/images/muro/107798.webp" alt="La psicologia è politica. La scienza psicologica tra potere, cura e giustizia sociale" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:40"><a href="https://shop.tlon.it/prodotto/eroine-come-le-protagoniste-delle-serie-tv-possono-aiutarci-a-fiorire-marina-pierri/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Marina Pierri"><img src="./assets/images/muro/105487.webp" alt="Eroine. Come le protagoniste delle serie TV possono aiutarci a fiorire" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:113"><a href="https://shop.tlon.it/prodotto/amore-e-morte-moira-egan/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Moira Egan"><img src="./assets/images/muro/95852.webp" alt="Amore e morte" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:119"><a href="https://shop.tlon.it/prodotto/come-si-cura-il-nazi-franco-bifo-berardi/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Franco «Bifo» Berardi"><img src="./assets/images/muro/92313.webp" alt="Come si cura il nazi" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:38"><a href="https://shop.tlon.it/prodotto/la-tenda-rossa-anita-diamant-nuova-edizione/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Anita Diamant"><img src="./assets/images/muro/105597.webp" alt="La tenda rossa" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:31"><a href="https://shop.tlon.it/prodotto/sistemi-educativi-e-devianza/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Giusi Antonia Toto, Leonardo Palmisano"><img src="./assets/images/muro/106109.webp" alt="Sistemi educativi e devianza. Prospettive di Etnopedagogia criminale" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:23"><a href="https://shop.tlon.it/prodotto/dolce-il-frutto-aspra-la-terra-rebecca-ley/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Rebecca Ley"><img src="./assets/images/muro/106775.webp" alt="Dolce il frutto, aspra la terra" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:103"><a href="https://shop.tlon.it/prodotto/societa-degli-uomini-barbagianni-emanuele-kraushaar/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Emanuele Kraushaar"><img src="./assets/images/muro/98697.webp" alt="La società degli uomini-barbagianni" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:98"><a href="https://shop.tlon.it/prodotto/sonetti-americani-per-il-mio-assassino-terrance-hayes/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Terrance Hayes"><img src="./assets/images/muro/99352.webp" alt="Sonetti americani per il mio assassino" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:128"><a href="https://shop.tlon.it/prodotto/poesia-e-preghiera-franco-arminio-vito-mancuso-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Franco Arminio e Vito Mancuso in dialogo con Maura Gancitano"><img src="./assets/images/muro/78669.webp" alt="Poesia e preghiera" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:52"><a href="https://shop.tlon.it/prodotto/la-figura-umana-friedrich-il-contagio-romantico-e-lapocalisse-gianluca-didino/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Gianluca Didino"><img src="./assets/images/muro/104486.webp" alt="La figura umana. Friedrich, il contagio romantico e l’apocalisse" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:76"><a href="https://shop.tlon.it/prodotto/anton-giulio-bragaglia-limpresa-e-larchivio-di-un-visionario-a-cura-di-chiara-stefani/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="(a cura di) Chiara Stefani"><img src="./assets/images/muro/102417.webp" alt="Anton Giulio Bragaglia. L’impresa e l’archivio di un visionario" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:35"><a href="https://shop.tlon.it/prodotto/turisti-della-realta-francesco-marino/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Francesco Marino"><img src="./assets/images/muro/105737.webp" alt="Turisti della realtà. Come il mondo finì per diventare un contenuto social" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:79"><a href="https://shop.tlon.it/prodotto/le-strade-del-te-sorseggiare-il-tempo-lucie-azema/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Lucie Azema"><img src="./assets/images/muro/102177.webp" alt="Le strade del tè. Sorseggiare il tempo" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:86"><a href="https://shop.tlon.it/prodotto/introduzione-alla-meditazione-francesco-disa-adriano-ercolani/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Francesco D’Isa, Adriano Ercolani"><img src="./assets/images/muro/101134.webp" alt="Introduzione alla meditazione" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:101"><a href="https://shop.tlon.it/prodotto/lacrime-bianche-ferite-scure/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Ruby Hamad"><img src="./assets/images/muro/98740.webp" alt="Lacrime bianche / ferite scure. Femminismo e supremazia bianca" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:18"><a href="https://shop.tlon.it/prodotto/lha-scritto-lei-ma-perche-a-scuola-non-si-studiano-le-autrici/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Johnny L. Bertolio"><img src="./assets/images/muro/107644.webp" alt="«L’ha scritto lei, ma…». Perché a scuola non si studiano le autrici" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:21"><a href="https://shop.tlon.it/prodotto/la-stella-nera-magia-e-potere-nell-era-di-putin-e-trump-gary-lachman/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Gary Lachman"><img src="./assets/images/muro/107228.webp" alt="La stella nera. Magia e potere nell’era di Putin e Trump" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:61"><a href="https://shop.tlon.it/prodotto/ultima-generazione-disobbedienza-civile-e-disobbedienza-climatica/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a=""><img src="./assets/images/muro/103508.webp" alt="Ultima Generazione. Disobbedienza civile e resistenza climatica" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:49"><a href="https://shop.tlon.it/prodotto/il-mio-libro-di-magia-mariano-tomatis/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Mariano Tomatis"><img src="./assets/images/muro/104734.webp" alt="Il mio libro di magia" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:46"><a href="https://shop.tlon.it/prodotto/ipnocrazia-trump-musk-e-la-nuova-architettura-della-realta-janwei-xun/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Jianwei Xun"><img src="./assets/images/muro/105093.webp" alt="Ipnocrazia Trump, Musk e la nuova architettura della realtà" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:60"><a href="https://shop.tlon.it/prodotto/dee-i-misteri-del-divino-femminile-joseph-campbell-nuova-edizione/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Joseph Campbell"><img src="./assets/images/muro/103590.webp" alt="Dee. I misteri del divino femminile" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:19"><a href="https://shop.tlon.it/prodotto/abbiamo-bisogno-di-un-altrove-che-non-ce-lucie-azema/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Lucie Azema"><img src="./assets/images/muro/107401.webp" alt="Abbiamo bisogno di un altrove che non c’è. Reincantare il viaggio" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:63"><a href="https://shop.tlon.it/prodotto/neurodivergente-capire-e-coltivare-la-diversita-dei-cervelli-umani-eleonora-marocchini/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Eleonora Marocchini"><img src="./assets/images/muro/103282.webp" alt="Neurodivergente. Capire e coltivare la diversità dei cervelli umani" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:122"><a href="https://shop.tlon.it/prodotto/advaita-vedanta-una-ricostruzione-filosofica-eliot-deutsch/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Eliot Deutsch"><img src="./assets/images/muro/90488.webp" alt="Advaita Vedānta. Una ricostruzione filosofica" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:147"><a href="https://shop.tlon.it/prodotto/la-gioia-di-educare-paolo-mai/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Paolo Mai"><img src="./assets/images/muro/10214.webp" alt="La gioia di educare" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:69"><a href="https://shop.tlon.it/prodotto/invito-al-reincantamento-marco-mattei/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Marco Mattei"><img src="./assets/images/muro/102899.webp" alt="Invito al reincantamento. Affrontare e superare il disincanto" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:105"><a href="https://shop.tlon.it/prodotto/introduzione-alli-ching-tiziano-mattei/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Tiziano Mattei"><img src="./assets/images/muro/98188.webp" alt="Introduzione all’I Ching" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:88"><a href="https://shop.tlon.it/prodotto/cultura-profetica-messaggi-per-i-mondi-a-venire-federico-campagna/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Federico Campagna"><img src="./assets/images/muro/100744.webp" alt="Cultura profetica. Messaggi per i mondi a venire" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:127"><a href="https://shop.tlon.it/prodotto/siamo-bambini-jean-luc-nancy/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Jean-Luc Nancy"><img src="./assets/images/muro/78684.webp" alt="Siamo bambini" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:100"><a href="https://shop.tlon.it/prodotto/il-mito-della-bellezza/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Naomi Wolf"><img src="./assets/images/muro/98916.webp" alt="Il mito della bellezza" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:144"><a href="https://shop.tlon.it/prodotto/linsegnamento-di-g-i-gurdjieff-e-le-sue-origini-alessandro-boella-antonella-galli/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a=" Alessandro Boella, Antonella Galli"><img src="./assets/images/muro/12245.webp" alt="L’insegnamento di G. I. Gurdjieff e le sue origini" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:8"><a href="https://shop.tlon.it/prodotto/interspecie-alessandro-fusacchia/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Alessandro Fusacchia"><img src="./assets/images/muro/108079.webp" alt="Interspecie" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:159"><a href="https://shop.tlon.it/prodotto/lezioni-di-vita-del-piccolo-principe-per-disillusi-davide-bregola/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Davide Bregola"><img src="./assets/images/muro/5020.webp" alt="Lezioni di vita del Piccolo Principe per disillusi" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:6"><a href="https://shop.tlon.it/prodotto/il-lavoro-senza-di-noi-le-macchine-la-fine-dei-mestieri-e-il-reddito-universale-filippo-lubrano/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Filippo Lubrano"><img src="./assets/images/muro/108313.webp" alt="Il lavoro senza di noi. Le macchine, la fine dei mestieri e il reddito universale" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:143"><a href="https://shop.tlon.it/prodotto/i-tarocchi-e-la-tradizione-iniziatica-daniele-palmieri/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Daniele Palmieri"><img src="./assets/images/muro/13047.webp" alt="I tarocchi e la tradizione iniziatica" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:93"><a href="https://shop.tlon.it/prodotto/e-cosi-vuoi-parlare-di-razza-ijeoma-oluo/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Ijeoma Oluo"><img src="./assets/images/muro/99996.webp" alt="E così vuoi parlare di razza?" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:32"><a href="https://shop.tlon.it/prodotto/playher-rappresentazioni-femminili-nei-videogiochi-giulia-martino-francesco-toniolo/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Giulia Martino e Francesco Toniolo"><img src="./assets/images/muro/105909.webp" alt="PlayHer. Rappresentazioni femminili nei videogiochi" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:89"><a href="https://shop.tlon.it/prodotto/la-filosofia-del-gaming-da-talete-alla-playstation-tommaso-ariemma/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Tommaso Ariemma"><img src="./assets/images/muro/100605.webp" alt="Filosofia del gaming. Da Talete alla PlayStation" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:97"><a href="https://shop.tlon.it/prodotto/ecologia-erotica-sesso-libido-e-collasso-del-desiderio-dominic-pettman/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Dominic Pettman"><img src="./assets/images/muro/99696.webp" alt="Ecologia erotica. Sesso, libido e collasso del desiderio" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:104"><a href="https://shop.tlon.it/prodotto/fantasmi-di-famiglia-maisy-card/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Maisy Card"><img src="./assets/images/muro/98296.webp" alt="Fantasmi di famiglia" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:33"><a href="https://shop.tlon.it/prodotto/vertigine-della-soglia-ferite-passaggi-metamorfosi-davide-susanetti/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Davide Susanetti"><img src="./assets/images/muro/105820.webp" alt="Vertigine della soglia. Ferite, passaggi, metamorfosi" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:90"><a href="https://shop.tlon.it/prodotto/io-non-penso-positivo-come-realizzare-i-tuoi-desideri-gabriele-oettingen/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Gabriele Oettingen"><img src="./assets/images/muro/100590.webp" alt="Io non penso positivo. Come realizzare i tuoi desideri" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:91"><a href="https://shop.tlon.it/prodotto/quinzinzinzilii-regis-messac/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Régis Messac"><img src="./assets/images/muro/100323.webp" alt="Quinzinzinzili" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:80"><a href="https://shop.tlon.it/prodotto/maw-una-mostruosa-vendetta-contro-il-patriarcato-jude-ellison-s-doyle/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Jude Ellison S. Doyle"><img src="./assets/images/muro/102037.webp" alt="MAW. Una mostruosa vendetta contro il patriarcato" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:66"><a href="https://shop.tlon.it/prodotto/dopo-il-lavoro-helen-hester-nick-srnicek/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Helen Hester e Nick Srnicek"><img src="./assets/images/muro/103048.webp" alt="Dopo il lavoro. Una storia della casa e della lotta per il tempo libero" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:165"><a href="https://shop.tlon.it/prodotto/lasilo-nel-bosco-emilio-manes/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Emilio Manes"><img src="./assets/images/muro/1184.webp" alt="L’asilo nel bosco" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:157"><a href="https://shop.tlon.it/prodotto/la-mente-evolutiva-sheldrake-mckenna-abraham/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="R. Sheldrake, T. McKenna, R. Abraham"><img src="./assets/images/muro/5030.webp" alt="La mente evolutiva" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:53"><a href="https://shop.tlon.it/prodotto/femminismo-terrone-per-un-alleanza-dei-margini-claudia-fauzia-valentina-amenta/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Claudia Fauzia e Valentina Amenta"><img src="./assets/images/muro/104374.webp" alt="Femminismo terrone. Per un’alleanza dei margini" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:42"><a href="https://shop.tlon.it/prodotto/l-amore-e-impossibile-dario-sztajnszrajber-copia/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Dario Sztajnszrajber"><img src="./assets/images/muro/105345.webp" alt="L’amore è impossibile" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:106"><a href="https://shop.tlon.it/prodotto/tortura-concreta-reza-negarestani/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Reza Negarestani"><img src="./assets/images/muro/98095.webp" alt="Tortura concreta" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:3"><a href="https://shop.tlon.it/prodotto/essere-strega-oggi-francesca-matteoni/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Francesca Matteoni"><img src="./assets/images/muro/108825.webp" alt="Essere strega, oggi" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:55"><a href="https://shop.tlon.it/prodotto/l-arte-di-scrivere-male-per-poi-scrivere-meglio-francesco-trento/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Francesco Trento"><img src="./assets/images/muro/103989.webp" alt="L’arte di scrivere male (per poi scrivere meglio)" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:161"><a href="https://shop.tlon.it/prodotto/misura-x-misura-igor-sibaldi/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Igor Sibaldi"><img src="./assets/images/muro/2045.webp" alt="Misura x misura" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:59"><a href="https://shop.tlon.it/prodotto/fossili-di-rivolta-immaginazione-e-rinascita-giorgiomaria-cornelio/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Giorgiomaria Cornelio"><img src="./assets/images/muro/103606.webp" alt="Fossili di rivolta. Immaginazione e rinascita" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:81"><a href="https://shop.tlon.it/prodotto/filosofia-col-martello-dario-sztajnszrajber/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Dario Sztajnszrajber"><img src="./assets/images/muro/101740.webp" alt="Filosofia col martello" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:154"><a href="https://shop.tlon.it/prodotto/creiamo-cultura-insieme-irene-facheris/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Irene Facheris"><img src="./assets/images/muro/8702.webp" alt="Creiamo cultura insieme" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:125"><a href="https://shop.tlon.it/prodotto/vulnerabilita-radicale-judith-butler-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Judith Butler in dialogo con Maura Gancitano"><img src="./assets/images/muro/87591.webp" alt="Vulnerabilità radicale" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:11"><a href="https://shop.tlon.it/prodotto/ostinata-umanita-a-bordo-della-global-sumud-flotilla/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Emanuela Pala"><img src="./assets/images/muro/107964.webp" alt="Ostinata umanità. A bordo della Global Sumud Flotilla" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:102"><a href="https://shop.tlon.it/prodotto/nazionalismo-domestico-mateo-mate/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Mateo Maté"><img src="./assets/images/muro/98712.webp" alt="Nazionalismo domestico" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:96"><a href="https://shop.tlon.it/prodotto/surplace-chiara-bettazzi/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Chiara Bettazzi"><img src="./assets/images/muro/99781.webp" alt="Surplace" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:95"><a href="https://shop.tlon.it/prodotto/reflections-dino-gavina-larte-e-il-design/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Giovanna Coltelli (a cura di)"><img src="./assets/images/muro/99791.webp" alt="Reflections. Dino Gavina, l’arte e il design" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:83"><a href="https://shop.tlon.it/prodotto/supercoscienza-alla-ricerca-delle-esperienze-di-picco-colin-wilson/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Colin Wilson"><img src="./assets/images/muro/101260.webp" alt="Supercoscienza. Alla ricerca delle esperienze di picco" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:82"><a href="https://shop.tlon.it/prodotto/si-e-sempre-fatto-cosi-spunti-per-una-pedagogia-di-genere-alessia-dulbecco/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Alessia Dulbecco"><img src="./assets/images/muro/101363.webp" alt="Si è sempre fatto così! Spunti per una pedagogia di genere" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:111"><a href="https://shop.tlon.it/prodotto/spezzate-jude-ellison-s-doyle/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Jude Ellison S. Doyle"><img src="./assets/images/muro/96341.webp" alt="Spezzate. Perché ci piace quando le donne sbagliano" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:126"><a href="https://shop.tlon.it/prodotto/scegliere-il-futuro-figueres-rivett-carnac/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="C. Figueres, T. Rivett-Carnac"><img src="./assets/images/muro/87430.webp" alt="Scegliere il futuro" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:73"><a href="https://shop.tlon.it/prodotto/emanuele-cavalli-e-la-scuola-romana-attraverso-gli-archivi-a-cura-di-manuel-carrera/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="(a cura di) Manuel Carrera"><img src="./assets/images/muro/102736.webp" alt="Emanuele Cavalli e la scuola romana attraverso gli archivi" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:158"><a href="https://shop.tlon.it/prodotto/vaffanguru-ka-bizzarro/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Ka Bizzarro"><img src="./assets/images/muro/5022.webp" alt="Vaffanguru. Come diventare Zen in 90 minuti" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:142"><a href="https://shop.tlon.it/prodotto/i-sentinelli-chiara-palumbo/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Chiara Palumbo (a cura di)"><img src="./assets/images/muro/14843.webp" alt="I Sentinelli" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:160"><a href="https://shop.tlon.it/prodotto/coltivare-lintelligenza-emotiva-daniel-goleman/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Daniel Goleman"><img src="./assets/images/muro/3045.webp" alt="Coltivare l’intelligenza emotiva. Come educare all’ecologia" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:22"><a href="https://shop.tlon.it/prodotto/la-chiesa-che-non-ci-vuole-belotti-lazzarini-letizia/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Elisa Belotti, Paola Lazzarini, Sandra Letizia"><img src="./assets/images/muro/106825.webp" alt="La Chiesa che (non) ci vuole. Per un cristianesimo femminista e queer" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:150"><a href="https://shop.tlon.it/prodotto/the-albertine-workout-anne-carson/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Anne Carson"><img src="./assets/images/muro/8775.webp" alt="The Albertine Workout" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:138"><a href="https://shop.tlon.it/prodotto/il-corpo-elettrico-jennifer-guerra/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Jennifer Guerra"><img src="./assets/images/muro/58500.webp" alt="Il corpo elettrico" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:134"><a href="https://shop.tlon.it/prodotto/segni-particolari-giuseppe-sorgi/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Giuseppe Sorgi"><img src="./assets/images/muro/67692.webp" alt="Segni particolari. Astrologia, miti e sabotaggi in amore" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:50"><a href="https://shop.tlon.it/prodotto/other-birds-sarah-addison-allen/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Sarah Addison Allen"><img src="./assets/images/muro/104707.webp" alt="Other birds" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:25"><a href="https://shop.tlon.it/prodotto/tutti-gli-uomini-possono-cambiare-le-cose-irene-facheris/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Irene Facheris"><img src="./assets/images/muro/106538.webp" alt="Tutti gli uomini (possono cambiare le cose)" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:24"><a href="https://shop.tlon.it/prodotto/la-creazione-del-patriarcato-gerda-lerner/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Gerda Lerner"><img src="./assets/images/muro/106665.webp" alt="La creazione del patriarcato" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:20"><a href="https://shop.tlon.it/prodotto/le-voci-perdute-degli-dei-julian-jaynes/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Julian Jaynes"><img src="./assets/images/muro/107334.webp" alt="Le voci perdute degli dèi" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:57"><a href="https://shop.tlon.it/prodotto/come-una-foglia-donna-j-haraway-in-conversazione-con-thyrza-nichols-goodeve/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a=""><img src="./assets/images/muro/103662.webp" alt="Come una foglia. Donna J. Haraway in conversazione con Thyrza Nichols Goodeve" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:85"><a href="https://shop.tlon.it/prodotto/introduzione-all-esicasmo-daniele-capuano/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Daniele Capuano"><img src="./assets/images/muro/101204.webp" alt="Introduzione all’esicasmo. La meditazione cristiana orientale" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:54"><a href="https://shop.tlon.it/prodotto/nostalgoritmo-politica-della-nostalgia-grafton-tanner/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Grafton Tanner"><img src="./assets/images/muro/104347.webp" alt="Nostalgoritmo. Politica della nostalgia" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:149"><a href="https://shop.tlon.it/prodotto/loltrela-lucio-majelli/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Lucio Majelli"><img src="./assets/images/muro/8868.webp" alt="L’oltrelà" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:114"><a href="https://shop.tlon.it/prodotto/antonietta-raphael-giorgia-calo-alessandra-troncone/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Giorgia Calò, Alessandra Troncone (a cura di)"><img src="./assets/images/muro/95700.webp" alt="Antonietta Raphaël. Attraverso lo specchio / Through the Looking Glass" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:17"><a href="https://shop.tlon.it/prodotto/imparare-a-fare-lamore-alexandre-lacroix/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Alexandre Lacroix"><img src="./assets/images/muro/107722.webp" alt="Imparare a fare l’amore" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:117"><a href="https://shop.tlon.it/prodotto/i-corpi-astinenti-emmanuelle-richard/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Emmanuelle Richard"><img src="./assets/images/muro/93023.webp" alt="I corpi astinenti. Il sesso tra imposizione sociale e libertà" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:16"><a href="https://shop.tlon.it/prodotto/etnopedagogia-del-consumo-tossico/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Leonardo Palmisano, Giusi Antonia Toto"><img src="./assets/images/muro/107753.webp" alt="Etnopedagogia del consumo tossico" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:108"><a href="https://shop.tlon.it/prodotto/ultraqueer-espressioni-artistiche-metagender/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="AA. VV."><img src="./assets/images/muro/97900.webp" alt="ULTRAQUEER. Espressioni artistiche metagender" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:7"><a href="https://shop.tlon.it/prodotto/silenzi-eloquenti-la-prima-collezione-di-arte-contemporanea-dell-universita-di-padova-dedicata-alla-produzione-artistica-femminile/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="a cura di Guido Bartorelli e Greta Boldorini"><img src="./assets/images/muro/108109.webp" alt="Silenzi eloquenti. La prima collezione di arte contemporanea dell’Università di Padova dedicata alla produzione artistica femminile" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:37"><a href="https://shop.tlon.it/prodotto/mi-fa-male-la-scienza-federico-germani-giovanni-spitale/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a=" Federico Germani e Giovanni Spitale"><img src="./assets/images/muro/105655.webp" alt="Mi fa male la scienza. Speranze, conflitti e il futuro della conoscenza" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:34"><a href="https://shop.tlon.it/prodotto/puttana-femminista-storie-di-una-sex-worker-georgina-orellano/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Georgina Orellano"><img src="./assets/images/muro/105746.webp" alt="Puttana femminista. Storie di una sex worker" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:36"><a href="https://shop.tlon.it/prodotto/showpero-manifesto-selvaggio-contro-il-talento-niccolo-fettarappa-lorenzo-maragoni/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Niccolò Fettarappa e Lorenzo Maragoni"><img src="./assets/images/muro/105712.webp" alt="Showpero. Manifesto selvaggio contro il talento " width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:9"><a href="https://shop.tlon.it/prodotto/meno-america-nelle-nostre-vite-riconquistare-la-sovranita-digitale-europea-bruno-giussani/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Bruno Giussani"><img src="./assets/images/muro/108000.webp" alt="Meno America nelle nostre vite. Riconquistare la sovranità digitale europea" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:67"><a href="https://shop.tlon.it/prodotto/filosofia-maschile-singolare-un-problema-di-genere-in-filosofia-lorenzo-gasparrini/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Lorenzo Gasparrini [AUTOGRAFATO]"><img src="./assets/images/muro/102958.webp" alt="Filosofia: maschile singolare. Un problema di genere in filosofia" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:99"><a href="https://shop.tlon.it/prodotto/la-fine-della-fine-della-storia-alex-hochuli-george-hoare-philip-cunliffe/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Alex Hochuli, George Hoare e Philip Cunliffe"><img src="./assets/images/muro/99302.webp" alt="La fine della fine della storia" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:27"><a href="https://shop.tlon.it/prodotto/vecchie-maestre-donne-arte-ideologia-griselda-pollock-rozsika-parker/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Griselda Pollock e Rozsika Parker"><img src="./assets/images/muro/106383.webp" alt="Vecchie maestre. Donne, arte e ideologia" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:120"><a href="https://shop.tlon.it/prodotto/anche-questo-e-femminismo-bossy-facheris/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Bossy"><img src="./assets/images/muro/91170.webp" alt="Anche questo è femminismo" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:2"><a href="https://shop.tlon.it/prodotto/patriarcato-del-salario-curare-la-vita-trasformare-il-mondo-silvia-federici/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Silvia Federici"><img src="./assets/images/muro/109099.webp" alt="Patriarcato del salario. Curare la vita, trasformare il mondo" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:5"><a href="https://shop.tlon.it/prodotto/difendersi-dagli-adulti-l-adolescenza-come-soggetto-politico-michele-arena/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Michele Arena"><img src="./assets/images/muro/108330.webp" alt="Difendersi dagli adulti. L’adolescenza come soggetto politico" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:87"><a href="https://shop.tlon.it/prodotto/john-elizabeth-stintzi-il-mio-vulcano/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="John Elizabeth Stintzi"><img src="./assets/images/muro/100870.webp" alt="Il mio vulcano" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:13"><a href="https://shop.tlon.it/prodotto/purificare-il-diavolo-esorcismo-e-possessione-dopo-la-morte-di-dio/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Grafton Tanner"><img src="./assets/images/muro/107898.webp" alt="Purificare il diavolo. Esorcismo e possessione dopo la morte di Dio" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:65"><a href="https://shop.tlon.it/prodotto/lo-spirito-del-mondo-come-un-salmone-la-cina-e-l-intelligenza-artificiale-moritz-rudolph/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Moritz Rudolph"><img src="./assets/images/muro/103165.webp" alt="Lo spirito del mondo come un salmone. La Cina e l’intelligenza artificiale" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:43"><a href="https://shop.tlon.it/prodotto/messaggeri-cosmici-l-universo-i-suoi-emissari-e-noi-loreta-minutilli/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Loreta Minutilli"><img src="./assets/images/muro/105277.webp" alt="Messaggeri cosmici. L’Universo, i suoi emissari e noi" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:30"><a href="https://shop.tlon.it/prodotto/l-ufficio-delle-tenebre-giorgiomaria-cornelio/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Giorgiomaria Cornelio"><img src="./assets/images/muro/106198.webp" alt="L’ufficio delle tenebre" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:15"><a href="https://shop.tlon.it/prodotto/via-querinissima-guida-fantastica-fantastical-guide-paco-cao/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Paco Cao"><img src="./assets/images/muro/107772.webp" alt="Via Querinissima. Guida Fantastica / Fantastical Guide" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:4"><a href="https://shop.tlon.it/prodotto/corpi-da-intrattenimento-teatro-e-narrazione-contro-lipnosi-collettiva-gabriele-vacis/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Gabriele Vacis"><img src="./assets/images/muro/108514.webp" alt="Corpi da intrattenimento. Teatro e narrazione contro l’ipnosi collettiva" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:110"><a href="https://shop.tlon.it/prodotto/indiscreto-il-fine-del-mondo/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Francesco D’Isa, Enrico Pitzianti, Edoardo Rialti (a cura di)"><img src="./assets/images/muro/97272.webp" alt="L’indiscreto. Il fine del mondo" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:151"><a href="https://shop.tlon.it/prodotto/le-figure-di-lichtenberg-ben-lerner/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Ben Lerner"><img src="./assets/images/muro/8776.webp" alt="Le figure di Lichtenberg" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:62"><a href="https://shop.tlon.it/prodotto/bai-ming-at-the-crossroads-of-worlds/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a=""><img src="./assets/images/muro/103432.webp" alt="Bai Ming. At the Crossroads of Worlds" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:10"><a href="https://shop.tlon.it/prodotto/la-ritrovata-memoria-un-viaggio-nella-collezione-foresiana-tra-arte-e-storia/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Gloria Peria, Marina Segnini, Maria Barboni"><img src="./assets/images/muro/107988.webp" alt="La ritrovata memoria. Un viaggio nella Collezione Foresiana tra arte e storia" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:136"><a href="https://shop.tlon.it/prodotto/la-deriva-paolo-maria-clemente/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Paolo Maria Clemente"><img src="./assets/images/muro/62203.webp" alt="La deriva. Istruzioni per perdersi" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:153"><a href="https://shop.tlon.it/prodotto/la-societa-della-performance-maura-gancitano-andrea-colamedici/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Maura Gancitano, Andrea Colamedici"><img src="./assets/images/muro/8726.webp" alt="La società della performance" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:121"><a href="https://shop.tlon.it/prodotto/diorama-laura-di-corcia/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Laura Di Corcia"><img src="./assets/images/muro/90816.webp" alt="Diorama" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:163"><a href="https://shop.tlon.it/prodotto/tu-non-sei-dio-andrea-colamedici-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Andrea Colamedici, Maura Gancitano"><img src="./assets/images/muro/1309.webp" alt="Tu non sei Dio" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:41"><a href="https://shop.tlon.it/prodotto/il-piacere-sovversivo-breve-storia-della-masturbazione-alessia-dulbecco/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Alessia Dulbecco"><img src="./assets/images/muro/105375.webp" alt="Il piacere sovversivo. Breve storia della masturbazione" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:162"><a href="https://shop.tlon.it/prodotto/essere-un-padre-michele-mezzanotte/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Michele Mezzanotte (a cura di)"><img src="./assets/images/muro/2036.webp" alt="Essere un padre" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:141"><a href="https://shop.tlon.it/prodotto/how-to-accelerate-tiziano-cancelli/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Tiziano Cancelli"><img src="./assets/images/muro/16869.webp" alt="How to accelerate. Introduzione all’accelerazionismo" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:107"><a href="https://shop.tlon.it/prodotto/donne-in-viaggio-lucie-azema/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Lucie Azema"><img src="./assets/images/muro/97954.webp" alt="Donne in viaggio" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:47"><a href="https://shop.tlon.it/prodotto/mark-edward-smith-passaggi-di-tempo/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a=""><img src="./assets/images/muro/104976.webp" alt="Mark Edward Smith. Passaggi di tempo (a cura di Lorenza Bravetta)" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:74"><a href="https://shop.tlon.it/prodotto/la-fine-della-morte-vita-eterna-nell-era-dell-intelligenza-artificiale-moritz-riesewieck-hans-block/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Moritz Riesewieck e Hans Block"><img src="./assets/images/muro/102516.webp" alt="La fine della morte. Vita eterna nell’Era dell’intelligenza artificiale" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:44"><a href="https://shop.tlon.it/prodotto/l-ultimo-mondo-mariachiara-rafaiani/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Mariachiara Rafaiani"><img src="./assets/images/muro/105265.webp" alt="L’ultimo mondo" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:1"><a href="https://shop.tlon.it/prodotto/manifesto-del-terzo-immaginario-arte-e-potere-nellera-del-realismo-artificiale/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Fabrizio Ajello"><img src="./assets/images/muro/109137.webp" alt="Manifesto del terzo immaginario. Arte e potere nell’era del realismo artificiale" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:56"><a href="https://shop.tlon.it/prodotto/grab-the-city-grande-raccordo-anulare-biciclettecapuano-frediani-giancotti-giovannelli/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="a cura di A. Capuano, D. Frediani, A. Giancotti, A. Giovannelli"><img src="./assets/images/muro/103674.webp" alt="GRAB THE CITY. Il Grande Raccordo Anulare delle Biciclette" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:146"><a href="https://shop.tlon.it/prodotto/non-sono-sessista-ma-lorenzo-gasparrini/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Lorenzo Gasparrini [AUTOGRAFATO]"><img src="./assets/images/muro/11229.webp" alt="Non sono sessista, ma…" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:133"><a href="https://shop.tlon.it/prodotto/viaggiare-dentro-se-stessi-alain-de-botton-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Alain de Botton in dialogo con Maura Gancitano"><img src="./assets/images/muro/73628.webp" alt="Viaggiare dentro se stessi" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:109"><a href="https://shop.tlon.it/prodotto/filosofia-in-undici-passi-dario-sztajnszrajber/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Dario Sztajnszrajber"><img src="./assets/images/muro/97650.webp" alt="Filosofia in undici passi. Dalla Caverna alla città" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:116"><a href="https://shop.tlon.it/prodotto/incontri-con-gurdjieff-1941-1946/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Georges Ivanovič Gurdjieff"><img src="./assets/images/muro/94521.webp" alt="Incontri con Gurdjieff 1941-1946" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:39"><a href="https://shop.tlon.it/prodotto/conversazioni-con-la-macchina-il-dialogo-dell-arte-con-le-intelligenze-artificiali-valentina-tanni/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Valentina Tanni"><img src="./assets/images/muro/105510.webp" alt="Conversazioni con la macchina. Il dialogo dell’arte con le intelligenze artificiali" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:135"><a href="https://shop.tlon.it/prodotto/eroine-marina-pierri/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Marina Pierri"><img src="./assets/images/muro/64101.webp" alt="Eroine. Come i personaggi delle serie TV possono aiutarci a fiorire" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:71"><a href="https://shop.tlon.it/prodotto/museum-beauty-contest-paco-cao/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Paco Cao"><img src="./assets/images/muro/102792.webp" alt="Museum Beauty Contest" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:137"><a href="https://shop.tlon.it/prodotto/cambiare-il-mondo-laurent-de-sutter/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Laurent de Sutter"><img src="./assets/images/muro/58788.webp" alt="Cambiare il mondo" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:118"><a href="https://shop.tlon.it/prodotto/le-regine-della-filosofia-buxton-whiting/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Buxton, Whiting (a cura di)"><img src="./assets/images/muro/92529.webp" alt="Le regine della filosofia" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:132"><a href="https://shop.tlon.it/prodotto/la-maestra-giglio-gigliola-galdoni/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Gigliola Galdoni"><img src="./assets/images/muro/73817.webp" alt="La maestra Giglio. La rinnovata nel cuore" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:28"><a href="https://shop.tlon.it/prodotto/senza-legge-perche-leducazione-sessuo-affettiva-e-una-questione-politica-celeste-costantino-giulia-minoli-monica-pasquino/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Celeste Costantino, Giulia Minoli, Monica Pasquino"><img src="./assets/images/muro/106258.webp" alt="Senza legge. Perché l’educazione sessuo-affettiva è una questione politica" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:12"><a href="https://shop.tlon.it/prodotto/la-terapia-non-ci-salvera-nuove-pratiche-di-vicinanza-oltre-la-vita-psicologizzata/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Giulia Bergamaschi"><img src="./assets/images/muro/107936.webp" alt="La terapia non ci salverà. Nuove pratiche di vicinanza oltre la vita psicologizzata" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:140"><a href="https://shop.tlon.it/prodotto/il-genio-non-esiste-barbascura-x/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Barbascura X"><img src="./assets/images/muro/56307.webp" alt="Il genio non esiste. E a volte è un idiota" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:92"><a href="https://shop.tlon.it/prodotto/hot-spot-caring-for-a-burning-world/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a=""><img src="./assets/images/muro/100115.webp" alt="Hot Spot. Caring for a Burning World" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:72"><a href="https://shop.tlon.it/prodotto/a-occhi-aperti-il-discernimento-sul-sentiero-spirituale-mariana-caplan/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Mariana Caplan"><img src="./assets/images/muro/102762.webp" alt="A occhi aperti. Il discernimento sul sentiero spirituale" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:124"><a href="https://shop.tlon.it/prodotto/the-good-lobby-alberto-alemanno/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Alberto Alemanno"><img src="./assets/images/muro/90056.webp" alt="The Good Lobby" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:75"><a href="https://shop.tlon.it/prodotto/bene-e-male-sottosopra-la-rivoluzione-delle-filosofe-annarosa-buttarelli/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Annarosa Buttarelli"><img src="./assets/images/muro/102440.webp" alt="Bene e male sottosopra. La rivoluzione delle filosofe" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:152"><a href="https://shop.tlon.it/prodotto/la-cattiva-scuola-stefania-auci-francesca-maccani/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Stefania Auci, Francesca Maccani"><img src="./assets/images/muro/8762.webp" alt="La cattiva scuola" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:129"><a href="https://shop.tlon.it/prodotto/la-responsabilita-della-rivolta-miguel-benasayag-andrea-colamedici/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Miguel Benasayag in dialogo con Andrea Colamedici"><img src="./assets/images/muro/78656.webp" alt="La responsabilità della rivolta" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:70"><a href="https://shop.tlon.it/prodotto/l-utopia-dei-miliardari-analisi-e-critica-del-lungotermismo-irene-doda/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Irene Doda"><img src="./assets/images/muro/102805.webp" alt="L’utopia dei miliardari. Analisi e critica del lungotermismo" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:156"><a href="https://shop.tlon.it/prodotto/lezioni-di-meraviglia-andrea-colamedici-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Andrea Colamedici, Maura Gancitano"><img src="./assets/images/muro/5031.webp" alt="Lezioni di meraviglia" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:0"><a href="https://shop.tlon.it/prodotto/dall-osso-all-ia-come-la-musica-e-l-intelligenza-artificiale-artificiale-possono-salvare-o-distruggere-l-umanita/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Alex Braga"><img src="./assets/images/muro/109170.webp" alt="Dall’osso all’IA. Come la musica e l’intelligenza artificiale possono salvare o distruggere l’umanità" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:58"><a href="https://shop.tlon.it/prodotto/artista-alla-gnamc-emilio-isgro-protagonista-2024/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a=""><img src="./assets/images/muro/103620.webp" alt="Artista alla GNAMC Emilio Isgrò Protagonista 2024" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:145"><a href="https://shop.tlon.it/prodotto/fiabe-e-altre-storie-di-ordinaria-magia-dario-amadei-elena-sbaraglia/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Dario Amadei, Elena Sbaraglia (a cura di)"><img src="./assets/images/muro/12146.webp" alt="Fiabe e altre storie di ordinaria magia" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:29"><a href="https://shop.tlon.it/prodotto/pensiero-osceno-lo-scandalo-delle-donne-che-pensano-annarosa-buttarelli/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Annarosa Buttarelli"><img src="./assets/images/muro/106206.webp" alt="Pensiero osceno. Lo scandalo delle donne che pensano " width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:123"><a href="https://shop.tlon.it/prodotto/magia-e-tecnica-federico-campagna/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Federico Campagna"><img src="./assets/images/muro/90140.webp" alt="Magia e tecnica. La ricostruzione della realtà" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:155"><a href="https://shop.tlon.it/prodotto/le-porte-dellimmaginazione-igor-sibaldi/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Igor Sibaldi"><img src="./assets/images/muro/7905.webp" alt="Le porte dell’immaginazione" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:26"><a href="https://shop.tlon.it/prodotto/mozart-in-rock-il-genio-dal-classico-alla-cultura-pop-loredana-lipperini/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Loredana Lipperini"><img src="./assets/images/muro/106408.webp" alt="Mozart in rock. Il genio dal classico alla cultura pop" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:48"><a href="https://shop.tlon.it/prodotto/the-neighbors-i-vicini-non-sono-quello-che-sembrano-jude-ellison-s-doyle/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Jude Ellison S. Doyle"><img src="./assets/images/muro/104827.webp" alt="The Neighbors. I vicini non sono quello che sembrano" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:148"><a href="https://shop.tlon.it/prodotto/quella-voce-che-ruppe-il-silenzio-dario-amadei-elena-sbaraglia/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Dario Amadei, Elena Sbaraglia (a cura di)"><img src="./assets/images/muro/8870.webp" alt="Quella voce che ruppe il silenzio" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:164"><a href="https://shop.tlon.it/prodotto/madda-sulla-luna-andrea-colamedici/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Andrea Colamedici"><img src="./assets/images/muro/1219.webp" alt="Madda sulla luna" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:112"><a href="https://shop.tlon.it/prodotto/per-farla-finita-con-se-stessi-laurent-de-sutter/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Laurent de Sutter"><img src="./assets/images/muro/95923.webp" alt="Per farla finita con se stessi" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:131"><a href="https://shop.tlon.it/prodotto/il-mostruoso-femminile-jude-ellison-sady-doyle/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Jude Ellison S. Doyle"><img src="./assets/images/muro/78255.webp" alt="Il mostruoso femminile. Il patriarcato e la paura delle donne" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:68"><a href="https://shop.tlon.it/prodotto/mitologia-del-complottismo-gregorio-magini/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Gregorio Magini"><img src="./assets/images/muro/102905.webp" alt="Mitologia del complottismo. Il Behemoth delle storie" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:94"><a href="https://shop.tlon.it/prodotto/la-specie-storta-giorgiomaria-cornelio/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Giorgiomaria Cornelio"><img src="./assets/images/muro/99812.webp" alt="La specie storta" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:130"><a href="https://shop.tlon.it/prodotto/avvicinati-e-ascolta-charles-simic/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Charles Simic"><img src="./assets/images/muro/78308.webp" alt="Avvicinati e ascolta" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:115"><a href="https://shop.tlon.it/prodotto/lassurda-evidenza-un-diario-filosofico-francesco-disa/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Francesco D’Isa"><img src="./assets/images/muro/94935.webp" alt="L’assurda evidenza. Un diario filosofico" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:45"><a href="https://shop.tlon.it/prodotto/prompting-poetiche-e-politiche-dell-ia-generativa-niccolo-monti/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="Niccolò Monti"><img src="./assets/images/muro/105196.webp" alt="Prompting. Poetiche e politiche dell’intelligenza artificiale" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:77"><a href="https://shop.tlon.it/prodotto/franco-vimercati-il-mondo-in-un-granello-di-sabbia-a-cura-di-susan-bright/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="(a cura di) Susan Bright"><img src="./assets/images/muro/102412.webp" alt="Franco Vimercati. Il mondo in un granello di sabbia" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li style="--d:78"><a href="https://shop.tlon.it/prodotto/picasso-metamorfico-opere-dal-museo-casa-natal-picasso-a-cura-di-fernando-castro-florez/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro" data-a="(a cura di) Fernando Castro Flórez"><img src="./assets/images/muro/102409.webp" alt="Picasso metamorfico. Opere dal Museo Casa Natal Picasso" width="200" height="200" loading="lazy" decoding="async"></a></li>
+<li class="muro-shop"><a href="https://shop.tlon.it/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=muro">Enter the shop</a></li>
+</ul>
+<!-- muro:fine -->
+    </section>
+
+
+        <!-- STATEMENT -->
+        <section class="statement">
+            <p class="statement-text reveal">
+                An imaginary planet described by Borges. A new world created through the collective effort of imagination. Since 2015 we have been an independent cultural institution — public philosophy, publishing, media — building <em>bridges between ideas and actions</em>.
+            </p>
             <div class="hero-founders">
                 <a href="maura-gancitano/" class="founder">
                     <div class="founder-photo">
-                     <img src="./assets/images/maura-gancitano-600.jpg" srcset="./assets/images/maura-gancitano-600.jpg 600w, ./assets/images/maura-gancitano.jpg 1333w" sizes="(max-width: 900px) 45vw, 300px" alt="" width="1333" height="2000" loading="lazy" decoding="async">  
+                     <img src="./assets/images/maura-gancitano-600.jpg" srcset="./assets/images/maura-gancitano-600.jpg 600w, ./assets/images/maura-gancitano.jpg 1333w" sizes="(max-width: 800px) 50vw, 25vw" alt="" width="1333" height="2000" loading="lazy" decoding="async">  
                     </div>
                     <div class="founder-info">
                         <span class="founder-name">Maura Gancitano</span>
@@ -1158,43 +910,33 @@ header > .nav-shop:hover { background: var(--segnale); }
                 </a>
                 <a href="andrea-colamedici/" class="founder">
                     <div class="founder-photo">
-                     <img src="./assets/images/andrea-colamedici-800.jpg" srcset="./assets/images/andrea-colamedici-800.jpg 800w, ./assets/images/andrea-colamedici.jpg 2400w" sizes="(max-width: 900px) 45vw, 300px" alt="" width="2400" height="1792" loading="lazy" decoding="async">
+                     <img src="./assets/images/andrea-colamedici-800.jpg" srcset="./assets/images/andrea-colamedici-800.jpg 800w, ./assets/images/andrea-colamedici.jpg 2400w" sizes="(max-width: 800px) 50vw, 25vw" alt="" width="2400" height="1792" loading="lazy" decoding="async">
                          </div>
                     <div class="founder-info">
                         <span class="founder-name">Andrea Colamedici</span>
                     </div>
                 </a>
             </div>
-        </div>
-    </section>
-
-        <!-- STATEMENT -->
-        <section class="statement">
-            <p class="statement-text reveal">
-                An imaginary planet described by Borges. A new world created through the collective effort of imagination. Since 2015 we have been an independent cultural institution — public philosophy, publishing, media — building <em>bridges between ideas and actions</em>.
-            </p>
         </section>
 
-        <!-- COSTELLAZIONE -->
-        <section class="costellazione" id="ecosistema">
-            <div class="cost-wrap">
-                <div class="cost-intro"><span class="cost-eyebrow">The planet</span><span class="cost-hint" aria-hidden="true">Drag to spin it</span></div>
-                <div class="cost-scena" id="costScena">
-                    <canvas class="cost-canvas" id="costCanvas" aria-hidden="true"></canvas>
-                    <div class="cost-nome" id="costNome"><strong>Tlon</strong><em>an imaginary planet that exists</em></div>
-                    <ul class="cost-nodi" aria-label="The dimensions of Tlon"><li><a class="cost-nodo" data-orbita="2" data-fase="0.0" href="./edizioni-en.html"><span class="cost-punto" aria-hidden="true"></span><span class="cost-etichetta">Publishing</span></a></li><li><a class="cost-nodo" data-orbita="2" data-fase="0.25" href="./librerie-en.html"><span class="cost-punto" aria-hidden="true"></span><span class="cost-etichetta">Bookstores</span></a></li><li><a class="cost-nodo" data-orbita="2" data-fase="0.5" href="./eventi-festival-en.html"><span class="cost-punto" aria-hidden="true"></span><span class="cost-etichetta">Events</span></a></li><li><a class="cost-nodo" data-orbita="2" data-fase="0.75" href="./ilpod-en.html"><span class="cost-punto" aria-hidden="true"></span><span class="cost-etichetta">IlPod</span></a></li><li><a class="cost-nodo" data-orbita="1" data-fase="0.1" href="./formazione-en.html"><span class="cost-punto" aria-hidden="true"></span><span class="cost-etichetta">Education</span></a></li><li><a class="cost-nodo" data-orbita="1" data-fase="0.43" href="./ipnocrazia-en.html"><span class="cost-punto" aria-hidden="true"></span><span class="cost-etichetta">Hypnocracy</span></a></li><li><a class="cost-nodo" data-orbita="1" data-fase="0.76" href="./press-en.html"><span class="cost-punto" aria-hidden="true"></span><span class="cost-etichetta">Press</span></a></li><li><a class="cost-nodo" data-orbita="0" data-fase="0.2" href="./il-progetto-en.html"><span class="cost-punto" aria-hidden="true"></span><span class="cost-etichetta">The Project</span></a></li><li><a class="cost-nodo" data-orbita="0" data-fase="0.53" href="#tlonletter"><span class="cost-punto" aria-hidden="true"></span><span class="cost-etichetta">Tlonletter</span></a></li><li><a class="cost-nodo" data-orbita="0" data-fase="0.86" href="./contatti/en.html"><span class="cost-punto" aria-hidden="true"></span><span class="cost-etichetta">Contact</span></a></li></ul>
-                </div>
-                <div class="mappa-colonna">
-                    <div class="mappa" id="mappaTlon">
-                        <canvas class="mappa-canvas" id="mappaCanvas" aria-hidden="true"></canvas>
-                        <div class="mappa-titolo" aria-hidden="true"><strong>Tlon</strong><span>Plate I · the geography of the planet</span></div>
-                        <ul class="mappa-nomi" aria-label="The heights of Tlon"><li><a class="mappa-nome" href="./edizioni-en.html">Publishing</a></li><li><a class="mappa-nome" href="./librerie-en.html">Bookstores</a></li><li><a class="mappa-nome" href="./eventi-festival-en.html">Events</a></li><li><a class="mappa-nome" href="./ilpod-en.html">IlPod</a></li><li><a class="mappa-nome" href="./formazione-en.html">Education</a></li><li><a class="mappa-nome" href="./ipnocrazia-en.html">Hypnocracy</a></li><li><a class="mappa-nome" href="./press-en.html">Press</a></li><li><a class="mappa-nome" href="./il-progetto-en.html">The Project</a></li><li><a class="mappa-nome" href="#tlonletter">Tlonletter</a></li><li><a class="mappa-nome" href="./contatti/en.html">Contact</a></li></ul>
-                        <span class="mappa-coord mono" aria-hidden="true"></span>
-                    </div>
-                    <p class="mappa-didascalia">The chart records what the globe has shown: with each turn the plate fills in. The ten dimensions are its heights.</p>
-                </div>
-                <p class="cost-didascalia">The same planet, as globe and as chart: the chart follows the globe.</p>
-            </div>
+        <!-- PIANETA: globo e indice insieme, assets/js/pianeta.js -->
+        <section class="pianeta" id="dimensioni" aria-labelledby="pianetaTitolo">
+            <div class="pianeta-globo" aria-hidden="true"><canvas></canvas></div>
+            <h2 id="pianetaTitolo">The dimensions of Tlon</h2>
+            <ul class="pianeta-nomi">
+                <li><a href="./edizioni-en.html">Publishing</a><p>Philosophy, gender studies, social sciences, poetry, fiction. On our list: Anne Carson, Nobel Prize 2026.</p></li>
+                <li><a href="./librerie-en.html">Bookstores</a><p>Rome and Venice: Teatro Tlon, Villa Medici, Giovanni Bookstore.</p></li>
+                <li><a href="./podcast-en.html">Podcast</a><p>School of Philosophies, Thinking European, and other audio projects.</p></li>
+                <li><a href="./ilpod-en.html">IlPod</a><p>The award for the best Italian podcasts, born in 2022.</p></li>
+                <li><a href="./eventi-festival-en.html">Events</a><p>Thinking Contemporary in Piacenza, Putignano Carnival, lectures, festivals.</p></li>
+                <li><a href="./formazione-en.html">Education</a><p>Courses for universities, institutions, companies. In Italy and abroad.</p></li>
+                <li><a href="./ricerca-en.html">Research</a><p>GenIALab, Generativa, Hypnocracy: artificial intelligence and philosophy.</p></li>
+                <li><a href="./ipnocrazia-en.html">Hypnocracy</a><p>A book, a performance, a demonstration: the Jianwei Xun case.</p></li>
+                <li><a href="./press-en.html">Press</a><p>Thirty-two verified sources across ten countries and five languages: the international reception.</p></li>
+                <li><a href="./il-progetto-en.html">The Project</a><p>The history, the mission, the founders. Everything Tlon is and wants to be.</p></li>
+            </ul>
+            <svg class="pianeta-filo" aria-hidden="true"><path/></svg>
+            <p class="pianeta-cartiglio" aria-hidden="true"></p>
         </section>
 
         <!-- NEWS -->
@@ -1391,203 +1133,7 @@ header > .nav-shop:hover { background: var(--segnale); }
             </div>
         </section>
 
-        <!-- DIMENSIONI -->
-<section class="dimensioni" id="dimensioni">
-    <div class="section-header">
-        <h2 class="section-title reveal">Dimensions</h2>
-    </div>
-    <div class="dimensioni-grid">
-        <div class="dimensione reveal" id="dim-edizioni">
-            <svg class="dimensione-icona" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 14c-4-3-10-4-16-3v24c6-1 12 0 16 3 4-3 10-4 16-3V11c-6-1-12 0-16 3z"/><path d="M24 14v24"/><path d="M12 18c3-.3 6 0 9 1M12 23c3-.3 6 0 9 1M27 19c3-1 6-1.3 9-1M27 24c3-1 6-1.3 9-1"/></svg>
-            <h3 class="dimensione-title">Publishing</h3>
-            <p class="dimensione-desc">Philosophy, gender studies, social sciences, poetry, fiction. On our list: Anne Carson, Nobel Prize 2026.</p>
-            <a href="./edizioni-en.html" class="dimensione-link">Catalog</a>
-        </div>
-        <div class="dimensione reveal" id="dim-librerie">
-            <svg class="dimensione-icona" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 40V12a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v28"/><path d="M6 40h36"/><path d="M14 16h6v8h-6zM22 16h5v8h-5zM29 16h5v8h-5zM14 28h5v8h-5zM21 28h7v8h-7zM30 28h4v8h-4z"/></svg>
-            <h3 class="dimensione-title">Bookstores</h3>
-            <p class="dimensione-desc">Rome and Venice: Teatro Tlon, Villa Medici, Giovanni Bookstore.</p>
-            <a href="./librerie-en.html" class="dimensione-link">Visit</a>
-        </div>
-        <div class="dimensione reveal" id="dim-podcast">
-            <svg class="dimensione-icona" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="18" y="8" width="12" height="20" rx="6"/><path d="M12 24a12 12 0 0 0 24 0"/><path d="M24 36v6M18 42h12"/><path d="M22 14h4M22 18h4M22 22h4"/></svg>
-            <h3 class="dimensione-title">Podcast</h3>
-            <p class="dimensione-desc">School of Philosophies, Thinking European, and other audio projects.</p>
-            <a href="./podcast-en.html" class="dimensione-link">Listen</a>
-        </div>
-        <div class="dimensione reveal" id="dim-festival">
-            <svg class="dimensione-icona" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 18h32l-3-7H11z"/><path d="M8 18v22M40 18v22"/><path d="M6 40h36"/><circle cx="19" cy="26" r="2.5"/><circle cx="29" cy="26" r="2.5"/><path d="M14 36c0-4 2-6 5-6s5 2 5 6M24 36c0-4 2-6 5-6s5 2 5 6"/></svg>
-            <h3 class="dimensione-title">Events</h3>
-            <p class="dimensione-desc">Thinking Contemporary in Piacenza, Putignano Carnival, lectures, festivals.</p>
-            <a href="./eventi-festival-en.html" class="dimensione-link">Program</a>
-        </div>
-        <div class="dimensione reveal" id="dim-formazione">
-            <svg class="dimensione-icona" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 16l20-5v16l-20 5z"/><path d="M24 32v10M18 42h12"/><path d="M18 20l12-3M18 24l12-3M18 28l8-2"/></svg>
-            <h3 class="dimensione-title">Education</h3>
-            <p class="dimensione-desc">Courses for universities, institutions, companies. In Italy and abroad.</p>
-            <a href="./formazione-en.html" class="dimensione-link">Discover</a>
-        </div>
-        <div class="dimensione reveal" id="dim-ricerca">
-            <svg class="dimensione-icona" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="21" cy="21" r="12"/><path d="M30 30l10 10"/><circle cx="16" cy="19" r="1.2"/><circle cx="23" cy="15" r="1.2"/><circle cx="26" cy="24" r="1.2"/><path d="M16 19l7-4 3 9-10-5z"/></svg>
-            <h3 class="dimensione-title">Research</h3>
-            <p class="dimensione-desc">GenIALab, Generativa, Hypnocracy: artificial intelligence and philosophy.</p>
-            <a href="./ricerca-en.html" class="dimensione-link">Explore</a>
-        </div>
-        <div class="dimensione reveal" id="dim-press">
-            <svg class="dimensione-icona" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 10h28v26a4 4 0 0 1-4 4H10z"/><path d="M10 40a4 4 0 0 1-4-4V18h4"/><path d="M15 16h10v8H15zM29 16h5M29 20h5M29 24h5M15 29h19M15 33h19"/></svg>
-            <h3 class="dimensione-title">Press</h3>
-            <p class="dimensione-desc">Thirty-two verified sources across ten countries and five languages: the international reception.</p>
-            <a href="./press-en.html" class="dimensione-link">Coverage</a>
-        </div>
-        <div class="dimensione reveal" id="dim-progetto">
-            <svg class="dimensione-icona" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="10"/><path d="M8 20c-3 3 4 9 14 11s20 1 18-4c-1-2-4-3-8-4"/><path d="M19 17c2 2 5 3 8 2M17 25c1 3 4 5 8 5"/></svg>
-            <h3 class="dimensione-title">The Project</h3>
-            <p class="dimensione-desc">The history, the mission, the founders. Everything Tlon is and wants to be.</p>
-            <a href="./il-progetto-en.html" class="dimensione-link">Discover</a>
-        </div>
-        <div class="dimensione reveal" id="dim-newsletter">
-            <svg class="dimensione-icona" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 20l16-11 16 11v18a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z"/><path d="M8 20l16 11 16-11"/><path d="M8 38l12-10M40 38L28 28"/></svg>
-            <h3 class="dimensione-title">Tlonletter</h3>
-            <p class="dimensione-desc">Tlon’s newsletter on Substack: a philosophical opening onto the present, every week.</p>
-            <a href="#tlonletter" class="dimensione-link">Subscribe</a>
-        </div>
-        <div class="dimensione reveal" id="dim-contatti">
-            <svg class="dimensione-icona" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h20v9a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z"/><path d="M32 23h3a4 4 0 0 1 0 8h-3"/><path d="M8 42h32"/><path d="M18 15c0-2 2-2 2-4s-2-2-2-4M24 15c0-2 2-2 2-4s-2-2-2-4"/></svg>
-            <h3 class="dimensione-title">Contact</h3>
-            <p class="dimensione-desc">Write to us for collaborations, events, education or to visit the bookstores.</p>
-            <a href="./contatti/en.html" class="dimensione-link">Write</a>
-        </div>
-    </div>
-</section>
-
-     <!-- EVIDENZA -->
-<section class="evidenza" style="position:relative; overflow:hidden;">
-
-
-
-    <!-- CONTENUTO PRINCIPALE -->
-    <div class="section-header" style="position:relative; z-index:1;">
-        <h2 class="section-title reveal">Featured</h2>
-    </div>
-    <div class="evidenza-grid" style="position:relative; z-index:1;">
-        <a href="./fabbricabellezza/" class="evidenza-main reveal">
-            <div class="evidenza-main-visual">
-                <div class="evidenza-book-frame">
-                    <img src="./fabbricabellezza/img/copertina-750.webp" alt="La fabbrica della bellezza" class="evidenza-book-cover" width="750" height="961" loading="lazy" decoding="async">
-                </div>
-                <div class="evidenza-book-glow"></div>
-            </div>
-            <div class="evidenza-main-content">
-                <span class="evidenza-label">New book · Rizzoli, from 3 November</span>
-                <h3 class="evidenza-main-title">La fabbrica della bellezza</h3>
-                <p class="evidenza-authors">Maura Gancitano · The invention of the perfect body, from photography to artificial intelligence</p>
-                <p class="evidenza-excerpt">Three hundred and twenty pages and one hundred and sixty-nine images: a century and a half of gazes, from the daguerreotype to generated images, and the question of when we stopped recognising ourselves. In bookshops from 3 November 2026, with launches in six cities.</p>
-                <span class="evidenza-cta">The book and the dates <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-            </div>
-        </a>
-        <div class="evidenza-list">
-            <a href="https://shop.tlon.it/prodotto/ipnocrazia-trump-musk-e-la-nuova-architettura-della-realta-janwei-xun/" class="evidenza-item reveal">
-                <h4 class="evidenza-item-title">Ipnocrazia</h4>
-                <p class="evidenza-item-meta">Jianwei Xun — Edizioni Tlon</p>
-            </a>
-            <a href="https://shop.tlon.it/prodotto/l-algoritmo-di-babele-storia-e-miti-dell-intelligenza-artificiale-andrea-colamedici-simone-arcagni/" class="evidenza-item reveal">
-                <h4 class="evidenza-item-title">The Algorithm of Babel</h4>
-                <p class="evidenza-item-meta">A. Colamedici, S. Arcagni — Solferino</p>
-            </a>
-            <a href="https://www.pensarecontemporaneo.it" class="evidenza-item reveal">
-                <h4 class="evidenza-item-title">Festival 2026: Crossings</h4>
-                <p class="evidenza-item-meta">Piacenza, September 24–27</p>
-            </a>
-            <a href="https://shop.tlon.it/edizioni-tlon/" class="evidenza-item reveal">
-                <h4 class="evidenza-item-title">Full Catalog</h4>
-                <p class="evidenza-item-meta">Edizioni Tlon →</p>
-            </a>
-        </div>
-    </div>
-
-    <div class="ultime-uscite reveal" style="position:relative; z-index:1;">
-        <p class="ultime-uscite-label">The new books by Andrea and Maura</p>
-        <div class="ultime-uscite-grid">
-            <a href="https://shop.tlon.it/prodotto/botanica-della-meraviglia-andrea-colamedici-maura-gancitano/" class="uu-card">
-                <div class="uu-cover">
-                    <img src="./assets/libri/botanica.jpg" alt="Botanica della meraviglia" width="667" height="1000" loading="lazy" decoding="async">
-                </div>
-                <div class="uu-info">
-                    <h3 class="uu-title">Botany of Wonder</h3>
-                    <p class="uu-author">Maura Gancitano · Andrea Colamedici</p>
-                    <p class="uu-desc">How can we move forward when everything collapses? An investigation into the human spirit documenting practices of cultural resistance in the cracks of the apocalypse.</p>
-                    <span class="uu-cta">Discover <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                </div>
-            </a>
-            <a href="https://shop.tlon.it/prodotto/arcipelago-delle-realta-andrea-colamedici/" class="uu-card">
-                <div class="uu-cover">
-                    <img src="./assets/libri/arcipelago.jpg" alt="Arcipelago delle realtà" width="700" height="1098" loading="lazy" decoding="async">
-                </div>
-                <div class="uu-info">
-                    <h3 class="uu-title">Arcipelago delle realtà</h3>
-                    <p class="uu-author">Andrea Colamedici</p>
-                    <p class="uu-desc">Reality has stopped being a single continent: a map of post-reality, where artificial intelligence does not produce contents but preforms the field of the possible.</p>
-                    <span class="uu-cta">Discover <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                </div>
-            </a>
-            <a href="https://shop.tlon.it/prodotto/animali-narrativi-maura-gancitano/" class="uu-card">
-                <div class="uu-cover">
-                    <img src="./assets/libri/animali-narrativi.jpg" alt="Animali narrativi" width="700" height="1014" loading="lazy" decoding="async">
-                </div>
-                <div class="uu-info">
-                    <h3 class="uu-title">Animali narrativi</h3>
-                    <p class="uu-author">Maura Gancitano</p>
-                    <p class="uu-desc">Why we cannot stop believing in stories: philosophy, literary criticism and cognitive science around the oldest need we have.</p>
-                    <span class="uu-cta">Discover <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                </div>
-            </a>
-        </div>
-    </div>
-    <!-- ULTIME USCITE EDIZIONI TLON -->
-    <div class="ultime-uscite reveal" style="position:relative; z-index:1;">
-        <p class="ultime-uscite-label">Latest Releases — Edizioni Tlon</p>
-        <div class="ultime-uscite-grid">
-
-            <a href="https://shop.tlon.it/prodotto/le-voci-perdute-degli-dei-julian-jaynes/" class="uu-card">
-                <div class="uu-cover">
-                    <img src="./assets/libri/Jaynes.jpg" alt="The Lost Voices of the Gods" width="381" height="492" loading="lazy" decoding="async">
-                </div>
-                <div class="uu-info">
-                    <h3 class="uu-title">The Lost Voices of the Gods</h3>
-                    <p class="uu-author">Julian Jaynes</p>
-                    <p class="uu-desc">antologia dei saggi più significativi di Julian Jaynes, lo psicologo statunitense che ha formulato una delle ipotesi più radicali e controverse sull'origine della coscienza.</p>
-                    <span class="uu-cta">Discover <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                </div>
-            </a>
-
-            <a href="https://shop.tlon.it/prodotto/la-stella-nera-magia-e-potere-nell-era-di-putin-e-trump-gary-lachman/" class="uu-card">
-                <div class="uu-cover">
-                    <img src="./assets/libri/Lachman.jpg" alt="The Dark Star" width="536" height="755" loading="lazy" decoding="async">
-                </div>
-                <div class="uu-info">
-                    <h3 class="uu-title">The Dark Star</h3>
-                    <p class="uu-author">Gary Lachman</p>
-                    <p class="uu-desc">Magic and power in the age of Putin and Trump: the influence of esotericism on contemporary geopolitics.</p>
-                    <span class="uu-cta">Discover <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                </div>
-            </a>
-
-            <a href="https://shop.tlon.it/prodotto/mozart-in-rock-il-genio-dal-classico-alla-cultura-pop-loredana-lipperini/" class="uu-card">
-                <div class="uu-cover">
-                    <img src="./assets/libri/Lipperini.jpg" alt="Mozart in Rock" width="1000" height="1408" loading="lazy" decoding="async">
-                </div>
-                <div class="uu-info">
-                    <h3 class="uu-title">Mozart in rock</h3>
-                    <p class="uu-author">Loredana Lipperini</p>
-                    <p class="uu-desc">Genius from classical to pop culture: how Mozart continues to inspire music and mass culture.</p>
-                    <span class="uu-cta">Discover <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                </div>
-            </a>
-
-        </div>
-    </div>
-
-</section>
+     
 
         <!-- LUOGHI -->
         <section class="luoghi" id="contatti">
@@ -1752,370 +1298,6 @@ header > .nav-shop:hover { background: var(--segnale); }
     
     
     
-    // Costellazione: il pianeta Tlon su canvas, le dimensioni in orbita come ancore HTML.
-    (function () {
-        var scena = document.getElementById('costScena');
-        var canvas = document.getElementById('costCanvas');
-        var nome = document.getElementById('costNome');
-        if (!scena || !canvas || !canvas.getContext) return;
-        var ctx = canvas.getContext('2d');
-        var nodiEl = [].slice.call(scena.querySelectorAll('.cost-nodo'));
-        if (!nodiEl.length) return;
-
-        var menoMoto = window.matchMedia('(prefers-reduced-motion: reduce)');
-        var compatto = window.matchMedia('(max-width: 640px)');
-        var TEAL = '91,107,122', NERO = '14,17,22', SEGNALE = '199,43,44';
-
-        // ---- rumore 3D a seme fisso: la geografia di Tlon è sempre la stessa
-        var SEME = 1940;
-        function hash(x, y, z) {
-            var h = x * 374761393 + y * 668265263 + z * 2147483647 + SEME * 1274126177;
-            h = (h ^ (h >>> 13)) * 1274126177;
-            h = (h ^ (h >>> 16)) >>> 0;
-            return h / 4294967295;
-        }
-        function liscia(t) { return t * t * (3 - 2 * t); }
-        function valore(x, y, z) {
-            var xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
-            var xf = liscia(x - xi), yf = liscia(y - yi), zf = liscia(z - zi);
-            function l(a, b, t) { return a + (b - a) * t; }
-            return l(
-                l(l(hash(xi, yi, zi), hash(xi + 1, yi, zi), xf), l(hash(xi, yi + 1, zi), hash(xi + 1, yi + 1, zi), xf), yf),
-                l(l(hash(xi, yi, zi + 1), hash(xi + 1, yi, zi + 1), xf), l(hash(xi, yi + 1, zi + 1), hash(xi + 1, yi + 1, zi + 1), xf), yf), zf);
-        }
-        function fbm(x, y, z) {
-            var s = 0, a = 0.5, f = 1.0;
-            for (var o = 0; o < 5; o++) { s += a * valore(x * f + 11, y * f + 7, z * f + 3); a *= 0.5; f *= 2.05; }
-            return s;
-        }
-
-        // ---- punti della sfera (spirale di Fibonacci), con terra o mare
-        var N = 6200, punti = [];
-        var aureo = Math.PI * (3 - Math.sqrt(5));
-        for (var i = 0; i < N; i++) {
-            var y = 1 - (i / (N - 1)) * 2;
-            var r = Math.sqrt(1 - y * y);
-            var th = aureo * i + (hash(i, 1, 1) - 0.5) * 0.09;   // un po' di disordine: niente spirale visibile
-            y += (hash(i, 2, 2) - 0.5) * 0.012;
-            r = Math.sqrt(Math.max(0, 1 - y * y));
-            var x = Math.cos(th) * r, z = Math.sin(th) * r;
-            var n = fbm(x * 1.55, y * 1.55, z * 1.55);
-            var SOGLIA = 0.49;
-            var terra = n > SOGLIA;
-            var costa = terra && n < SOGLIA + 0.025;
-            if (!terra && hash(i, 3, 9) < 0.55) continue;  // il mare è più rado
-            punti.push({ x: x, y: y, z: z, terra: terra, costa: costa,
-                         q: terra ? Math.min(1, 0.55 + (n - SOGLIA) * 5) : 0.3 + hash(i, 5, 1) * 0.3 });
-        }
-
-        // ---- reticolo
-        var reticolo = [];
-        for (var m = 0; m < 12; m++) {
-            var lon = (m / 12) * Math.PI * 2, linea = [];
-            for (var k = 0; k <= 72; k++) { var lat = -Math.PI / 2 + (k / 72) * Math.PI; linea.push([Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)]); }
-            reticolo.push(linea);
-        }
-        for (var pl = 1; pl < 6; pl++) {
-            var lat2 = -Math.PI / 2 + (pl / 6) * Math.PI, linea2 = [];
-            for (var k2 = 0; k2 <= 96; k2++) { var lon2 = (k2 / 96) * Math.PI * 2; linea2.push([Math.cos(lat2) * Math.cos(lon2), Math.sin(lat2), Math.cos(lat2) * Math.sin(lon2)]); }
-            reticolo.push(linea2);
-        }
-
-        // ---- orbite inclinate nello spazio
-        var ORBITE = [
-            { r: 1.55, inc: 1.28, rot: -0.30, vel: 0.060 },
-            { r: 1.98, inc: 1.05, rot: 0.28, vel: -0.040 },
-            { r: 2.40, inc: 0.84, rot: 0.04, vel: 0.027 }
-        ];
-        var nodi = nodiEl.map(function (el) {
-            var o = Math.max(0, Math.min(2, parseInt(el.dataset.orbita, 10) || 0));
-            return { el: el, orbita: o, fase: parseFloat(el.dataset.fase || '0') * Math.PI * 2, luce: 0, x: 0, y: 0, z: 0, sinistra: null };
-        });
-
-        var W = 0, H = 0, cx = 0, cy = 0, R = 0, dpr = 1;
-        var pt = { x: 0, y: 0, mx: 0, my: 0 };
-        var giro = 0, giroVel = 0, presa = null;
-        var visibile = true, girando = false, t0 = 0, tempo = 0, ultimo = 0;
-        var TILT = 23.4 * Math.PI / 180;
-        var LUCE = norm([-0.55, 0.62, 0.62]);
-
-        function norm(v) { var l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; }
-
-        function dimensiona() {
-            var r = canvas.getBoundingClientRect();
-            if (!r.width) return;
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
-            W = r.width; H = r.height;
-            canvas.width = Math.round(W * dpr);
-            canvas.height = Math.round(H * dpr);
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            cx = W / 2; cy = H / 2;
-            var est = ORBITE[ORBITE.length - 1];
-            var estV = est.r * Math.sin(est.inc), estH = est.r;
-            R = compatto.matches
-                ? Math.min((W / 2 - 14) / estH, (H / 2 - 14) / estV)
-                : Math.min((H / 2 - 30) / estV, (W / 2 - 150) / estH);
-        }
-
-        // rotazione del pianeta: inclinazione dell'asse + rotazione propria + parallasse del puntatore
-        function ruota(p, ang) {
-            var ca = Math.cos(ang), sa = Math.sin(ang);
-            var x = p[0] * ca + p[2] * sa, z = -p[0] * sa + p[2] * ca, y = p[1];
-            var ct = Math.cos(TILT), st = Math.sin(TILT);
-            var x2 = x * ct - y * st, y2 = x * st + y * ct;
-            return parallasse([x2, y2, z]);
-        }
-        function parallasse(p) {
-            var ax = pt.my * 0.18, ay = -pt.mx * 0.22;
-            var cy1 = Math.cos(ax), sy1 = Math.sin(ax);
-            var y = p[1] * cy1 - p[2] * sy1, z = p[1] * sy1 + p[2] * cy1, x = p[0];
-            var cx1 = Math.cos(ay), sx1 = Math.sin(ay);
-            return [x * cx1 + z * sx1, y, -x * sx1 + z * cx1];
-        }
-        function proietta(p, raggio) {
-            var k = 1 / (1 - p[2] * raggio / (R * 9));
-            return [cx + p[0] * raggio * k, cy - p[1] * raggio * k, p[2]];
-        }
-        function orbita(o, a) {
-            var p = [Math.cos(a) * o.r * R, 0, Math.sin(a) * o.r * R];
-            var ci = Math.cos(o.inc), si = Math.sin(o.inc);
-            var y = -p[2] * si, z = p[2] * ci;
-            var cr = Math.cos(o.rot), sr = Math.sin(o.rot);
-            var q = parallasse([p[0] * cr - y * sr, p[0] * sr + y * cr, z]);
-            var k = 1 / (1 - q[2] / (R * 9));
-            return [cx + q[0] * k, cy - q[1] * k, q[2] / (o.r * R)];
-        }
-
-        function disegna(t) {
-            ctx.clearRect(0, 0, W, H);
-            var ang = t * 0.11 + giro;
-            if (window.tlonPianeta && window.tlonPianeta.onFrame) window.tlonPianeta.onFrame(ang + Math.PI / 2);
-
-            // atmosfera
-            var atm = ctx.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.34);
-            atm.addColorStop(0, 'rgba(' + TEAL + ',0.20)');
-            atm.addColorStop(0.35, 'rgba(' + TEAL + ',0.07)');
-            atm.addColorStop(1, 'rgba(' + TEAL + ',0)');
-            ctx.fillStyle = atm; ctx.beginPath(); ctx.arc(cx, cy, R * 1.34, 0, Math.PI * 2); ctx.fill();
-
-            // orbite (dietro)
-            disegnaOrbite(t, false);
-
-            // ombra del globo (lato in ombra più denso)
-            var ombra = ctx.createRadialGradient(cx - R * 0.45, cy - R * 0.45, R * 0.1, cx, cy, R);
-            ombra.addColorStop(0, 'rgba(' + TEAL + ',0.02)');
-            ombra.addColorStop(0.75, 'rgba(' + TEAL + ',0.07)');
-            ombra.addColorStop(1, 'rgba(' + TEAL + ',0.16)');
-            ctx.fillStyle = ombra; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
-
-            // riflesso
-            var luce = ctx.createRadialGradient(cx - R * 0.38, cy - R * 0.40, 0, cx - R * 0.38, cy - R * 0.40, R * 0.95);
-            luce.addColorStop(0, 'rgba(255,255,255,0.55)');
-            luce.addColorStop(0.5, 'rgba(255,255,255,0.12)');
-            luce.addColorStop(1, 'rgba(255,255,255,0)');
-            ctx.fillStyle = luce; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
-
-            // reticolo
-            ctx.lineWidth = 0.8;
-            for (var l = 0; l < reticolo.length; l++) {
-                var linea = reticolo[l], prev = null;
-                for (var s = 0; s < linea.length; s++) {
-                    var q = ruota(linea[s], ang), pr = proietta(q, R);
-                    if (prev) {
-                        var fronte = (pr[2] + prev[2]) * 0.5;
-                        ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(pr[0], pr[1]);
-                        ctx.strokeStyle = 'rgba(' + TEAL + ',' + (fronte > 0 ? 0.05 + fronte * 0.10 : 0.025) + ')';
-                        ctx.stroke();
-                    }
-                    prev = pr;
-                }
-            }
-
-            // punti del pianeta: prima il retro, poi il fronte
-            for (var passo = 0; passo < 2; passo++) {
-                for (var i = 0; i < punti.length; i++) {
-                    var p = punti[i], v = ruota([p.x, p.y, p.z], ang);
-                    var dietro = v[2] < 0;
-                    if ((passo === 0) !== dietro) continue;
-                    var pp = proietta(v, R);
-                    var lit = Math.max(0, v[0] * LUCE[0] + v[1] * LUCE[1] + v[2] * LUCE[2]);
-                    var lembo = Math.sqrt(Math.min(1, Math.abs(v[2]) + 0.12));
-                    var a, raggio;
-                    if (dietro) {
-                        if (!p.terra) continue;
-                        a = 0.045; raggio = 0.75 * lembo;
-                    } else if (p.terra) {
-                        a = (0.42 + 0.50 * Math.pow(lit, 0.7)) * (0.7 + 0.3 * p.q) + (p.costa ? 0.08 : 0);
-                        raggio = ((p.costa ? 1.25 : 1.0) + (0.35 + lit * 0.55) * p.q) * lembo;
-                    } else {
-                        a = 0.05 + 0.22 * lit * p.q; raggio = (0.6 + lit * 0.5) * lembo;
-                    }
-                    ctx.beginPath(); ctx.arc(pp[0], pp[1], raggio, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(' + (p.terra ? NERO : TEAL) + ',' + a.toFixed(3) + ')';
-                    ctx.fill();
-                }
-            }
-
-            // lembo
-            ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
-            ctx.strokeStyle = 'rgba(' + TEAL + ',0.28)'; ctx.lineWidth = 1; ctx.stroke();
-
-            // orbite (davanti) e nodi
-            disegnaOrbite(t, true);
-            disegnaNodi(t);
-
-            // nome del pianeta: filo dal lembo all'etichetta
-            if (nome && !compatto.matches) {
-                var a0 = -0.62, lx = cx + Math.cos(a0) * R * 1.02, ly = cy + Math.sin(a0) * R * 1.02;
-                var ex = cx + R * 1.28, ey = cy - R * 0.98;
-                ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(ex, ey); ctx.lineTo(ex + 26, ey);
-                ctx.strokeStyle = 'rgba(' + NERO + ',0.35)'; ctx.lineWidth = 0.8; ctx.stroke();
-                ctx.beginPath(); ctx.arc(lx, ly, 2.2, 0, Math.PI * 2); ctx.fillStyle = 'rgba(' + NERO + ',0.7)'; ctx.fill();
-                nome.style.transform = 'translate3d(' + (ex + 26) + 'px,' + ey + 'px,0) translateY(-50%)';
-            }
-        }
-
-        function disegnaOrbite(t, davanti) {
-            ctx.setLineDash([]);
-            for (var o = 0; o < ORBITE.length; o++) {
-                var orb = ORBITE[o], prev = null, SEG = 140;
-                for (var s = 0; s <= SEG; s++) {
-                    var p = orbita(orb, (s / SEG) * Math.PI * 2);
-                    if (prev) {
-                        var z = (p[2] + prev[2]) * 0.5;
-                        var dentro = Math.hypot(p[0] - cx, p[1] - cy) < R;
-                        var fronte = z > 0;
-                        if (fronte === davanti) {
-                            var a = fronte ? 0.16 + z * 0.18 : (dentro ? 0.03 : 0.08);
-                            ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(p[0], p[1]);
-                            ctx.strokeStyle = 'rgba(' + TEAL + ',' + a.toFixed(3) + ')';
-                            ctx.lineWidth = fronte ? 1 : 0.8; ctx.stroke();
-                        }
-                    }
-                    prev = p;
-                }
-            }
-        }
-
-        function disegnaNodi(t) {
-            for (var i = 0; i < nodi.length; i++) {
-                var n = nodi[i], orb = ORBITE[n.orbita];
-                var p = orbita(orb, n.fase + t * orb.vel);
-                n.x = p[0]; n.y = p[1]; n.z = p[2];
-            }
-            // le etichette vicine si scostano un poco, per non sovrapporsi
-            for (var i2 = 0; i2 < nodi.length; i2++) nodi[i2].sy = 0;
-            if (!compatto.matches) {
-                for (var iter = 0; iter < 2; iter++) {
-                    for (var a1 = 0; a1 < nodi.length; a1++) for (var b1 = a1 + 1; b1 < nodi.length; b1++) {
-                        var A = nodi[a1], B = nodi[b1];
-                        if ((A.x < cx) !== (B.x < cx)) continue;
-                        var dy = (B.y + B.sy) - (A.y + A.sy), dx = Math.abs(A.x - B.x);
-                        if (dx < 170 && Math.abs(dy) < 24) {
-                            var spinta = (24 - Math.abs(dy)) / 2 * (dy >= 0 ? 1 : -1);
-                            A.sy -= spinta; B.sy += spinta;
-                        }
-                    }
-                }
-            }
-            var ordinati = nodi.slice().sort(function (a, b) { return a.z - b.z; });
-            for (var k = 0; k < ordinati.length; k++) {
-                var n = ordinati[k];
-                var prof = (n.z + 1) / 2;
-                var dentro = Math.hypot(n.x - cx, n.y - cy) < R * 1.02;
-                var coperto = n.z < 0 && dentro;
-
-                // filo verso il pianeta
-                var dx = n.x - cx, dy = n.y - cy, d = Math.hypot(dx, dy) || 1;
-                var sx = cx + dx / d * R * 1.01, sy = cy + dy / d * R * 1.01;
-                if (!coperto && d > R * 1.1) {
-                    var g = ctx.createLinearGradient(sx, sy, n.x, n.y);
-                    var forza = 0.04 + prof * 0.10 + n.luce * 0.35;
-                    g.addColorStop(0, 'rgba(' + SEGNALE + ',' + + forza + ')');
-                    g.addColorStop(1, 'rgba(' + SEGNALE + ',' + + (forza * 0.25) + ')');
-                    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(n.x, n.y);
-                    ctx.strokeStyle = g; ctx.lineWidth = 0.8 + n.luce; ctx.setLineDash([]); ctx.stroke();
-                }
-                if (n.luce > 0.01) {
-                    var al = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 46);
-                    al.addColorStop(0, 'rgba(' + SEGNALE + ',' + + (0.22 * n.luce) + ')');
-                    al.addColorStop(1, 'rgba(' + TEAL + ',0)');
-                    ctx.beginPath(); ctx.arc(n.x, n.y, 46, 0, Math.PI * 2); ctx.fillStyle = al; ctx.fill();
-                }
-
-                if (compatto.matches) {
-                    ctx.beginPath(); ctx.arc(n.x, n.y, coperto ? 2 : 3.2 + prof * 1.4, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(255,255,255,1)'; ctx.fill();
-                    ctx.strokeStyle = 'rgba(' + SEGNALE + ',' + + (coperto ? 0.25 : 0.55 + prof * 0.45) + ')'; ctx.lineWidth = 1.5; ctx.stroke();
-                    continue;
-                }
-                var sinistra = n.x < cx;
-                if (n.sinistra !== sinistra) { n.el.classList.toggle('cost-nodo--sinistra', sinistra); n.sinistra = sinistra; }
-                var scala = coperto ? 0.78 : 0.84 + 0.22 * prof;
-                var alfa = coperto ? 0.30 : 0.55 + 0.45 * prof;
-                n.el.style.transform = 'translate3d(' + n.x + 'px,' + (n.y + n.sy) + 'px,0) translate(' + (sinistra ? '-100%' : '0') + ',-50%) scale(' + scala.toFixed(3) + ')';
-                n.el.style.opacity = alfa.toFixed(3);
-                n.el.style.zIndex = String(10 + Math.round(n.z * 10));
-            }
-        }
-
-        function passo(ts) {
-            if (!girando) return;
-            if (!t0) t0 = ts;
-            var dt = ultimo ? Math.min(0.05, (ts - ultimo) / 1000) : 0.016; ultimo = ts;
-            tempo = (ts - t0) / 1000;
-            pt.mx += (pt.x - pt.mx) * 0.06;
-            pt.my += (pt.y - pt.my) * 0.06;
-            if (!presa) { giro += giroVel * dt; giroVel *= 0.94; }
-            for (var i = 0; i < nodi.length; i++) {
-                var obiettivo = nodi[i].el.matches(':hover, :focus-visible') ? 1 : 0;
-                nodi[i].luce += (obiettivo - nodi[i].luce) * 0.12;
-            }
-            disegna(tempo);
-            requestAnimationFrame(passo);
-        }
-        function avvia() { if (girando || menoMoto.matches) return; girando = true; t0 = 0; ultimo = 0; requestAnimationFrame(passo); }
-        function ferma() { girando = false; }
-        function statico() { pt.mx = pt.my = 0; disegna(0); }
-
-        dimensiona();
-        if (window.ResizeObserver) {
-            new ResizeObserver(function () { dimensiona(); if (menoMoto.matches || !girando) statico(); }).observe(scena);
-        } else { window.addEventListener('resize', function () { dimensiona(); statico(); }); }
-
-        if (window.IntersectionObserver) {
-            new IntersectionObserver(function (voci) {
-                visibile = voci[0].isIntersecting;
-                if (visibile && !menoMoto.matches) avvia(); else ferma();
-            }, { threshold: 0.05 }).observe(scena);
-        } else { avvia(); }
-
-        scena.addEventListener('pointermove', function (e) {
-            var r = scena.getBoundingClientRect();
-            pt.x = ((e.clientX - r.left) / r.width - 0.5) * 2;
-            pt.y = ((e.clientY - r.top) / r.height - 0.5) * 2;
-            if (presa) {
-                var dx = e.clientX - presa.x; presa.x = e.clientX;
-                giro += dx * 0.006; giroVel = dx * 0.006 * 60 * 0.6;
-            }
-        });
-        scena.addEventListener('pointerleave', function () { pt.x = 0; pt.y = 0; });
-        scena.addEventListener('pointerdown', function (e) {
-            if (compatto.matches || e.button !== 0 || e.target.closest('a')) return;
-            presa = { x: e.clientX }; giroVel = 0; scena.classList.add('cost-presa');
-        });
-        window.addEventListener('pointerup', function () { presa = null; scena.classList.remove('cost-presa'); });
-
-        document.addEventListener('visibilitychange', function () { if (document.hidden) ferma(); else if (visibile) avvia(); });
-        function cambioPreferenza() { if (menoMoto.matches) { ferma(); statico(); } else if (visibile) avvia(); }
-        if (menoMoto.addEventListener) menoMoto.addEventListener('change', cambioPreferenza);
-        if (compatto.addEventListener) compatto.addEventListener('change', function () { dimensiona(); statico(); });
-        cambioPreferenza();
-        if (menoMoto.matches) statico();
-    })();
-
-    
-    
     // Prossimo appuntamento e linea del tempo, letti dall'elenco accanto.
     (function () {
         var box = document.getElementById('prossimoBox');
@@ -2239,327 +1421,10 @@ header > .nav-shop:hover { background: var(--segnale); }
     })();
 
     
-    // Mappa di Tlon: la stessa geografia del pianeta, proiettata e incisa riga per riga.
-    (function () {
-        var box = document.getElementById('mappaTlon');
-        var canvas = document.getElementById('mappaCanvas');
-        if (!box || !canvas || !canvas.getContext) return;
-        var nomi = [].slice.call(box.querySelectorAll('.mappa-nome'));
-        var coord = box.querySelector('.mappa-coord');
-        var menoMoto = window.matchMedia('(prefers-reduced-motion: reduce)');
-        var ctx = canvas.getContext('2d');
-        var INK = '14,17,22', MARE = '91,107,122', LINEA = '211,215,213', SEGNALE = '199,43,44';
-
-        // ---- lo stesso rumore del pianeta (seme 1940)
-        var SEME = 1940, SOGLIA = 0.49, SCALA = 1.55;
-        function hash(x, y, z) {
-            var h = x * 374761393 + y * 668265263 + z * 2147483647 + SEME * 1274126177;
-            h = (h ^ (h >>> 13)) * 1274126177;
-            h = (h ^ (h >>> 16)) >>> 0;
-            return h / 4294967295;
-        }
-        function liscia(t) { return t * t * (3 - 2 * t); }
-        function valore(x, y, z) {
-            var xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
-            var xf = liscia(x - xi), yf = liscia(y - yi), zf = liscia(z - zi);
-            function l(a, b, t) { return a + (b - a) * t; }
-            return l(
-                l(l(hash(xi, yi, zi), hash(xi + 1, yi, zi), xf), l(hash(xi, yi + 1, zi), hash(xi + 1, yi + 1, zi), xf), yf),
-                l(l(hash(xi, yi, zi + 1), hash(xi + 1, yi, zi + 1), xf), l(hash(xi, yi + 1, zi + 1), hash(xi + 1, yi + 1, zi + 1), xf), yf), zf);
-        }
-        function fbm(x, y, z) {
-            var s = 0, a = 0.5, f = 1.0;
-            for (var o = 0; o < 5; o++) { s += a * valore(x * f + 11, y * f + 7, z * f + 3); a *= 0.5; f *= 2.05; }
-            return s;
-        }
-        function quota(lon, lat) {   // lon, lat in radianti
-            var cl = Math.cos(lat);
-            var x = Math.cos(lon) * cl, y = Math.sin(lat), z = Math.sin(lon) * cl;
-            return fbm(x * SCALA, y * SCALA, z * SCALA);
-        }
-
-        var W = 0, H = 0, dpr = 1, PASSO = 3, cols = 0, rows = 0, campo = null, terra = null, comp = null, aree = [], off = null, offGrat = null, pronto = false;
-        var inciso = null, incise = 0, avviato = false, t0 = 0, DURATA = 2400, xMeridiano = -1, rivelato = 0;
-
-        function misura() {
-            var r = box.getBoundingClientRect();
-            W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
-            dpr = Math.min(2, window.devicePixelRatio || 1);
-            canvas.width = W * dpr; canvas.height = H * dpr;
-        }
-
-        function calcola() {
-            cols = Math.ceil(W / PASSO) + 1; rows = Math.ceil(H / PASSO) + 1;
-            campo = new Float32Array(cols * rows); terra = new Uint8Array(cols * rows);
-            for (var j = 0; j < rows; j++) {
-                var lat = (0.5 - j / (rows - 1)) * Math.PI;
-                for (var i = 0; i < cols; i++) {
-                    var lon = (0.5 - i / (cols - 1)) * 2 * Math.PI;   // est a sinistra, come sul globo accanto
-                    var n = quota(lon, lat); campo[j * cols + i] = n; terra[j * cols + i] = n > SOGLIA ? 1 : 0;
-                }
-            }
-            // componenti connesse delle terre, con la longitudine che si richiude
-            comp = new Int32Array(cols * rows); for (var k = 0; k < comp.length; k++) comp[k] = -1;
-            aree = []; var pila = [];
-            for (var s = 0; s < cols * rows; s++) {
-                if (!terra[s] || comp[s] >= 0) continue;
-                var id = aree.length, area = 0, sx = 0, sy = 0, cx = 0, sxs = 0, sxc = 0;
-                pila.push(s); comp[s] = id;
-                while (pila.length) {
-                    var c = pila.pop(); var ci = c % cols, cj = (c - ci) / cols;
-                    area++; sy += cj; var ang = (ci / (cols - 1)) * 2 * Math.PI; sxs += Math.sin(ang); sxc += Math.cos(ang);
-                    var vic = [[ci - 1, cj], [ci + 1, cj], [ci, cj - 1], [ci, cj + 1]];
-                    for (var v = 0; v < 4; v++) {
-                        var vi = vic[v][0], vj = vic[v][1];
-                        if (vj < 0 || vj >= rows) continue;
-                        if (vi < 0) vi = cols - 1; if (vi >= cols) vi = 0;
-                        var q = vj * cols + vi;
-                        if (terra[q] && comp[q] < 0) { comp[q] = id; pila.push(q); }
-                    }
-                }
-                var lonm = Math.atan2(sxs, sxc); if (lonm < 0) lonm += 2 * Math.PI;
-                aree.push({ id: id, area: area, x: (lonm / (2 * Math.PI)) * (cols - 1), y: sy / area });
-            }
-            aree.sort(function (a, b) { return b.area - a.area; });
-        }
-
-        function incidi() {
-            off = document.createElement('canvas'); off.width = W * dpr; off.height = H * dpr;
-            var c = off.getContext('2d'); c.scale(dpr, dpr);
-            c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, W, H);
-            // mare: puntinato rado, più fitto verso la costa
-            for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
-                var k = j * cols + i; if (terra[k]) continue;
-                var n = campo[k]; var vic = (n - 0.36) / (SOGLIA - 0.36); if (vic < 0) vic = 0;
-                var passo = vic > 0.6 ? 1 : (vic > 0.3 ? 2 : 3);
-                if ((i + (j % 2) * 2) % (passo * 2) !== 0 || j % passo !== 0) continue;
-                c.fillStyle = 'rgba(' + MARE + ',' + (0.18 + vic * 0.32).toFixed(2) + ')';
-                c.fillRect(i * PASSO, j * PASSO, 1, 1);
-            }
-            // terra: tratteggio orizzontale, più denso dove la quota sale; sopra, un secondo tratto obliquo
-            c.lineWidth = 1;
-            for (var j2 = 0; j2 < rows; j2++) {
-                var y = j2 * PASSO + 1.5, i0 = -1;
-                for (var i2 = 0; i2 <= cols; i2++) {
-                    var dentro = i2 < cols && terra[j2 * cols + i2];
-                    if (dentro && i0 < 0) i0 = i2;
-                    if (!dentro && i0 >= 0) {
-                        var somma = 0; for (var m = i0; m < i2; m++) somma += campo[j2 * cols + m];
-                        var q = (somma / (i2 - i0) - SOGLIA) / 0.16; if (q > 1) q = 1;
-                        c.strokeStyle = 'rgba(' + INK + ',' + (0.32 + q * 0.5).toFixed(2) + ')';
-                        c.beginPath(); c.moveTo(i0 * PASSO, y); c.lineTo(i2 * PASSO, y); c.stroke();
-                        i0 = -1;
-                    }
-                }
-            }
-            c.strokeStyle = 'rgba(' + INK + ',0.55)';
-            for (var j3 = 0; j3 < rows; j3++) for (var i3 = 0; i3 < cols; i3++) {
-                var k3 = j3 * cols + i3;
-                if (!terra[k3] || campo[k3] < SOGLIA + 0.07 || (i3 + j3) % 2) continue;
-                c.beginPath(); c.moveTo(i3 * PASSO, j3 * PASSO + PASSO); c.lineTo(i3 * PASSO + PASSO, j3 * PASSO); c.stroke();
-            }
-            // coste: marching squares con interpolazione
-            c.strokeStyle = 'rgba(' + INK + ',0.95)'; c.lineWidth = 1.1; c.beginPath();
-            function punto(i, j) { return campo[j * cols + i]; }
-            function fra(a, b) { var d = b - a; return Math.abs(d) < 1e-6 ? 0.5 : (SOGLIA - a) / d; }
-            for (var j4 = 0; j4 < rows - 1; j4++) for (var i4 = 0; i4 < cols - 1; i4++) {
-                var a = punto(i4, j4), b = punto(i4 + 1, j4), d = punto(i4 + 1, j4 + 1), e = punto(i4, j4 + 1);
-                var idx = (a > SOGLIA ? 8 : 0) | (b > SOGLIA ? 4 : 0) | (d > SOGLIA ? 2 : 0) | (e > SOGLIA ? 1 : 0);
-                if (idx === 0 || idx === 15) continue;
-                var x0 = i4 * PASSO, y0 = j4 * PASSO;
-                var T = [x0 + fra(a, b) * PASSO, y0], R = [x0 + PASSO, y0 + fra(b, d) * PASSO], B = [x0 + fra(e, d) * PASSO, y0 + PASSO], L = [x0, y0 + fra(a, e) * PASSO];
-                var seg;
-                switch (idx) {
-                    case 1: case 14: seg = [[L, B]]; break;
-                    case 2: case 13: seg = [[B, R]]; break;
-                    case 3: case 12: seg = [[L, R]]; break;
-                    case 4: case 11: seg = [[T, R]]; break;
-                    case 5: seg = [[T, L], [B, R]]; break;
-                    case 6: case 9: seg = [[T, B]]; break;
-                    case 7: case 8: seg = [[T, L]]; break;
-                    case 10: seg = [[T, R], [L, B]]; break;
-                }
-                for (var sg = 0; sg < seg.length; sg++) { c.moveTo(seg[sg][0][0], seg[sg][0][1]); c.lineTo(seg[sg][1][0], seg[sg][1][1]); }
-            }
-            c.stroke();
-            reticolo(c);
-            offGrat = document.createElement('canvas'); offGrat.width = W * dpr; offGrat.height = H * dpr;
-            var cg = offGrat.getContext('2d'); cg.scale(dpr, dpr);
-            cg.fillStyle = '#FFFFFF'; cg.fillRect(0, 0, W, H); reticolo(cg);
-            inciso = new Uint8Array(W); incise = 0;
-            pronto = true;
-        }
-
-        var cime = [];
-        function reticolo(c) {
-            // meridiani e paralleli ogni 30 gradi; equatore e meridiano zero più scuri
-            c.lineWidth = 1;
-            for (var g = 0; g <= 12; g++) {
-                var x = (g / 12) * W; c.strokeStyle = 'rgba(' + INK + ',' + (g === 6 ? 0.35 : 0.14) + ')';
-                c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke();
-            }
-            for (var p = 0; p <= 6; p++) {
-                var yy = (p / 6) * H; c.strokeStyle = 'rgba(' + INK + ',' + (p === 3 ? 0.35 : 0.14) + ')';
-                c.beginPath(); c.moveTo(0, yy); c.lineTo(W, yy); c.stroke();
-            }
-        }
-
-        function battezza() {
-            // le dieci dimensioni sono le dieci alture di Tlon: i punti più alti del rilievo, mai due a ridosso
-            // zone vietate: i margini della tavola, il cartiglio in alto a sinistra, le coordinate in basso a sinistra
-            var rb = box.getBoundingClientRect(), vietate = [];
-            [box.querySelector('.mappa-titolo'), coord].forEach(function (el) {
-                if (!el) return; var r = el.getBoundingClientRect();
-                vietate.push([(r.left - rb.left) / rb.width - 0.03, (r.top - rb.top) / rb.height - 0.06, (r.right - rb.left) / rb.width + 0.08, (r.bottom - rb.top) / rb.height + 0.06]);
-            });
-            var cand = [];
-            for (var j = Math.round(rows * 0.1); j < rows * 0.9; j++) for (var i = Math.round(cols * 0.07); i < cols * 0.93; i++) {
-                var k = j * cols + i; if (!terra[k] || campo[k] <= SOGLIA + 0.03) continue;
-                var fx = i / (cols - 1), fy = j / (rows - 1), dentro = false;
-                for (var z = 0; z < vietate.length; z++) { var v = vietate[z]; if (fx > v[0] && fx < v[2] && fy > v[1] && fy < v[3]) { dentro = true; break; } }
-                if (!dentro) cand.push(k);
-            }
-            cand.sort(function (p, q) { return campo[q] - campo[p]; });
-            cime = [];
-            for (var c = 0; c < cand.length && cime.length < nomi.length; c++) {
-                var k2 = cand[c], ci = k2 % cols, cj = (k2 - ci) / cols, ok = true;
-                for (var b = 0; b < cime.length; b++) {
-                    var dx = Math.abs(ci - cime[b].x); dx = Math.min(dx, cols - dx) / cols;
-                    var dy = Math.abs(cj - cime[b].y) / rows;
-                    if ((dx / 0.12) * (dx / 0.12) + (dy / 0.2) * (dy / 0.2) < 1) { ok = false; break; }
-                }
-                if (ok) cime.push({ x: ci, y: cj });
-            }
-            for (var n = 0; n < nomi.length; n++) {
-                var m = cime[n];
-                if (!m) { nomi[n].style.display = 'none'; continue; }
-                nomi[n].style.display = '';
-                nomi[n].style.left = ((m.x / (cols - 1)) * 100).toFixed(2) + '%';
-                nomi[n].style.top = ((m.y / (rows - 1)) * 100).toFixed(2) + '%';
-            }
-            // il nome resta sulla sua altura ma non esce dalla tavola
-            var rb2 = box.getBoundingClientRect();
-            for (var q = 0; q < nomi.length; q++) {
-                if (nomi[q].style.display === 'none') continue;
-                var rr = nomi[q].getBoundingClientRect(), meta = rr.width / 2 + 4, x = parseFloat(nomi[q].style.left) / 100 * rb2.width;
-                x = Math.max(meta, Math.min(rb2.width - meta, x));
-                nomi[q].style.left = (x / rb2.width * 100).toFixed(2) + '%';
-            }
-        }
-
-        var lonGlobo = null;   // longitudine che il globo mostra allo spettatore, in radianti
-        function colonna(lon) { var fx = ((0.5 - lon / (2 * Math.PI)) % 1 + 1) % 1; return Math.floor(fx * W) % W; }
-        function marcaArco(centro, raggio) {
-            // incide l'arco di colonne attorno a un meridiano: l'emisfero che il globo mostra è ampio W/2
-            for (var i = -raggio; i <= raggio; i++) marca(((centro + i) % W + W) % W);
-        }
-        function marca(x) { if (!inciso[x]) { inciso[x] = 1; incise++; } }
-        function mostra() {
-            if (!pronto) return;
-            ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(offGrat, 0, 0);
-            // le colonne incise, a tratti contigui
-            var x = 0;
-            while (x < W) {
-                if (!inciso[x]) { x++; continue; }
-                var x0 = x; while (x < W && inciso[x]) x++;
-                ctx.drawImage(off, x0 * dpr, 0, (x - x0) * dpr, H * dpr, x0 * dpr, 0, (x - x0) * dpr, H * dpr);
-            }
-            if (xMeridiano >= 0 && incise < W) {
-                ctx.fillStyle = 'rgba(' + SEGNALE + ',0.9)';
-                ctx.fillRect(xMeridiano * dpr - dpr / 2, 0, dpr, H * dpr);
-                ctx.beginPath(); ctx.moveTo(xMeridiano * dpr - 4 * dpr, 0); ctx.lineTo(xMeridiano * dpr + 4 * dpr, 0); ctx.lineTo(xMeridiano * dpr, 6 * dpr); ctx.closePath(); ctx.fill();
-            } else if (xMeridiano >= 0) {
-                ctx.fillStyle = 'rgba(' + SEGNALE + ',0.55)';
-                ctx.fillRect(xMeridiano * dpr - dpr / 2, 0, dpr, H * dpr);
-            }
-            rivelato = incise >= W ? 1 : incise / W;
-            for (var n = 0; n < nomi.length; n++) {
-                var fx = parseFloat(nomi[n].style.left || '-1') / 100;
-                nomi[n].classList.toggle('visibile', fx >= 0 && !!inciso[Math.min(W - 1, Math.max(0, Math.floor(fx * W)))]);
-            }
-        }
-        // prima apertura: in due secondi e mezzo la carta si apre dal meridiano in luce fino ai due lembi del globo
-        function passo(ts) {
-            if (!t0) t0 = ts;
-            var t = Math.min(1, (ts - t0) / DURATA), e = 1 - Math.pow(1 - t, 3);
-            var centro = lonGlobo === null ? Math.floor(W / 2) : colonna(lonGlobo);
-            marcaArco(centro, Math.floor(e * W / 4)); xMeridiano = centro;
-            mostra();
-            if (t < 1) requestAnimationFrame(passo);
-        }
-        function avvia() {
-            if (avviato) return; avviato = true;
-            if (menoMoto.matches || !pronto) { for (var i = 0; i < W; i++) inciso[i] = 1; incise = W; xMeridiano = lonGlobo === null ? -1 : colonna(lonGlobo); mostra(); return; }
-            requestAnimationFrame(passo);
-        }
-        // poi la carta registra quel che il globo mostra: a ogni fotogramma l'emisfero in vista resta inciso,
-        // e girando (o trascinando) il globo i due lembi incidono terre nuove
-        window.tlonPianeta = window.tlonPianeta || {};
-        window.tlonPianeta.onFrame = function (lon) {
-            lonGlobo = lon;
-            if (!pronto || !avviato || (t0 && (performance.now() - t0) < DURATA)) return;
-            var c = colonna(lon);
-            if (incise < W) marcaArco(c, Math.floor(W / 4));
-            xMeridiano = c;
-            mostra();
-        };
-
-        function prepara() { misura(); calcola(); incidi(); battezza(); }
-        prepara(); mostra();
-        if ('ResizeObserver' in window) {
-            var largo = W;
-            new ResizeObserver(function () {
-                var r = box.getBoundingClientRect(); if (Math.abs(r.width - largo) < 2) return; largo = r.width;
-                var tutto = incise >= W, quota = rivelato; prepara();
-                if (avviato) { for (var i = 0; i < W; i++) inciso[i] = tutto ? 1 : 0; incise = tutto ? W : 0; if (!tutto && lonGlobo !== null) marcaArco(colonna(lonGlobo), Math.floor(W / 4)); }
-                mostra();
-            }).observe(box);
-        }
-        if ('IntersectionObserver' in window) {
-            new IntersectionObserver(function (voci) { voci.forEach(function (v) { if (v.isIntersecting) avvia(); }); }, { threshold: 0.35 }).observe(box);
-        } else avvia();
-
-        // il puntatore legge coordinate e altura più vicina
-        box.addEventListener('pointermove', function (ev) {
-            if (!pronto) return;
-            var r = box.getBoundingClientRect();
-            var fx = (ev.clientX - r.left) / r.width, fy = (ev.clientY - r.top) / r.height;
-            if (fx < 0 || fx > 1 || fy < 0 || fy > 1) return;
-            var lon = (0.5 - fx) * 360, lat = (0.5 - fy) * 180;
-            var i = Math.min(cols - 1, Math.max(0, Math.round(fx * (cols - 1)))), j = Math.min(rows - 1, Math.max(0, Math.round(fy * (rows - 1))));
-            var nome = null, vicino = -1, dmin = 1e9;
-            for (var n = 0; n < cime.length; n++) {
-                var dx = Math.abs(i - cime[n].x); dx = Math.min(dx, cols - dx) / cols;
-                var dy = Math.abs(j - cime[n].y) / rows;
-                var d = Math.sqrt(dx * dx * 4 + dy * dy);
-                if (d < dmin) { dmin = d; vicino = n; }
-            }
-            if (dmin > 0.16 || (vicino >= 0 && !nomi[vicino].classList.contains('visibile'))) vicino = -1;
-            for (var n2 = 0; n2 < nomi.length; n2++) { var acc = n2 === vicino; nomi[n2].classList.toggle('acceso', acc); if (acc) nome = nomi[n2].textContent; }
-            if (coord) {
-                coord.textContent = Math.abs(lat).toFixed(1) + '°' + (lat >= 0 ? 'N' : 'S') + ' ' + Math.abs(lon).toFixed(1) + '°' + (lon >= 0 ? 'E' : 'W') + (nome ? ' · ' + nome : '');
-                coord.classList.add('visibile');
-            }
-        });
-        box.addEventListener('pointerleave', function () {
-            for (var n = 0; n < nomi.length; n++) nomi[n].classList.remove('acceso');
-            if (coord) coord.classList.remove('visibile');
-        });
-
-        // nodi in orbita e alture sulla carta si accendono a vicenda (stesso ordine delle dimensioni)
-        var nodiGlobo = [].slice.call(document.querySelectorAll('.cost-nodo'));
-        nodiGlobo.forEach(function (nodo, i) {
-            nodo.addEventListener('mouseenter', function () { if (nomi[i]) nomi[i].classList.add('acceso'); });
-            nodo.addEventListener('mouseleave', function () { if (nomi[i]) nomi[i].classList.remove('acceso'); });
-        });
-        nomi.forEach(function (nome, i) {
-            nome.addEventListener('mouseenter', function () { if (nodiGlobo[i]) nodiGlobo[i].classList.add('acceso'); });
-            nome.addEventListener('mouseleave', function () { if (nodiGlobo[i]) nodiGlobo[i].classList.remove('acceso'); });
-        });
-    })();
 
     </script>
 
+<script src="./assets/js/home.js" defer></script>
+<script src="./assets/js/pianeta.js" defer></script>
 </body>
 </html>

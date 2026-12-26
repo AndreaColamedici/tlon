@@ -2,6 +2,10 @@
 
 Scritto il 2 novembre 2026 con la pipeline genjutsu paint (ridisegno completo della home, tesi validate da Andrea). Ogni valore usato nelle tre home (index.html, index-en.html, index-es.html) viene da qui. I fogli di stile si applicano con `tools/applica-tema-home.py`; il pianeta e «Il prossimo appuntamento» leggono gli stessi token da `tools/costellazione.py` e `tools/prossimo_news.py`.
 
+## Dal 26 dicembre 2026: i libri di Andrea e Maura danno il colore
+
+Queste regole prevalgono su quelle più sotto quando si contraddicono. Il primo schermo della home è un campo pieno del colore di un libro di Andrea e Maura, scelto a mano (`--campo`, testo `--su-campo` scelto per contrasto), con la copertina intera a tutta altezza; seguono lo scaffale dei loro libri e poi il muro di tutti i libri della casa editrice, in ordine di colore, che porta allo shop. Le testate interne sono campi pieni di colori presi dalle copertine. L'enfasi nei titoli è di peso (750, larghezza 88) e non più di colore. Le dieci dimensioni sono un indice tipografico legato al pianeta: ogni nome è una terra del globo, senza carta accanto, schede o icone. Rosso pieno solo per il passaggio tra i due siti: pulsante unico in testata («Vai allo shop», «Vai su Tlon.it»: un interruttore a due voci sembrava già cliccato), «Entra nello shop», «Vai su Tlon.it».
+
 ## Tesi visiva
 
 Un laboratorio sul presente su fondo chiaro e freddo (grigio da tavolo luminoso, mai carta calda), inchiostro blu-nero, un solo segnale che è il rosso del punto del logo; tipografia grande in Bricolage Grotesque, una grottesca costruita per bricolage come l'enciclopedia di Tlön, variabile in peso e larghezza; IBM Plex Sans per il testo e Plex Mono solo per date e cifre; spazi larghi tra le sezioni e densi dentro le liste; componenti piatti, squadrati, senza ombre, delimitati da filetti.

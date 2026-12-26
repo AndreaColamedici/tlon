@@ -30,16 +30,7 @@
     <meta name="twitter:image" content="https://www.tlon.it/assets/images/libreria-1.jpg">
     <link rel="stylesheet" href="/assets/fonts/fonts.css">
     <style>
-.loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--fondo); z-index: 9999; display: flex; align-items: center; justify-content: center; transition: opacity 0.8s ease, visibility 0.8s ease; }
-.loader.hidden { opacity: 0; visibility: hidden; }
-.loader-icon { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
-.loader-book { width: 60px; height: 50px; position: relative; }
-.loader-book-page { position: absolute; width: 25px; height: 40px; background: var(--foglio); top: 5px; transform-origin: left center; }
-.loader-book-page:nth-child(1) { left: 5px; animation: pageFlip 1.5s ease-in-out infinite; }
-.loader-book-page:nth-child(2) { left: 30px; transform: scaleX(-1); animation: pageFlip 1.5s ease-in-out infinite 0.1s; }
-.loader-book-spine { position: absolute; width: 4px; height: 50px; background: var(--foglio); left: 50%; transform: translateX(-50%); }
 @keyframes pageFlip {0%, 100% { transform: rotateY(0deg); } 50% { transform: rotateY(-30deg); }}
-.loader-text { font-family: var(--display); font-size: 1rem; font-style: normal; letter-spacing: 0.14em; color: var(--nebbia); text-transform: lowercase; }
 .hero { height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; background: var(--fondo); }
 .hero-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; }
 .hero-shelves { position: absolute; width: 200%; height: 100%; left: -50%; display: flex; flex-direction: column; justify-content: center; gap: 4rem; opacity: 0.08; }
@@ -161,16 +152,15 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "@id": "https://www.tlon.it/librerie-en.html", "url": "https://www.tlon.it/librerie-en.html", "name": "Bookstores — Tlon", "inLanguage": "en", "isPartOf": {"@id": "https://www.tlon.it/#website"}, "publisher": {"@id": "https://www.tlon.it/#organization"}, "about": {"@id": "https://www.tlon.it/#organization"}, "description": "Places where books happen. Where thought meets, clashes, transforms. Theaters of wonder.", "mainEntity": {"@type": "ItemList", "numberOfItems": 3, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "BookStore", "name": "Libreria Teatro Tlon", "email": "libreriateatro@tlon.it", "parentOrganization": {"@id": "https://www.tlon.it/#organization"}, "address": {"@type": "PostalAddress", "streetAddress": "Via Federico Nansen, 14", "postalCode": "00154", "addressLocality": "Roma", "addressCountry": "IT"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "BookStore", "name": "Villa Medici", "parentOrganization": {"@id": "https://www.tlon.it/#organization"}, "address": {"@type": "PostalAddress", "streetAddress": "Viale della Trinità dei Monti, 1", "postalCode": "00187", "addressLocality": "Roma", "addressCountry": "IT"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "BookStore", "name": "Libreria Giovanni", "email": "tlon@querinistampalia.org", "parentOrganization": {"@id": "https://www.tlon.it/#organization"}, "address": {"@type": "PostalAddress", "streetAddress": "Campo Santa Maria Formosa, 5252", "postalCode": "30122", "addressLocality": "Venezia", "addressCountry": "IT"}}}]}}</script>
 <link rel="stylesheet" href="/assets/css/casa.css">
 </head>
-<body>
+<body data-campo="" style="--campo:#F0A04B;--foto:url('/assets/images/home/libreria-1.jpg')" data-foto="">
 <a class="skip-link" href="#contenuto">Skip to content</a>
-    <div class="loader" id="loader"><div class="loader-icon"><div class="loader-book"><div class="loader-book-page"></div><div class="loader-book-page"></div><div class="loader-book-spine"></div></div><span class="loader-text">bookstores</span></div></div>
     <div class="cursor" id="cursor"></div>
     <div class="cursor-follower" id="cursor-follower"></div>
     <header class="casa-testa">
 <a href="./index-en.html" class="logo"><img src="./assets/images/tlon-logo.png" alt="Tlon" width="112" height="28"></a>
 <nav><a href="./il-progetto-en.html">The Project</a><a href="./andrea-colamedici/en.html">Colamedici</a><a href="./maura-gancitano/en.html">Gancitano</a><a href="./edizioni-en.html">Publishing</a><a href="./formazione-en.html">Education</a><a href="./eventi-festival-en.html">Events</a><a href="./contatti/en.html">Contact</a></nav>
 <div class="lang-switch"><a href="./librerie.html">IT</a><a href="./librerie-en.html" class="active">EN</a></div>
-<a class="nav-shop" href="https://shop.tlon.it/">Shop</a>
+<a class="casa-passaggio" href="https://shop.tlon.it/"><span>Visit the </span>shop</a>
 <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></div>
 </header>
     <div class="mobile-menu" id="mobileMenu"><a href="./il-progetto-en.html">The Project</a><a href="./andrea-colamedici/en.html">Colamedici</a><a href="./maura-gancitano/en.html">Gancitano</a><a href="./edizioni-en.html">Publishing</a><a href="./formazione-en.html">Education</a><a href="./eventi-festival-en.html">Events</a><a href="./contatti/en.html">Contact</a><a class="nav-shop" href="https://shop.tlon.it/">Shop</a><div class="mobile-menu-lang"><a href="./librerie.html">IT</a><a href="./librerie-en.html" class="active">EN</a></div></div>
@@ -233,7 +223,7 @@
         const hamburger=document.getElementById('hamburger'),mobileMenu=document.getElementById('mobileMenu'),header=document.querySelector('header');
         hamburger.addEventListener('click',()=>{hamburger.classList.toggle('active');mobileMenu.classList.toggle('active');header.classList.toggle('menu-open');document.body.style.overflow=mobileMenu.classList.contains('active')?'hidden':'';});
         mobileMenu.querySelectorAll('a').forEach(link=>{link.addEventListener('click',()=>{hamburger.classList.remove('active');mobileMenu.classList.remove('active');header.classList.remove('menu-open');document.body.style.overflow='';});});
-        window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('loader').classList.add('hidden');initAnimations();},1200);});
+        window.addEventListener('load',()=>{initAnimations();});
         const cursor=document.getElementById('cursor'),follower=document.getElementById('cursor-follower');let mouseX=0,mouseY=0,cursorX=0,cursorY=0,followerX=0,followerY=0;document.addEventListener('mousemove',(e)=>{mouseX=e.clientX;mouseY=e.clientY;});function animateCursor(){cursorX+=(mouseX-cursorX)*0.2;cursorY+=(mouseY-cursorY)*0.2;followerX+=(mouseX-followerX)*0.1;followerY+=(mouseY-followerY)*0.1;cursor.style.left=cursorX-6+'px';cursor.style.top=cursorY-6+'px';follower.style.left=followerX-20+'px';follower.style.top=followerY-20+'px';requestAnimationFrame(animateCursor);}animateCursor();document.querySelectorAll('a,button,.libreria-card,.stat-item').forEach(el=>{el.addEventListener('mouseenter',()=>{cursor.classList.add('hover');follower.classList.add('hover');});el.addEventListener('mouseleave',()=>{cursor.classList.remove('hover');follower.classList.remove('hover');});});
         function initAnimations(){const heroTitle=document.getElementById('hero-title');const text=heroTitle.textContent;heroTitle.innerHTML=text.split('').map(char=>`<span class="char">${char}</span>`).join('');const chars=heroTitle.querySelectorAll('.char');chars.forEach((char,i)=>{setTimeout(()=>{char.style.animation=`charReveal 1s cubic-bezier(0.16,1,0.3,1) forwards`;},200+i*80);});setTimeout(()=>{document.querySelector('.hero-label').style.cssText='opacity:1;transform:translateY(0);transition:all 1s ease;';},600);setTimeout(()=>{document.querySelector('.hero-subtitle').style.cssText='opacity:1;transform:translateY(0);transition:all 1s ease;';},1000);setTimeout(()=>{document.querySelector('.hero-scroll').style.cssText='opacity:1;transition:opacity 1s ease;';},1500);}
         const style=document.createElement('style');style.textContent=`@keyframes charReveal{to{opacity:1;transform:translateY(0) rotateX(0);}}`;document.head.appendChild(style);

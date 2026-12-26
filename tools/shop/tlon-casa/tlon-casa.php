@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Tlon Casa
- * Description: L'identità comune di tlon.it e dello shop: stile, barra di casa, parole dei libri. Disattivandolo lo shop torna com'era.
- * Version: 1.0.1
+ * Description: L'identità comune di tlon.it e dello shop: stile, pulsante per tlon.it, parole dei libri. Disattivandolo lo shop torna com'era.
+ * Version: 1.2.0
  * Author: Tlon
  * Requires PHP: 7.4
  */
@@ -39,21 +39,14 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'tlon-casa', plugins_url( 'tlon-casa.css', __FILE__ ), array(), filemtime( __DIR__ . '/tlon-casa.css' ) );
 }, 99999 );
 
-/** La barra di casa, in cima a ogni pagina. */
+/** Il pulsante per tlon.it, nell'angolo dove tlon.it ha «Vai allo shop». Entra nelle due testate di Astra (computer e telefono). */
 add_action( 'wp_body_open', function () {
-	$voci = array(
-		'il-progetto.html'     => 'Il Progetto',
-		'edizioni.html'        => 'Edizioni',
-		'eventi-festival.html' => 'Eventi',
-		'formazione.html'      => 'Formazione',
-		'podcast.html'         => 'Podcast',
-		'enciclopedia/'        => 'Enciclopedia',
-	);
-	echo '<nav class="casa-barra" aria-label="Tlon"><a class="casa-barra-casa" href="' . esc_url( TLON_CASA_SITO ) . '">Tlon.it</a>';
-	foreach ( $voci as $dove => $nome ) {
-		echo '<a href="' . esc_url( TLON_CASA_SITO . $dove ) . '">' . esc_html( $nome ) . '</a>';
-	}
-	echo '<a href="https://www.tlonletter.it">Tlonletter</a></nav>';
+	$link = '<a class="casa-passaggio" href="' . esc_url( TLON_CASA_SITO ) . '"><span>Vai su </span>Tlon.it</a>';
+	echo '<noscript>' . $link . '</noscript><script>new MutationObserver(function (_, o) {'
+		. 'document.querySelectorAll("#masthead .site-header-primary-section-right:not([data-casa])").forEach(function (d) {'
+		. 'd.dataset.casa = 1; var m = d.closest("#ast-mobile-header"); d.insertAdjacentHTML(m ? "afterbegin" : "beforeend", ' . wp_json_encode( $link ) . '); });'
+		. 'if (document.readyState !== "loading") o.disconnect();'
+		. '}).observe(document.documentElement, {childList: true, subtree: true});</script>';
 }, 5 );
 
 /** Nella scheda di un libro: le sue parole, e la voce dell'Enciclopedia quando c'è. */
