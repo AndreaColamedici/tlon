@@ -29,275 +29,144 @@
     <meta name="twitter:description" content="Podcasts, dialogues, lectures: Tlon explores the great themes of thought through voice. From the most popular platforms to exclusive projects, a sonic universe for those who want to go beyond the…">
     <meta name="twitter:image" content="https://www.tlon.it/assets/images/og-tlon-en.png">
     <link rel="stylesheet" href="/assets/fonts/fonts.css">
-    <link rel="stylesheet" href="/tlonletter.css">
     <style>
-        :root {
-            --bianco: #ffffff;
-            --nero: #0a0a0a;
-            --ottanio: #2a6b6b;
-            --grigio: #6b6b6b;
-            --grigio-chiaro: #e5e5e5;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        /* le dimensioni in HTML servono a evitare il salto del layout: qui
-           si preserva il rapporto d'aspetto quando la larghezza è fluida */
-        img { height: auto; }
-
-        html { font-size: 16px; scroll-behavior: smooth; }
-        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bianco); color: var(--nero); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-        ::selection { background: var(--nero); color: var(--bianco); }
-        a { color: inherit; text-decoration: none; }
-
-        header { position: fixed; top: 0; left: 0; right: 0; z-index: 1002; padding: 1.5rem 3rem; display: flex; justify-content: space-between; align-items: center; background: var(--bianco); border-bottom: 1px solid var(--grigio-chiaro); transition: background 0.3s ease, border-color 0.3s ease; }
-        header.menu-open { background: var(--nero); border-bottom-color: var(--nero); }
-        .logo { display: flex; align-items: center; }
-        .logo img { height: 28px; width: auto; transition: filter 0.3s ease; }
-        header.menu-open .logo img { filter: invert(1); }
-        nav { flex-wrap: nowrap; display: flex; gap: clamp(0.9rem, 1.9vw, 2.6rem); }
-        nav a { white-space: nowrap; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--nero); opacity: 0.5; transition: opacity 0.3s ease; }
-        nav a:hover { opacity: 1; }
-
-        .lang-switch { display: flex; gap: 0.75rem; align-items: center; margin-left: 2rem; padding-left: 2rem; border-left: 1px solid rgba(0,0,0,0.15); }
-        .lang-switch a { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.5; transition: opacity 0.3s ease; color: var(--nero); }
-        .lang-switch a:hover { opacity: 1; }
-        .lang-switch a.active { opacity: 1; }
-
-        .hamburger { display: none; flex-direction: column; justify-content: center; align-items: center; width: 32px; height: 32px; cursor: pointer; position: relative; z-index: 1003; }
-        .hamburger span { display: block; width: 24px; height: 2px; background: var(--nero); margin: 3px 0; transition: all 0.3s ease; }
-        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-        .hamburger.active span:nth-child(2) { opacity: 0; }
-        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -6px); }
-        .hamburger.active span { background: var(--bianco); }
-
-        .mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--nero); z-index: 1000; flex-direction: column; justify-content: center; align-items: center; gap: 2rem; opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease; }
-        .mobile-menu.active { opacity: 1; visibility: visible; }
-        .mobile-menu a { font-family: 'Instrument Serif', serif; font-size: 2rem; font-style: italic; color: var(--bianco); opacity: 0; transform: translateY(20px); transition: opacity 0.4s ease, transform 0.4s ease, color 0.3s ease; }
-        .mobile-menu-lang {
-            display: flex;
-            gap: 2.5rem;
-            margin-top: 1.5rem;
-        }
-        .mobile-menu-lang a {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.8rem;
-            font-style: normal;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-        }
-        .mobile-menu.active a { opacity: 1; transform: translateY(0); }
-        .mobile-menu a:nth-child(1) { transition-delay: 0.1s; }
-        .mobile-menu a:nth-child(2) { transition-delay: 0.15s; }
-        .mobile-menu a:nth-child(3) { transition-delay: 0.2s; }
-        .mobile-menu a:nth-child(4) { transition-delay: 0.25s; }
-        .mobile-menu a:nth-child(5) { transition-delay: 0.3s; }
-        .mobile-menu a:nth-child(6) { transition-delay: 0.35s; }
-        .mobile-menu a:nth-child(7) { transition-delay: 0.4s; }
-        .mobile-menu a:nth-child(8) { transition-delay: 0.45s; }
-        .mobile-menu a:hover { color: var(--ottanio); }
-
-        .hero { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; padding: 10rem 3rem 6rem; position: relative; overflow: hidden; }
-        .hero-bg { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; background: linear-gradient(135deg, rgba(42, 107, 107, 0.03) 0%, rgba(42, 107, 107, 0.08) 100%); }
-        .hero-content { max-width: 800px; position: relative; z-index: 1; }
-        .hero-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.4em; text-transform: uppercase; color: var(--ottanio); margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; opacity: 0; animation: fadeUp 1s ease 0.3s forwards; }
-        .hero-label::before { content: ''; width: 40px; height: 1px; background: var(--ottanio); }
-        .hero-title { font-family: 'Instrument Serif', serif; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 2rem; opacity: 0; animation: fadeUp 1s ease 0.5s forwards; }
-        .hero-title em { font-style: italic; color: var(--ottanio); }
-        .hero-desc { font-size: 1.25rem; line-height: 1.8; color: var(--grigio); max-width: 600px; opacity: 0; animation: fadeUp 1s ease 0.7s forwards; }
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-
-        .wave-container { position: absolute; bottom: 0; left: 0; right: 0; height: 120px; overflow: hidden; }
-        .wave { position: absolute; bottom: 0; left: 0; width: 200%; height: 100%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C150,120 350,0 600,60 C850,120 1050,0 1200,60 L1200,120 L0,120 Z' fill='%232a6b6b' opacity='0.05'/%3E%3C/svg%3E") repeat-x; animation: wave 20s linear infinite; }
-        .wave:nth-child(2) { opacity: 0.5; animation-delay: -5s; animation-duration: 15s; }
-        @keyframes wave { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
-        .scuola { padding: 10rem 3rem; background: var(--nero); color: var(--bianco); position: relative; overflow: hidden; }
-        .scuola-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; }
-        .scuola-bg-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: 'Instrument Serif', serif; font-size: 20vw; font-style: italic; color: rgba(42, 107, 107, 0.04); white-space: nowrap; pointer-events: none; }
-        .scuola-glow { position: absolute; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(42, 107, 107, 0.12) 0%, transparent 70%); animation: scuolaFloat 15s ease-in-out infinite; }
-        .scuola-glow:nth-child(2) { top: -300px; right: -200px; }
-        .scuola-glow:nth-child(3) { bottom: -400px; left: -200px; animation-delay: -7s; }
-        @keyframes scuolaFloat { 0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; } 50% { transform: translate(30px, -30px) scale(1.1); opacity: 1; } }
-        .scuola-content { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
-        .scuola-header { text-align: center; margin-bottom: 5rem; }
-        .scuola-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.5em; text-transform: uppercase; color: var(--ottanio); margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 1rem; }
-        .scuola-label::before, .scuola-label::after { content: ''; width: 40px; height: 1px; background: var(--ottanio); }
-        .scuola-title { font-family: 'Instrument Serif', serif; font-size: clamp(3rem, 8vw, 6rem); font-weight: 400; line-height: 1.1; margin-bottom: 2rem; }
-        .scuola-title em { font-style: italic; color: var(--ottanio); }
-        .scuola-subtitle { font-family: 'Instrument Serif', serif; font-size: 1.5rem; font-style: italic; color: rgba(255,255,255,0.5); margin-bottom: 3rem; }
-        .scuola-desc { font-size: 1.2rem; line-height: 2; color: rgba(255,255,255,0.7); max-width: 800px; margin: 0 auto 4rem; }
-        .scuola-desc strong { color: var(--bianco); font-weight: 500; }
-        .scuola-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 4rem; }
-        .scuola-stat { padding: 2.5rem; border: 1px solid rgba(255,255,255,0.1); text-align: center; transition: all 0.4s ease; }
-        .scuola-stat:hover { border-color: var(--ottanio); background: rgba(42, 107, 107, 0.1); }
-        .scuola-stat-num { font-family: 'Instrument Serif', serif; font-size: 3.5rem; font-style: italic; color: var(--ottanio); line-height: 1; margin-bottom: 0.5rem; }
-        .scuola-stat-label { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
-        .scuola-quote { padding: 3rem; border-left: 3px solid var(--ottanio); background: rgba(255,255,255,0.02); max-width: 800px; margin: 0 auto 4rem; }
-        .scuola-quote p { font-family: 'Instrument Serif', serif; font-size: 1.5rem; font-style: italic; line-height: 1.6; color: rgba(255,255,255,0.9); }
-        .scuola-cta { text-align: center; }
-        .scuola-cta a { display: inline-flex; align-items: center; gap: 1rem; padding: 1.5rem 4rem; background: var(--ottanio); color: var(--bianco); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; transition: all 0.4s ease; }
-        .scuola-cta a:hover { background: var(--bianco); color: var(--nero); }
-        .scuola-cta svg { width: 20px; height: 20px; }
-
-        .waveform-container { display: flex; justify-content: center; margin-bottom: 4rem; }
-        .waveform { display: flex; align-items: center; gap: 8px; height: 120px; }
-        .waveform span { width: 8px; background: var(--ottanio); border-radius: 4px; animation: waveform 1.5s ease-in-out infinite; }
-        .waveform span:nth-child(1) { height: 30%; animation-delay: 0s; }
-        .waveform span:nth-child(2) { height: 60%; animation-delay: 0.1s; }
-        .waveform span:nth-child(3) { height: 45%; animation-delay: 0.2s; }
-        .waveform span:nth-child(4) { height: 80%; animation-delay: 0.3s; }
-        .waveform span:nth-child(5) { height: 55%; animation-delay: 0.4s; }
-        .waveform span:nth-child(6) { height: 90%; animation-delay: 0.5s; }
-        .waveform span:nth-child(7) { height: 70%; animation-delay: 0.6s; }
-        .waveform span:nth-child(8) { height: 50%; animation-delay: 0.7s; }
-        .waveform span:nth-child(9) { height: 85%; animation-delay: 0.8s; }
-        .waveform span:nth-child(10) { height: 40%; animation-delay: 0.9s; }
-        .waveform span:nth-child(11) { height: 65%; animation-delay: 1s; }
-        .waveform span:nth-child(12) { height: 75%; animation-delay: 1.1s; }
-        .waveform span:nth-child(13) { height: 35%; animation-delay: 1.2s; }
-        .waveform span:nth-child(14) { height: 55%; animation-delay: 1.3s; }
-        .waveform span:nth-child(15) { height: 45%; animation-delay: 1.4s; }
-        @keyframes waveform { 0%, 100% { transform: scaleY(1); opacity: 0.6; } 50% { transform: scaleY(0.5); opacity: 1; } }
-
-        .podcasts { padding: 8rem 3rem; background: var(--bianco); }
-        .podcasts-header { text-align: center; margin-bottom: 5rem; }
-        .podcasts-header h2 { font-family: 'Instrument Serif', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; margin-bottom: 1rem; }
-        .podcasts-header h2 em { font-style: italic; color: var(--ottanio); }
-        .podcasts-header p { font-size: 1.1rem; color: var(--grigio); max-width: 600px; margin: 0 auto; }
-        .podcasts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; max-width: 1100px; margin: 0 auto; }
-        .podcast-card { padding: 3rem; border: 1px solid var(--grigio-chiaro); transition: all 0.5s ease; position: relative; overflow: hidden; }
-        .podcast-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--ottanio); transform: scaleX(0); transform-origin: left; transition: transform 0.5s ease; }
-        .podcast-card:hover::before { transform: scaleX(1); }
-        .podcast-card:hover { border-color: var(--ottanio); box-shadow: 0 20px 60px rgba(0,0,0,0.08); transform: translateY(-5px); }
-        .podcast-platform { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ottanio); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
-        .podcast-platform::before { content: '●'; font-size: 0.5rem; }
-        .podcast-title { font-family: 'Instrument Serif', serif; font-size: 1.75rem; font-weight: 400; margin-bottom: 0.5rem; }
-        .podcast-subtitle { font-family: 'Instrument Serif', serif; font-size: 1.1rem; font-style: italic; color: var(--grigio); margin-bottom: 1.5rem; }
-        .podcast-desc { font-size: 1rem; line-height: 1.8; color: var(--grigio); margin-bottom: 2rem; }
-        .podcast-link { display: inline-flex; align-items: center; gap: 0.75rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--nero); transition: color 0.3s ease; }
-        .podcast-link:hover { color: var(--ottanio); }
-        .podcast-link svg { width: 16px; height: 16px; transition: transform 0.3s ease; }
-        .podcast-link:hover svg { transform: translateX(4px); }
-
-        .youtube { padding: 8rem 3rem; background: #f8f8f8; }
-        .youtube-content { max-width: 900px; margin: 0 auto; text-align: center; }
-        .youtube-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.4em; text-transform: uppercase; color: var(--ottanio); margin-bottom: 2rem; }
-        .youtube-title { font-family: 'Instrument Serif', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; margin-bottom: 1.5rem; }
-        .youtube-title em { font-style: italic; color: var(--ottanio); }
-        .youtube-desc { font-size: 1.1rem; line-height: 1.8; color: var(--grigio); margin-bottom: 3rem; }
-        .youtube-cta { display: inline-flex; align-items: center; gap: 1rem; padding: 1.25rem 3rem; background: var(--nero); color: var(--bianco); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; transition: all 0.4s ease; }
-        .youtube-cta:hover { background: var(--ottanio); }
-        .youtube-cta svg { width: 20px; height: 20px; }
-
-        .cta { padding: 10rem 3rem; background: var(--nero); text-align: center; position: relative; overflow: hidden; }
-        .cta-glow { position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(42, 107, 107, 0.15) 0%, transparent 70%); }
-        .cta-glow:nth-child(1) { top: -200px; left: -200px; }
-        .cta-glow:nth-child(2) { bottom: -200px; right: -200px; }
-        .cta-content { position: relative; z-index: 1; }
-        .cta-title { font-family: 'Instrument Serif', serif; font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 400; color: var(--bianco); margin-bottom: 1.5rem; }
-        .cta-title em { font-style: italic; color: var(--ottanio); }
-        .cta-desc { font-size: 1.1rem; color: rgba(255,255,255,0.6); max-width: 500px; margin: 0 auto 3rem; }
-        .cta-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
-        .cta-btn { padding: 1.25rem 3rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.3); color: var(--bianco); transition: all 0.4s ease; }
-        .cta-btn:hover { background: var(--bianco); color: var(--nero); border-color: var(--bianco); }
-        .cta-btn.primary { background: var(--ottanio); border-color: var(--ottanio); }
-        .cta-btn.primary:hover { background: var(--bianco); color: var(--nero); }
-
-        footer { padding: 4rem 3rem; background: var(--nero); border-top: 1px solid rgba(255,255,255,0.1); }
-        .footer-nav { flex-wrap: nowrap; display: flex; justify-content: space-between; align-items: center; }
-        .footer-back { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); display: flex; align-items: center; gap: 0.5rem; transition: color 0.3s ease; }
-        .footer-back:hover { color: var(--bianco); }
-        .footer-back::before { content: '←'; }
-        .footer-links { display: flex; gap: 3rem; }
-        .footer-links a { font-size: 0.85rem; color: rgba(255,255,255,0.5); transition: color 0.3s ease; }
-        .footer-links a:hover { color: var(--bianco); }
-
-        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-
-        @media (max-width: 1000px) {
-            .scuola-grid { grid-template-columns: 1fr; }
-            .podcasts-grid { grid-template-columns: 1fr; }
-        }
-
-        @media (max-width: 900px) {
-            header { padding: 1rem 1.5rem; }
-            nav { flex-wrap: nowrap; display: none; }
-            .hamburger { display: flex; }
-            .mobile-menu { display: flex; }
-            .lang-switch { display: none; }
-        }
-
-        @media (max-width: 768px) {
-            .hero, .scuola, .podcasts, .youtube, .cta { padding-left: 1.5rem; padding-right: 1.5rem; }
-            .hero { padding-top: 8rem; }
-            .hero-bg { width: 100%; opacity: 0.5; }
-            .scuola-grid { grid-template-columns: 1fr; }
-            .waveform { gap: 4px; }
-            .waveform span { width: 4px; }
-            footer { padding: 2rem 1.5rem; }
-            .footer-nav { flex-wrap: nowrap; flex-direction: column; gap: 2rem; }
-            .footer-links { gap: 2rem; }
-        }
-    
-        /* Rispetta la preferenza di sistema per il movimento ridotto:
-           orbite, particelle, parallasse e reveal diventano istantanei. */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.001ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.001ms !important;
-                scroll-behavior: auto !important;
-            }
-            .reveal { opacity: 1 !important; transform: none !important; }
-        }
-
-        .skip-link {
-            position: absolute; left: -9999px; top: 0; z-index: 3000;
-            background: #0a0a0a; color: #ffffff; padding: 0.75rem 1.25rem;
-            font-size: 0.85rem; letter-spacing: 0.05em;
-        }
-        .skip-link:focus { left: 0; }
-        :focus-visible { outline: 2px solid #2a6b6b; outline-offset: 3px; }
+.hero { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; padding: 10rem 3rem 6rem; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; background: none; }
+.hero-content { max-width: 800px; position: relative; z-index: 1; }
+.hero-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; opacity: 0; animation: fadeUp 1s ease 0.3s forwards; }
+.hero-label::before { content: ''; width: 40px; height: 1px; background: var(--segnale); }
+.hero-title { font-family: var(--display); font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 2rem; opacity: 0; animation: fadeUp 1s ease 0.5s forwards; }
+.hero-title em { font-style: normal; color: var(--segnale); }
+.hero-desc { font-size: 1.25rem; line-height: 1.8; color: var(--grafite); max-width: 600px; opacity: 0; animation: fadeUp 1s ease 0.7s forwards; }
+@keyframes fadeUp {from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); }}
+.wave-container { position: absolute; bottom: 0; left: 0; right: 0; height: 120px; overflow: hidden; }
+.wave { position: absolute; bottom: 0; left: 0; width: 200%; height: 100%; background: none repeat-x; animation: wave 20s linear infinite; }
+.wave:nth-child(2) { opacity: 0.5; animation-delay: -5s; animation-duration: 15s; }
+@keyframes wave {0% { transform: translateX(0); } 100% { transform: translateX(-50%); }}
+.scuola { padding: 10rem 3rem; background: var(--fondo); color: var(--inchiostro); position: relative; overflow: hidden; }
+.scuola-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; }
+.scuola-bg-text { display: none; }
+.scuola-glow { position: absolute; width: 800px; height: 800px; border-radius: 50%; background: none; animation: scuolaFloat 15s ease-in-out infinite; }
+.scuola-glow:nth-child(2) { top: -300px; right: -200px; }
+.scuola-glow:nth-child(3) { bottom: -400px; left: -200px; animation-delay: -7s; }
+@keyframes scuolaFloat {0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; } 50% { transform: translate(30px, -30px) scale(1.1); opacity: 1; }}
+.scuola-content { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+.scuola-header { text-align: center; margin-bottom: 5rem; }
+.scuola-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 1rem; }
+.scuola-label::before, .scuola-label::after { content: ''; width: 40px; height: 1px; background: var(--segnale); }
+.scuola-title { font-family: var(--display); font-size: clamp(3rem, 8vw, 6rem); font-weight: 400; line-height: 1.1; margin-bottom: 2rem; }
+.scuola-title em { font-style: normal; color: var(--segnale); }
+.scuola-subtitle { font-family: var(--display); font-size: 1.5rem; font-style: normal; color: var(--grafite); margin-bottom: 3rem; }
+.scuola-desc { font-size: 1.2rem; line-height: 2; color: var(--grafite); max-width: 800px; margin: 0 auto 4rem; }
+.scuola-desc strong { color: var(--inchiostro); font-weight: 500; }
+.scuola-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 4rem; }
+.scuola-stat { padding: 2.5rem; border: 1px solid var(--linea); text-align: center; transition: all 0.4s ease; }
+.scuola-stat:hover { border-color: var(--segnale); background: var(--foglio); }
+.scuola-stat-num { font-family: var(--display); font-size: 3.5rem; font-style: normal; color: var(--segnale); line-height: 1; margin-bottom: 0.5rem; }
+.scuola-stat-label { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--grafite); }
+.scuola-quote { padding: 3rem; border-left: 3px solid var(--segnale); background: var(--foglio); max-width: 800px; margin: 0 auto 4rem; }
+.scuola-quote p { font-family: var(--display); font-size: 1.5rem; font-style: normal; line-height: 1.6; color: var(--grafite); }
+.scuola-cta { text-align: center; }
+.scuola-cta a { display: inline-flex; align-items: center; gap: 1rem; padding: 1.5rem 4rem; background: var(--foglio); color: var(--inchiostro); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; transition: all 0.4s ease; }
+.scuola-cta a:hover { background: var(--foglio); color: var(--inchiostro); }
+.scuola-cta svg { width: 20px; height: 20px; }
+.waveform-container { display: flex; justify-content: center; margin-bottom: 4rem; }
+.waveform { display: flex; align-items: center; gap: 8px; height: 120px; }
+.waveform span { width: 8px; background: var(--foglio); border-radius: 0; animation: waveform 1.5s ease-in-out infinite; }
+.waveform span:nth-child(1) { height: 30%; animation-delay: 0s; }
+.waveform span:nth-child(2) { height: 60%; animation-delay: 0.1s; }
+.waveform span:nth-child(3) { height: 45%; animation-delay: 0.2s; }
+.waveform span:nth-child(4) { height: 80%; animation-delay: 0.3s; }
+.waveform span:nth-child(5) { height: 55%; animation-delay: 0.4s; }
+.waveform span:nth-child(6) { height: 90%; animation-delay: 0.5s; }
+.waveform span:nth-child(7) { height: 70%; animation-delay: 0.6s; }
+.waveform span:nth-child(8) { height: 50%; animation-delay: 0.7s; }
+.waveform span:nth-child(9) { height: 85%; animation-delay: 0.8s; }
+.waveform span:nth-child(10) { height: 40%; animation-delay: 0.9s; }
+.waveform span:nth-child(11) { height: 65%; animation-delay: 1s; }
+.waveform span:nth-child(12) { height: 75%; animation-delay: 1.1s; }
+.waveform span:nth-child(13) { height: 35%; animation-delay: 1.2s; }
+.waveform span:nth-child(14) { height: 55%; animation-delay: 1.3s; }
+.waveform span:nth-child(15) { height: 45%; animation-delay: 1.4s; }
+@keyframes waveform {0%, 100% { transform: scaleY(1); opacity: 0.6; } 50% { transform: scaleY(0.5); opacity: 1; }}
+.podcasts { padding: 8rem 3rem; background: var(--foglio); }
+.podcasts-header { text-align: center; margin-bottom: 5rem; }
+.podcasts-header h2 { font-family: var(--display); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; margin-bottom: 1rem; }
+.podcasts-header h2 em { font-style: normal; color: var(--segnale); }
+.podcasts-header p { font-size: 1.1rem; color: var(--grafite); max-width: 600px; margin: 0 auto; }
+.podcasts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; max-width: 1100px; margin: 0 auto; }
+.podcast-card { padding: 3rem; border: 1px solid var(--linea); transition: all 0.5s ease; position: relative; overflow: hidden; }
+.podcast-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--segnale); transform: scaleX(0); transform-origin: left; transition: transform 0.5s ease; }
+.podcast-card:hover::before { transform: scaleX(1); }
+.podcast-card:hover { border-color: var(--segnale); transform: translateY(-5px); }
+.podcast-platform { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+.podcast-platform::before { content: '●'; font-size: 0.75rem; }
+.podcast-title { font-family: var(--display); font-size: 1.75rem; font-weight: 400; margin-bottom: 0.5rem; }
+.podcast-subtitle { font-family: var(--display); font-size: 1.1rem; font-style: normal; color: var(--grafite); margin-bottom: 1.5rem; }
+.podcast-desc { font-size: 1rem; line-height: 1.8; color: var(--grafite); margin-bottom: 2rem; }
+.podcast-link { display: inline-flex; align-items: center; gap: 0.75rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--inchiostro); transition: color 0.3s ease; }
+.podcast-link:hover { color: var(--segnale); }
+.podcast-link svg { width: 16px; height: 16px; transition: transform 0.3s ease; }
+.podcast-link:hover svg { transform: translateX(4px); }
+.youtube { padding: 8rem 3rem; background: var(--fondo); }
+.youtube-content { max-width: 900px; margin: 0 auto; text-align: center; }
+.youtube-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 2rem; }
+.youtube-title { font-family: var(--display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; margin-bottom: 1.5rem; }
+.youtube-title em { font-style: normal; color: var(--segnale); }
+.youtube-desc { font-size: 1.1rem; line-height: 1.8; color: var(--grafite); margin-bottom: 3rem; }
+.youtube-cta { display: inline-flex; align-items: center; gap: 1rem; padding: 1.25rem 3rem; background: var(--fondo); color: var(--inchiostro); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; transition: all 0.4s ease; }
+.youtube-cta:hover { background: var(--foglio); }
+.youtube-cta svg { width: 20px; height: 20px; }
+.cta { padding: 10rem 3rem; background: var(--fondo); text-align: center; position: relative; overflow: hidden; }
+.cta-glow { position: absolute; width: 600px; height: 600px; border-radius: 50%; background: none; }
+.cta-glow:nth-child(1) { top: -200px; left: -200px; }
+.cta-glow:nth-child(2) { bottom: -200px; right: -200px; }
+.cta-content { position: relative; z-index: 1; }
+.cta-title { font-family: var(--display); font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 400; color: var(--inchiostro); margin-bottom: 1.5rem; }
+.cta-title em { font-style: normal; color: var(--segnale); }
+.cta-desc { font-size: 1.1rem; color: var(--grafite); max-width: 500px; margin: 0 auto 3rem; }
+.cta-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+.cta-btn { padding: 1.25rem 3rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--linea); color: var(--inchiostro); transition: all 0.4s ease; }
+.cta-btn:hover { background: var(--nero); color: var(--fondo); border-color: var(--inchiostro); }
+.cta-btn.primary { background: var(--segnale); border-color: var(--segnale); }
+.cta-btn.primary:hover { background: var(--nero); color: var(--fondo); }
+.reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@media (max-width: 1000px) {
+.scuola-grid { grid-template-columns: 1fr; }
+.podcasts-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+.hero, .scuola, .podcasts, .youtube, .cta { padding-left: 1.5rem; padding-right: 1.5rem; }
+.hero { padding-top: 8rem; }
+.hero-bg { width: 100%; opacity: 0.5; }
+.scuola-grid { grid-template-columns: 1fr; }
+.waveform { gap: 4px; }
+.waveform span { width: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+*::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+.reveal { opacity: 1 !important; transform: none !important; }
+}
 </style>
-    <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+    <noscript><style>
+.reveal { opacity: 1 !important; transform: none !important; }
+</style></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "@id": "https://www.tlon.it/podcast-en.html", "url": "https://www.tlon.it/podcast-en.html", "name": "Podcasts — Tlon", "inLanguage": "en", "isPartOf": {"@id": "https://www.tlon.it/#website"}, "publisher": {"@id": "https://www.tlon.it/#organization"}, "about": {"@id": "https://www.tlon.it/#organization"}, "description": "Podcasts, dialogues, lectures: Tlon explores the great themes of thought through voice. From the most popular platforms to exclusive projects, a sonic universe for those who want to go beyond the…"}</script>
+<link rel="stylesheet" href="/assets/css/casa.css">
 </head>
 <body>
 <a class="skip-link" href="#contenuto">Skip to content</a>
 
-    <header>
-        <a href="./en.html" class="logo"><img src="./assets/images/tlon-logo.png" alt="Tlon"></a>
-        <nav>
-            <a href="./il-progetto-en.html">The Project</a>
-            <a href="./andrea-colamedici/en.html">Colamedici</a>
-            <a href="./maura-gancitano/en.html">Gancitano</a>
-            <a href="./edizioni-en.html">Publishing</a>
-            <a href="./formazione-en.html">Education</a>
-            <a href="./eventi-festival-en.html">Events</a>
-            <a href="./contatti/en.html">Contact</a>
-        </nav>
-        <div class="lang-switch">
-            <a href="./podcast.html">IT</a>
-            <a href="./podcast-en.html" class="active">EN</a>
-        </div>
-        <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Apri il menu" aria-expanded="false" aria-controls="mobileMenu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </header>
+    <header class="casa-testa">
+<a href="./index-en.html" class="logo"><img src="./assets/images/tlon-logo.png" alt="Tlon" width="112" height="28"></a>
+<nav><a href="./il-progetto-en.html">The Project</a><a href="./andrea-colamedici/en.html">Colamedici</a><a href="./maura-gancitano/en.html">Gancitano</a><a href="./edizioni-en.html">Publishing</a><a href="./formazione-en.html">Education</a><a href="./eventi-festival-en.html">Events</a><a href="./contatti/en.html">Contact</a></nav>
+<div class="lang-switch"><a href="./podcast.html">IT</a><a href="./podcast-en.html" class="active">EN</a></div>
+<a class="nav-shop" href="https://shop.tlon.it/">Shop</a>
+<div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></div>
+</header>
 
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="./il-progetto-en.html">The Project</a>
-        <a href="./andrea-colamedici/en.html">Colamedici</a>
-        <a href="./maura-gancitano/en.html">Gancitano</a>
-        <a href="./edizioni-en.html">Publishing</a>
-        <a href="./formazione-en.html">Education</a>
-        <a href="./eventi-festival-en.html">Events</a>
-        <a href="./contatti/en.html">Contact</a>
-        <div class="mobile-menu-lang"><a href="./podcast.html">IT</a><a href="./podcast-en.html" class="active">EN</a></div>
-    </div>
+    <div class="mobile-menu" id="mobileMenu"><a href="./il-progetto-en.html">The Project</a><a href="./andrea-colamedici/en.html">Colamedici</a><a href="./maura-gancitano/en.html">Gancitano</a><a href="./edizioni-en.html">Publishing</a><a href="./formazione-en.html">Education</a><a href="./eventi-festival-en.html">Events</a><a href="./contatti/en.html">Contact</a><a class="nav-shop" href="https://shop.tlon.it/">Shop</a><div class="mobile-menu-lang"><a href="./podcast.html">IT</a><a href="./podcast-en.html" class="active">EN</a></div></div>
 
     <main id="contenuto">
         <section class="hero">
@@ -485,17 +354,16 @@
             </div>
         </div>
     </section>
-    <footer>
-        <div class="footer-nav">
-            <a href="./en.html" class="footer-back">Home</a>
-            <div class="footer-links">
-                <a href="./ilpod-en.html">Il Pod Awards</a>
-                <a href="./il-progetto-en.html">The Project</a>
-                <a href="https://www.tlonletter.it" target="_blank" rel="noopener">Tlonletter</a>
-                <a href="./privacy.html">Privacy</a>
-            </div>
-        </div>
-    </footer>
+    <footer class="casa-piede">
+<div class="footer-grid">
+<div><div class="footer-brand">TLON</div><p class="footer-tagline">An imaginary planet. That exists.</p></div>
+<div class="footer-links"><div class="footer-col"><h3>Project</h3><a href="./il-progetto-en.html">About</a><a href="./librerie-en.html">Bookshops</a><a href="./contatti/en.html">Contact</a><a href="./privacy.html">Privacy</a></div><div class="footer-col"><h3>Think</h3><a href="./eventi-festival-en.html">Events</a><a href="./podcast-en.html">Podcasts</a><a href="./press-en.html">Press</a><a href="https://www.tlonletter.it">Tlonletter</a></div><div class="footer-col"><h3>Read</h3><a href="./edizioni-en.html">Edizioni Tlon</a><a href="https://shop.tlon.it/catalogo/casa-editrice/">Catalogue</a><a href="https://shop.tlon.it/autori/">Authors</a><a href="https://shop.tlon.it/">Shop</a></div></div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 Tlon Srl | Registered office: Via Federico Nansen, 14 — 00154 Roma | P.IVA: 13583341006</p>
+<div class="footer-social"><a href="https://www.instagram.com/tlon.it/">Instagram</a><a href="https://www.facebook.com/associazionetlon">Facebook</a><a href="https://www.youtube.com/c/AssociazioneTlon/videos">YouTube</a></div>
+</div>
+</footer>
 
     <script>
         const hamburger = document.getElementById('hamburger');

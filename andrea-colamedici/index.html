@@ -29,987 +29,108 @@
     <meta name="twitter:description" content="Filosofo, editore e artista. Co-fondatore di Tlon, si occupa di filosofia dell'intelligenza artificiale, teoria dei media e cimiterologia.">
     <meta name="twitter:image" content="https://www.tlon.it/assets/images/andrea-colamedici.jpg">
     <link rel="stylesheet" href="/assets/fonts/fonts.css">
-    <link rel="stylesheet" href="/tlonletter.css">
     <style>
-        :root {
-            --bianco: #ffffff;
-            --nero: #0a0a0a;
-            --ottanio: #2a6b6b;
-            --grigio: #6b6b6b;
-            --grigio-chiaro: #e5e5e5;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        /* le dimensioni in HTML servono a evitare il salto del layout: qui
-           si preserva il rapporto d'aspetto quando la larghezza è fluida */
-        img { height: auto; }
-
-
-        html {
-            font-size: 16px;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background: var(--bianco);
-            color: var(--nero);
-            -webkit-font-smoothing: antialiased;
-        }
-
-        ::selection {
-            background: var(--nero);
-            color: var(--bianco);
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        /* HEADER */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1002;
-            padding: 1.5rem 3rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--bianco);
-            border-bottom: 1px solid var(--grigio-chiaro);
-            transition: background 0.3s ease, border-color 0.3s ease;
-        }
-
-        header.menu-open {
-            background: var(--nero);
-            border-bottom-color: transparent;
-        }
-
-        header.menu-open .logo img {
-            filter: invert(1);
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-        }
-
-        .logo img {
-            height: 28px;
-            width: auto;
-            transition: filter 0.3s ease;
-        }
-
-        nav {
-            display: flex;
-            flex-wrap: nowrap;
-            gap: clamp(1.1rem, 2.2vw, 3rem);
-        }
-
-        nav a {
-            white-space: nowrap;
-        }
-
-        nav a {
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--nero);
-            opacity: 0.5;
-            transition: opacity 0.3s ease;
-        }
-
-        nav a:hover {
-            opacity: 1;
-        }
-
-        /* HAMBURGER */
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            width: 32px;
-            height: 32px;
-            cursor: pointer;
-            position: relative;
-            z-index: 1003;
-        }
-
-        .hamburger span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: #000;
-            margin: 3px 0;
-            transition: all 0.3s ease;
-        }
-
-        .hamburger.active span:nth-child(1) {
-            transform: rotate(45deg) translate(5px, 5px);
-        }
-
-        .hamburger.active span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .hamburger.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(7px, -6px);
-        }
-
-        .hamburger.active span:nth-child(1),
-        .hamburger.active span:nth-child(2),
-        .hamburger.active span:nth-child(3) {
-            background: #fff;
-        }
-
-        .hamburger.active span {
-            background: var(--bianco);
-            mix-blend-mode: normal;
-        }
-
-        /* MOBILE MENU */
-        .mobile-menu {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: var(--nero);
-            z-index: 1000;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 2rem;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.4s ease, visibility 0.4s ease;
-        }
-
-        .mobile-menu.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .mobile-menu a {
-            font-family: 'Instrument Serif', serif;
-            font-size: 2rem;
-            font-style: italic;
-            color: var(--bianco);
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.4s ease, transform 0.4s ease, color 0.3s ease;
-        }
-        .mobile-menu-lang {
-            display: flex;
-            gap: 2.5rem;
-            margin-top: 1.5rem;
-        }
-        .mobile-menu-lang a {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.8rem;
-            font-style: normal;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-        }
-
-        .mobile-menu.active a {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .mobile-menu a:nth-child(1) { transition-delay: 0.1s; }
-        .mobile-menu a:nth-child(2) { transition-delay: 0.15s; }
-        .mobile-menu a:nth-child(3) { transition-delay: 0.2s; }
-        .mobile-menu a:nth-child(4) { transition-delay: 0.25s; }
-        .mobile-menu a:nth-child(5) { transition-delay: 0.3s; }
-        .mobile-menu a:nth-child(6) { transition-delay: 0.35s; }
-        .mobile-menu a:nth-child(7) { transition-delay: 0.4s; }
-        .mobile-menu a:nth-child(8) { transition-delay: 0.45s; }
-
-        .mobile-menu a:hover {
-            color: var(--ottanio);
-        }
-
-        /* MAIN CONTENT */
-        main {
-            padding-top: 80px;
-        }
-
-        /* HERO BIO */
-        .bio-hero {
-            min-height: 70vh;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6rem;
-            padding: 6rem 3rem;
-            align-items: center;
-        }
-
-        .bio-photo {
-            position: relative;
-        }
-
-        .bio-photo-frame {
-            aspect-ratio: 3/4;
-            background: linear-gradient(135deg, rgba(42, 107, 107, 0.08) 0%, rgba(42, 107, 107, 0.02) 100%);
-            border: 1px solid var(--grigio-chiaro);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .bio-photo-frame::before {
-            content: '';
-            position: absolute;
-            top: 2rem;
-            left: 2rem;
-            right: 2rem;
-            bottom: 2rem;
-            border: 1px solid var(--ottanio);
-            opacity: 0.3;
-        }
-
-        .bio-photo-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center top;
-        }
-
-        .bio-photo-placeholder {
-            font-family: 'Instrument Serif', serif;
-            font-size: 8rem;
-            color: var(--ottanio);
-            opacity: 0.15;
-        }
-
-        .bio-intro {
-            max-width: 600px;
-        }
-
-        .bio-label {
-            font-size: 0.85rem;
-            font-weight: 500;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: var(--ottanio);
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .bio-label::before {
-            content: '';
-            width: 40px;
-            height: 1px;
-            background: var(--ottanio);
-        }
-
-        .bio-name {
-            font-family: 'Instrument Serif', serif;
-            font-size: clamp(3rem, 6vw, 5rem);
-            font-weight: 400;
-            line-height: 1.1;
-            letter-spacing: -0.02em;
-            margin-bottom: 2rem;
-        }
-
-        .bio-name em {
-            font-style: italic;
-        }
-
-        .bio-tagline {
-            font-size: 1.25rem;
-            line-height: 1.7;
-            color: var(--grigio);
-            margin-bottom: 2.5rem;
-        }
-
-        .bio-tagline a {
-            color: var(--ottanio);
-            border-bottom: 1px solid var(--ottanio);
-            transition: opacity 0.3s ease;
-        }
-
-        .bio-tagline a:hover {
-            opacity: 0.7;
-        }
-
-        .bio-meta {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            font-size: 0.9rem;
-            color: var(--grigio);
-        }
-
-        .bio-meta span {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .bio-meta span::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            background: var(--ottanio);
-            border-radius: 50%;
-        }
-
-        /* BIO CONTENT */
-        .bio-content {
-            padding: 6rem 3rem;
-            background: var(--bianco);
-        }
-
-        .bio-section {
-            max-width: 900px;
-            margin: 0 auto 6rem;
-        }
-
-        .bio-section:last-child {
-            margin-bottom: 0;
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 3rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid var(--grigio-chiaro);
-        }
-
-        .section-title {
-            font-family: 'Instrument Serif', serif;
-            font-size: 2.5rem;
-            font-weight: 400;
-            letter-spacing: -0.02em;
-        }
-
-        .section-num {
-            font-family: 'Instrument Serif', serif;
-            font-size: 1.25rem;
-            font-style: italic;
-            color: var(--ottanio);
-        }
-
-        .bio-text {
-            font-size: 1.1rem;
-            line-height: 2;
-            color: var(--nero);
-        }
-
-        .bio-text p {
-            margin-bottom: 1.5rem;
-        }
-
-        .bio-text p:last-child {
-            margin-bottom: 0;
-        }
-
-        /* IPNOCRAZIA FEATURED */
-        .ipnocrazia-featured {
-            min-height: 100vh;
-            background: var(--nero);
-            color: var(--bianco);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .ipnocrazia-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            pointer-events: none;
-        }
-
-        .ipnocrazia-bg-text {
-            font-size: 60vw;
-            color: rgba(42, 107, 107, 0.05);
-            user-select: none;
-            line-height: 1;
-        }
-
-        .ipnocrazia-glow {
-            position: absolute;
-            width: 600px;
-            height: 600px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(42, 107, 107, 0.2) 0%, transparent 70%);
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            animation: glowPulse 8s ease-in-out infinite;
-        }
-
-        @keyframes glowPulse {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
-            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
-        }
-
-        .ipnocrazia-content {
-            position: relative;
-            z-index: 1;
-            text-align: center;
-            max-width: 900px;
-            padding: 6rem 3rem;
-        }
-
-        .ipnocrazia-label {
-            display: inline-block;
-            font-size: 0.7rem;
-            font-weight: 500;
-            letter-spacing: 0.4em;
-            text-transform: uppercase;
-            color: var(--ottanio);
-            margin-bottom: 3rem;
-            padding: 0.75rem 2rem;
-            border: 1px solid rgba(42, 107, 107, 0.5);
-            position: relative;
-        }
-
-        .ipnocrazia-label::before,
-        .ipnocrazia-label::after {
-            content: '';
-            position: absolute;
-            width: 60px;
-            height: 1px;
-            background: rgba(42, 107, 107, 0.3);
-            top: 50%;
-        }
-
-        .ipnocrazia-label::before {
-            right: 100%;
-            margin-right: 1.5rem;
-        }
-
-        .ipnocrazia-label::after {
-            left: 100%;
-            margin-left: 1.5rem;
-        }
-
-        .ipnocrazia-title {
-            font-family: 'Instrument Serif', serif;
-            font-size: clamp(5rem, 15vw, 12rem);
-            font-weight: 400;
-            line-height: 0.85;
-            letter-spacing: -0.04em;
-            margin-bottom: 1.5rem;
-        }
-
-        .ipnocrazia-title em {
-            font-style: italic;
-        }
-
-        .ipnocrazia-subtitle {
-            font-family: 'Instrument Serif', serif;
-            font-size: clamp(1.2rem, 2.5vw, 1.75rem);
-            font-style: italic;
-            color: rgba(255,255,255,0.4);
-            margin-bottom: 4rem;
-        }
-
-        .ipnocrazia-desc {
-            font-size: 1.15rem;
-            line-height: 2;
-            color: rgba(255,255,255,0.6);
-            margin-bottom: 4rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .ipnocrazia-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1.5rem 3rem;
-            font-size: 0.8rem;
-            font-weight: 500;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--bianco);
-            background: transparent;
-            border: 1px solid rgba(255,255,255,0.2);
-            position: relative;
-            overflow: hidden;
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .ipnocrazia-cta::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--ottanio);
-            transform: translateX(-100%);
-            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-            z-index: -1;
-        }
-
-        .ipnocrazia-cta:hover::before {
-            transform: translateX(0);
-        }
-
-        .ipnocrazia-cta:hover {
-            border-color: var(--ottanio);
-        }
-
-        .ipnocrazia-cta svg {
-            transition: transform 0.4s ease;
-        }
-
-        .ipnocrazia-cta:hover svg {
-            transform: translateX(5px);
-        }
-
-        .ipnocrazia-press {
-            margin-top: 5rem;
-            padding-top: 3rem;
-            border-top: 1px solid rgba(255,255,255,0.08);
-        }
-
-        .ipnocrazia-press-label {
-            font-size: 0.7rem;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.3);
-            margin-bottom: 1.5rem;
-        }
-
-        .ipnocrazia-press-logos {
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            flex-wrap: wrap;
-            font-family: 'Instrument Serif', serif;
-            font-size: 1.1rem;
-            font-style: italic;
-            color: rgba(255,255,255,0.25);
-        }
-
-        /* LIBRI */
-        .libro-categoria {
-            margin-bottom: 3rem;
-        }
-
-        .libro-categoria:last-child {
-            margin-bottom: 0;
-        }
-
-        .categoria-title {
-            font-size: 0.85rem;
-            font-weight: 500;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--ottanio);
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .categoria-title::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--grigio-chiaro);
-        }
-
-        .libro {
-            display: grid;
-            grid-template-columns: 60px 1fr auto;
-            gap: 1.5rem;
-            padding: 1.25rem 0;
-            border-bottom: 1px solid var(--grigio-chiaro);
-            align-items: baseline;
-        }
-
-        .libro:last-child {
-            border-bottom: none;
-        }
-
-        .libro-anno {
-            font-family: 'Instrument Serif', serif;
-            font-size: 1rem;
-            font-style: italic;
-            color: var(--ottanio);
-        }
-
-        .libro-info {
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-        }
-
-        .libro-titolo {
-            font-family: 'Instrument Serif', serif;
-            font-size: 1.25rem;
-            font-weight: 400;
-        }
-
-        .libro-sottotitolo {
-            font-size: 0.9rem;
-            color: var(--grigio);
-        }
-
-        .libro-editore {
-            font-size: 0.85rem;
-            color: var(--grigio);
-            text-align: right;
-        }
-
-        .libro-nota {
-            display: inline-block;
-            margin-top: 0.5rem;
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--ottanio);
-            padding: 0.25rem 0.5rem;
-            border: 1px solid var(--ottanio);
-        }
-
-        /* TRADUZIONI */
-        .traduzioni-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .traduzione-item {
-            padding: 1.5rem;
-            border: 1px solid var(--grigio-chiaro);
-            transition: border-color 0.3s ease;
-        }
-
-        .traduzione-item:hover {
-            border-color: var(--ottanio);
-        }
-
-        .traduzione-titolo {
-            font-family: 'Instrument Serif', serif;
-            font-size: 1.1rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .traduzione-lingue {
-            font-size: 0.85rem;
-            color: var(--grigio);
-            line-height: 1.6;
-        }
-
-        /* PODCAST */
-        .podcast-grid {
-            display: grid;
-            gap: 1.5rem;
-        }
-
-        .podcast-item {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 2rem;
-            padding: 2rem;
-            border: 1px solid var(--grigio-chiaro);
-            transition: border-color 0.3s ease;
-        }
-
-        .podcast-item:hover {
-            border-color: var(--ottanio);
-        }
-
-        .podcast-title {
-            font-family: 'Instrument Serif', serif;
-            font-size: 1.5rem;
-            font-weight: 400;
-        }
-
-        .podcast-meta {
-            font-size: 0.85rem;
-            color: var(--ottanio);
-            margin-top: 0.5rem;
-        }
-
-        .podcast-desc {
-            font-size: 0.95rem;
-            line-height: 1.8;
-            color: var(--grigio);
-        }
-
-        /* ATTIVITÀ */
-        .attivita-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 3rem;
-        }
-
-        .attivita-item h4 {
-            font-family: 'Instrument Serif', serif;
-            font-size: 1.25rem;
-            font-weight: 400;
-            margin-bottom: 1rem;
-        }
-
-        .attivita-item p {
-            font-size: 0.95rem;
-            line-height: 1.8;
-            color: var(--grigio);
-        }
-
-        /* FOOTER */
-        footer {
-            padding: 4rem 3rem;
-            border-top: 1px solid var(--grigio-chiaro);
-        }
-
-        .footer-nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .footer-back {
-            font-size: 0.85rem;
-            font-weight: 500;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--grigio);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: color 0.3s ease;
-        }
-
-        .footer-back:hover {
-            color: var(--nero);
-        }
-
-        .footer-back::before {
-            content: '←';
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 3rem;
-        }
-
-        .footer-links a {
-            font-size: 0.85rem;
-            color: var(--grigio);
-            transition: color 0.3s ease;
-        }
-
-        .footer-links a:hover {
-            color: var(--nero);
-        }
-
-        .footer-other {
-            text-align: right;
-        }
-
-        .footer-other-label {
-            font-size: 0.75rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--grigio);
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-other-name {
-            font-family: 'Instrument Serif', serif;
-            font-size: 1.5rem;
-        }
-
-        .footer-other-name a {
-            transition: color 0.3s ease;
-        }
-
-        .footer-other-name a:hover {
-            color: var(--ottanio);
-        }
-
-        /* LANGUAGE SWITCHER */
-        .lang-switch {
-            display: flex;
-            gap: 0.5rem;
-            align-items: center;
-            margin-left: 2rem;
-            padding-left: 2rem;
-            border-left: 1px solid var(--grigio-chiaro);
-        }
-
-        .lang-switch a {
-            font-size: 0.7rem;
-            font-weight: 500;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--grigio);
-            opacity: 0.5;
-            transition: opacity 0.3s ease;
-        }
-
-        .lang-switch a:hover,
-        .lang-switch a.active {
-            opacity: 1;
-        }
-
-        .lang-switch a.active {
-            color: var(--ottanio);
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 900px) {
-            .bio-hero {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-            }
-
-            .bio-photo {
-                order: -1;
-                max-width: 400px;
-                margin: 0 auto;
-            }
-
-            .attivita-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .podcast-item {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
-
-            .libro {
-                grid-template-columns: 1fr;
-                gap: 0.5rem;
-            }
-
-            .libro-anno {
-                font-size: 0.85rem;
-            }
-
-            .libro-editore {
-                text-align: left;
-            }
-
-            nav {
-                display: none;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            .mobile-menu {
-                display: flex;
-            }
-
-            .ipnocrazia-label::before,
-            .ipnocrazia-label::after {
-                display: none;
-            }
-
-            .lang-switch {
-                display: none;
-            }
-        }
-
-        @media (max-width: 600px) {
-            header {
-                padding: 1rem 1.5rem;
-            }
-
-            nav {
-                gap: 1.5rem;
-            }
-
-            .bio-hero,
-            .bio-content {
-                padding-left: 1.5rem;
-                padding-right: 1.5rem;
-            }
-
-            .ipnocrazia-content {
-                padding: 4rem 1.5rem;
-            }
-
-            footer {
-                padding: 2rem 1.5rem;
-            }
-
-            .footer-nav {
-                flex-direction: column;
-                gap: 2rem;
-                text-align: center;
-            }
-
-            .footer-other {
-                text-align: center;
-            }
-        }
-
-        /* REVEAL ANIMATIONS */
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    
-        /* Rispetta la preferenza di sistema per il movimento ridotto:
-           orbite, particelle, parallasse e reveal diventano istantanei. */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.001ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.001ms !important;
-                scroll-behavior: auto !important;
-            }
-            .reveal { opacity: 1 !important; transform: none !important; }
-        }
-
-        .skip-link {
-            position: absolute; left: -9999px; top: 0; z-index: 3000;
-            background: #0a0a0a; color: #ffffff; padding: 0.75rem 1.25rem;
-            font-size: 0.85rem; letter-spacing: 0.05em;
-        }
-        .skip-link:focus { left: 0; }
-        :focus-visible { outline: 2px solid #2a6b6b; outline-offset: 3px; }
+main { padding-top: 80px; }
+.bio-hero { min-height: 70vh; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; padding: 6rem 3rem; align-items: center; }
+.bio-photo { position: relative; }
+.bio-photo-frame { aspect-ratio: 3/4; background: none; border: 1px solid var(--linea); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.bio-photo-frame::before { content: ''; position: absolute; top: 2rem; left: 2rem; right: 2rem; bottom: 2rem; border: 1px solid var(--segnale); opacity: 0.3; }
+.bio-photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.bio-photo-placeholder { font-family: var(--display); font-size: 8rem; color: var(--segnale); opacity: 0.15; }
+.bio-intro { max-width: 600px; }
+.bio-label { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; }
+.bio-label::before { content: ''; width: 40px; height: 1px; background: var(--segnale); }
+.bio-name { font-family: var(--display); font-size: clamp(3rem, 6vw, 5rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 2rem; }
+.bio-name em { font-style: normal; }
+.bio-tagline { font-size: 1.25rem; line-height: 1.7; color: var(--grafite); margin-bottom: 2.5rem; }
+.bio-tagline a { color: var(--segnale); border-bottom: 1px solid var(--segnale); transition: opacity 0.3s ease; }
+.bio-tagline a:hover { opacity: 0.7; }
+.bio-meta { display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem; color: var(--grafite); }
+.bio-meta span { display: flex; align-items: center; gap: 0.75rem; }
+.bio-meta span::before { content: ''; width: 6px; height: 6px; background: var(--segnale); border-radius: 50%; }
+.bio-content { padding: 6rem 3rem; background: var(--foglio); }
+.bio-section { max-width: 900px; margin: 0 auto 6rem; }
+.bio-section:last-child { margin-bottom: 0; }
+.section-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--linea); }
+.section-title { font-family: var(--display); font-size: 2.5rem; font-weight: 400; letter-spacing: -0.02em; }
+.section-num { font-family: var(--display); font-size: 1.25rem; font-style: normal; color: var(--segnale); }
+.bio-text { font-size: 1.1rem; line-height: 2; color: var(--inchiostro); }
+.bio-text p { margin-bottom: 1.5rem; }
+.bio-text p:last-child { margin-bottom: 0; }
+.ipnocrazia-featured { min-height: 100vh; background: var(--fondo); color: var(--inchiostro); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.ipnocrazia-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.ipnocrazia-bg-text { display: none; }
+.ipnocrazia-glow { position: absolute; width: 600px; height: 600px; border-radius: 50%; background: none; top: 50%; left: 50%; transform: translate(-50%, -50%); animation: glowPulse 8s ease-in-out infinite; }
+@keyframes glowPulse {0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }}
+.ipnocrazia-content { position: relative; z-index: 1; text-align: center; max-width: 900px; padding: 6rem 3rem; }
+.ipnocrazia-label { display: inline-block; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 3rem; padding: 0.75rem 2rem; border: 1px solid var(--linea); position: relative; }
+.ipnocrazia-label::before, .ipnocrazia-label::after { content: ''; position: absolute; width: 60px; height: 1px; background: var(--foglio); top: 50%; }
+.ipnocrazia-label::before { right: 100%; margin-right: 1.5rem; }
+.ipnocrazia-label::after { left: 100%; margin-left: 1.5rem; }
+.ipnocrazia-title { font-family: var(--display); font-size: clamp(5rem, 15vw, 12rem); font-weight: 400; line-height: 0.85; letter-spacing: -0.04em; margin-bottom: 1.5rem; }
+.ipnocrazia-title em { font-style: normal; }
+.ipnocrazia-subtitle { font-family: var(--display); font-size: clamp(1.2rem, 2.5vw, 1.75rem); font-style: normal; color: var(--nebbia); margin-bottom: 4rem; }
+.ipnocrazia-desc { font-size: 1.15rem; line-height: 2; color: var(--grafite); margin-bottom: 4rem; max-width: 700px; margin-left: auto; margin-right: auto; }
+.ipnocrazia-cta { display: inline-flex; align-items: center; gap: 1rem; padding: 1.5rem 3rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--inchiostro); background: transparent; border: 1px solid var(--linea); position: relative; overflow: hidden; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.ipnocrazia-cta::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--segnale); transform: translateX(-100%); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); z-index: -1; }
+.ipnocrazia-cta:hover::before { transform: translateX(0); }
+.ipnocrazia-cta:hover { border-color: var(--segnale); }
+.ipnocrazia-cta svg { transition: transform 0.4s ease; }
+.ipnocrazia-cta:hover svg { transform: translateX(5px); }
+.ipnocrazia-press { margin-top: 5rem; padding-top: 3rem; border-top: 1px solid var(--linea); }
+.ipnocrazia-press-label { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--nebbia); margin-bottom: 1.5rem; }
+.ipnocrazia-press-logos { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; font-family: var(--display); font-size: 1.1rem; font-style: normal; color: var(--nebbia); }
+.libro-categoria { margin-bottom: 3rem; }
+.libro-categoria:last-child { margin-bottom: 0; }
+.categoria-title { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+.categoria-title::after { content: ''; flex: 1; height: 1px; background: var(--grigio-chiaro); }
+.libro { display: grid; grid-template-columns: 60px 1fr auto; gap: 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid var(--linea); align-items: baseline; }
+.libro:last-child { border-bottom: none; }
+.libro-anno { font-family: var(--display); font-size: 1rem; font-style: normal; color: var(--segnale); }
+.libro-info { display: flex; flex-direction: column; gap: 0.25rem; }
+.libro-titolo { font-family: var(--display); font-size: 1.25rem; font-weight: 400; }
+.libro-sottotitolo { font-size: 0.9rem; color: var(--grafite); }
+.libro-editore { font-size: 0.85rem; color: var(--grafite); text-align: right; }
+.libro-nota { display: inline-block; margin-top: 0.5rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--segnale); padding: 0.25rem 0.5rem; border: 1px solid var(--segnale); }
+.traduzioni-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
+.traduzione-item { padding: 1.5rem; border: 1px solid var(--linea); transition: border-color 0.3s ease; }
+.traduzione-item:hover { border-color: var(--segnale); }
+.traduzione-titolo { font-family: var(--display); font-size: 1.1rem; margin-bottom: 0.75rem; }
+.traduzione-lingue { font-size: 0.85rem; color: var(--grafite); line-height: 1.6; }
+.podcast-grid { display: grid; gap: 1.5rem; }
+.podcast-item { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; padding: 2rem; border: 1px solid var(--linea); transition: border-color 0.3s ease; }
+.podcast-item:hover { border-color: var(--segnale); }
+.podcast-title { font-family: var(--display); font-size: 1.5rem; font-weight: 400; }
+.podcast-meta { font-size: 0.85rem; color: var(--segnale); margin-top: 0.5rem; }
+.podcast-desc { font-size: 0.95rem; line-height: 1.8; color: var(--grafite); }
+.attivita-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; }
+.attivita-item h4 { font-family: var(--display); font-size: 1.25rem; font-weight: 400; margin-bottom: 1rem; }
+.attivita-item p { font-size: 0.95rem; line-height: 1.8; color: var(--grafite); }
+@media (max-width: 900px) {
+.bio-hero { grid-template-columns: 1fr; gap: 3rem; }
+.bio-photo { order: -1; max-width: 400px; margin: 0 auto; }
+.attivita-grid { grid-template-columns: 1fr; }
+.podcast-item { grid-template-columns: 1fr; gap: 1rem; }
+.libro { grid-template-columns: 1fr; gap: 0.5rem; }
+.libro-anno { font-size: 0.85rem; }
+.libro-editore { text-align: left; }
+.ipnocrazia-label::before, .ipnocrazia-label::after { display: none; }
+}
+@media (max-width: 600px) {
+.bio-hero, .bio-content { padding-left: 1.5rem; padding-right: 1.5rem; }
+.ipnocrazia-content { padding: 4rem 1.5rem; }
+}
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+*::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+.reveal { opacity: 1 !important; transform: none !important; }
+}
 </style>
-    <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+    <noscript><style>
+.reveal { opacity: 1 !important; transform: none !important; }
+</style></noscript>
 
     <script type="application/ld+json">
     {
@@ -1025,42 +146,20 @@
       "sameAs": ["https://www.tlon.it/andrea-colamedici/en.html"]
     }
     </script>
+<link rel="stylesheet" href="/assets/css/casa.css">
 </head>
 <body>
 <a class="skip-link" href="#contenuto">Vai al contenuto</a>
 
-    <header>
-        <a href="../" class="logo"><img src="../assets/images/tlon-logo.png" alt="Tlon"></a>
-        <nav>
-            <a href="../il-progetto.html">Il Progetto</a>
-            <a href="../andrea-colamedici/">Colamedici</a>
-            <a href="../maura-gancitano/">Gancitano</a>
-            <a href="../edizioni.html">Edizioni</a>
-            <a href="../formazione.html">Formazione</a>
-            <a href="../eventi-festival.html">Eventi</a>
-            <a href="../contatti/">Contatti</a>
-        </nav>
-        <div class="lang-switch">
-            <a href="./index.html" class="active">IT</a>
-            <a href="./en.html">EN</a>
-        </div>
-        <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Apri il menu" aria-expanded="false" aria-controls="mobileMenu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </header>
+    <header class="casa-testa">
+<a href="../" class="logo"><img src="../assets/images/tlon-logo.png" alt="Tlon" width="112" height="28"></a>
+<nav><a href="../il-progetto.html">Il Progetto</a><a href="../andrea-colamedici/" aria-current="page">Colamedici</a><a href="../maura-gancitano/">Gancitano</a><a href="../edizioni.html">Edizioni</a><a href="../formazione.html">Formazione</a><a href="../eventi-festival.html">Eventi</a><a href="../contatti/">Contatti</a></nav>
+<div class="lang-switch"><a href="./index.html" class="active">IT</a><a href="./en.html">EN</a></div>
+<a class="nav-shop" href="https://shop.tlon.it/">Shop</a>
+<div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Apri il menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></div>
+</header>
 
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="../il-progetto.html">Il Progetto</a>
-        <a href="../andrea-colamedici/">Colamedici</a>
-        <a href="../maura-gancitano/">Gancitano</a>
-        <a href="../edizioni.html">Edizioni</a>
-        <a href="../formazione.html">Formazione</a>
-        <a href="../eventi-festival.html">Eventi</a>
-        <a href="../contatti/">Contatti</a>
-        <div class="mobile-menu-lang"><a href="./index.html" class="active">IT</a><a href="./en.html">EN</a></div>
-    </div>
+    <div class="mobile-menu" id="mobileMenu"><a href="../il-progetto.html">Il Progetto</a><a href="../andrea-colamedici/" aria-current="page">Colamedici</a><a href="../maura-gancitano/">Gancitano</a><a href="../edizioni.html">Edizioni</a><a href="../formazione.html">Formazione</a><a href="../eventi-festival.html">Eventi</a><a href="../contatti/">Contatti</a><a class="nav-shop" href="https://shop.tlon.it/">Shop</a><div class="mobile-menu-lang"><a href="./index.html" class="active">IT</a><a href="./en.html">EN</a></div></div>
 
     <main id="contenuto">
         <!-- HERO -->
@@ -1405,17 +504,16 @@
         </div>
     </section>
 
-    <footer>
-        <div class="footer-nav">
-            <a href="../" class="footer-back">Torna alla home</a>
-            <div class="footer-links">
-                <a href="../ilpod.html">IlPod</a>
-                <a href="../ipnocrazia.html">Ipnocrazia</a>
-                <a href="../esplora.html">Mappa del sito</a>
-                <a href="../privacy.html">Privacy</a>
-            </div>
-        </div>
-    </footer>
+    <footer class="casa-piede">
+<div class="footer-grid">
+<div><div class="footer-brand">TLON</div><p class="footer-tagline">Un pianeta immaginario. Che esiste.</p></div>
+<div class="footer-links"><div class="footer-col"><h3>Progetto</h3><a href="../il-progetto.html">Chi siamo</a><a href="../librerie.html">Librerie</a><a href="../contatti/">Contatti</a><a href="../privacy.html">Privacy</a></div><div class="footer-col"><h3>Pensare</h3><a href="../eventi-festival.html">Eventi</a><a href="../podcast.html">Podcast</a><a href="../enciclopedia/">Enciclopedia</a><a href="https://www.tlonletter.it">Tlonletter</a></div><div class="footer-col"><h3>Leggere</h3><a href="../edizioni.html">Edizioni Tlon</a><a href="https://shop.tlon.it/catalogo/casa-editrice/">Il catalogo</a><a href="https://shop.tlon.it/autori/">Autori</a><a href="https://shop.tlon.it/">Shop</a></div></div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 Tlon Srl | Sede legale: Via Federico Nansen, 14 — 00154 Roma | P.IVA: 13583341006</p>
+<div class="footer-social"><a href="https://www.instagram.com/tlon.it/">Instagram</a><a href="https://www.facebook.com/associazionetlon">Facebook</a><a href="https://www.youtube.com/c/AssociazioneTlon/videos">YouTube</a></div>
+</div>
+</footer>
 
     <script>
         // Scroll reveal

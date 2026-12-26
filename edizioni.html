@@ -29,364 +29,459 @@
     <meta name="twitter:description" content="Casa editrice indipendente dal 2016. In catalogo Anne Carson, Nobel per la letteratura 2026, Gerda Lerner, Élisabeth Badinter, Donna Haraway, Naomi Wolf, Peter Sloterdijk.">
     <meta name="twitter:image" content="https://www.tlon.it/assets/images/og-tlon.png">
     <link rel="stylesheet" href="/assets/fonts/fonts.css">
-    <link rel="stylesheet" href="/tlonletter.css">
     <style>
-        :root {
-            --bianco: #ffffff;
-            --nero: #0a0a0a;
-            --ottanio: #2a6b6b;
-            --ottanio-scuro: #1a4848;
-            --grigio: #6b6b6b;
-            --grigio-chiaro: #e5e5e5;
-            --crema: #f8f6f3;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        /* le dimensioni in HTML servono a evitare il salto del layout: qui
-           si preserva il rapporto d'aspetto quando la larghezza è fluida */
-        img { height: auto; }
-
-        html { font-size: 16px; scroll-behavior: smooth; }
-        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--nero); color: var(--bianco); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-        ::selection { background: var(--ottanio); color: var(--bianco); }
-        a { color: inherit; text-decoration: none; }
-
-        .cursor { width: 20px; height: 20px; border: 2px solid var(--ottanio); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, background 0.2s ease; mix-blend-mode: difference; }
-        .cursor.hover { width: 60px; height: 60px; background: var(--bianco); border-color: var(--bianco); }
-
-        header { position: fixed; top: 0; left: 0; right: 0; z-index: 1002; padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; mix-blend-mode: difference; }
-        header.menu-open { background: var(--nero); mix-blend-mode: normal; }
-        header.menu-open .logo img { filter: invert(1); }
-        .logo img { height: 24px; filter: invert(1); }
-        nav { flex-wrap: nowrap; display: flex; gap: clamp(0.9rem, 1.9vw, 2.6rem); }
-        nav a { white-space: nowrap; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.5; transition: opacity 0.3s ease; }
-        nav a:hover { opacity: 1; }
-
-        .lang-switch { display: flex; gap: 0.75rem; align-items: center; margin-left: 2rem; padding-left: 2rem; border-left: 1px solid rgba(255,255,255,0.3); }
-        .lang-switch a { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.5; transition: opacity 0.3s ease; }
-        .lang-switch a:hover { opacity: 1; }
-        .lang-switch a.active { opacity: 1; }
-
-        .hamburger { display: none; flex-direction: column; justify-content: center; align-items: center; width: 32px; height: 32px; cursor: pointer; position: relative; z-index: 1003; }
-        .hamburger span { display: block; width: 24px; height: 2px; background: var(--bianco); margin: 3px 0; transition: all 0.3s ease; }
-        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-        .hamburger.active span:nth-child(2) { opacity: 0; }
-        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -6px); }
-        .hamburger.active span { background: var(--bianco); mix-blend-mode: normal; }
-
-        .mobile-menu { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: var(--nero); z-index: 1000; flex-direction: column; justify-content: center; align-items: center; gap: 2rem; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
-        .mobile-menu.active { opacity: 1; pointer-events: auto; }
-        .mobile-menu a { font-family: 'Instrument Serif', serif; font-size: 2rem; font-style: italic; color: var(--bianco); opacity: 0; transform: translateY(20px); transition: all 0.4s ease, color 0.3s ease; }
-        .mobile-menu-lang {
-            display: flex;
-            gap: 2.5rem;
-            margin-top: 1.5rem;
-        }
-        .mobile-menu-lang a {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.8rem;
-            font-style: normal;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-        }
-        .mobile-menu.active a { opacity: 1; transform: translateY(0); }
-        .mobile-menu.active a:nth-child(1) { transition-delay: 0.1s; }
-        .mobile-menu.active a:nth-child(2) { transition-delay: 0.15s; }
-        .mobile-menu.active a:nth-child(3) { transition-delay: 0.2s; }
-        .mobile-menu.active a:nth-child(4) { transition-delay: 0.25s; }
-        .mobile-menu.active a:nth-child(5) { transition-delay: 0.3s; }
-        .mobile-menu.active a:nth-child(6) { transition-delay: 0.35s; }
-        .mobile-menu.active a:nth-child(7) { transition-delay: 0.4s; }
-        .mobile-menu.active a:nth-child(8) { transition-delay: 0.45s; }
-        .mobile-menu a:hover { color: var(--ottanio); }
-
-        .hero { min-height: 100vh; display: flex; align-items: center; padding: 10rem 3rem 8rem; background: var(--nero); position: relative; }
-        .hero-content { max-width: 1400px; margin: 0 auto; }
-        .hero-label { font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 4rem; opacity: 0; transform: translateX(-20px); animation: fadeInLeft 0.8s ease forwards; animation-delay: 0.2s; }
-        @keyframes fadeInLeft { to { opacity: 1; transform: translateX(0); } }
-        .hero-text { font-family: 'Instrument Serif', serif; font-size: clamp(2rem, 4.5vw, 3.8rem); line-height: 1.35; color: var(--bianco); }
-        .hero-text em { font-style: italic; color: var(--ottanio); }
-        .hero-text .highlight { color: var(--ottanio); }
-        .hero-text .word { display: inline-block; opacity: 0; transform: translateY(50px); animation: wordReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes wordReveal { to { opacity: 1; transform: translateY(0); } }
-
-        .marquee-section { padding: 5rem 0; background: var(--nero); border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); overflow: hidden; }
-        .marquee { display: flex; animation: scroll-left 60s linear infinite; }
-        .marquee:hover { animation-play-state: paused; }
-        @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-        .marquee-item { flex-shrink: 0; padding: 0 3rem; font-family: 'Instrument Serif', serif; font-size: clamp(1.8rem, 4vw, 3rem); font-style: italic; color: rgba(255,255,255,0.12); white-space: nowrap; transition: color 0.4s ease; cursor: default; }
-        .marquee-item:hover { color: var(--ottanio); }
-        .marquee-dot { flex-shrink: 0; width: 8px; height: 8px; background: var(--ottanio); border-radius: 50%; margin: auto 1.5rem; opacity: 0.3; }
-
-        .numeri { padding: 10rem 3rem; background: var(--bianco); color: var(--nero); }
-        .numeri-grid { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1200px; margin: 0 auto; }
-        .numero { text-align: center; padding: 3rem; position: relative; }
-        .numero::after { content: ''; position: absolute; right: 0; top: 20%; height: 60%; width: 1px; background: var(--grigio-chiaro); }
-        .numero:last-child::after { display: none; }
-        .numero-value { font-family: 'Instrument Serif', serif; font-size: clamp(4rem, 10vw, 7rem); font-style: italic; line-height: 1; color: var(--nero); opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
-        .numero.visible .numero-value { opacity: 1; transform: translateY(0); }
-        .numero-label { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grigio); margin-top: 1rem; }
-
-        .about-edizioni { position: relative; background: var(--bianco); overflow: hidden; }
-        .about-hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 8rem 3rem; position: relative; background: linear-gradient(180deg, var(--bianco) 0%, var(--crema) 100%); }
-        .about-hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--ottanio), transparent); }
-        .about-hero-content { max-width: 900px; text-align: center; }
-        .about-hero-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.4em; text-transform: uppercase; color: var(--ottanio); margin-bottom: 3rem; opacity: 0; transform: translateY(20px); transition: all 0.8s ease; }
-        .about-hero-label.visible { opacity: 1; transform: translateY(0); }
-        .about-hero-title { font-family: 'Instrument Serif', serif; font-size: clamp(4rem, 12vw, 10rem); font-weight: 400; line-height: 0.9; color: var(--nero); margin-bottom: 4rem; opacity: 0; transform: translateY(60px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
-        .about-hero-title.visible { opacity: 1; transform: translateY(0); }
-        .about-hero-title em { font-style: italic; color: var(--ottanio); display: block; }
-        .about-hero-text { font-size: 1.25rem; line-height: 2.2; color: var(--grigio); max-width: 750px; margin: 0 auto; opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s; }
-        .about-hero-text.visible { opacity: 1; transform: translateY(0); }
-
-        .linea-editoriale { padding: 12rem 3rem; background: var(--nero); color: var(--bianco); position: relative; overflow: hidden; }
-        .linea-editoriale::before { content: 'FILOSOFIA'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: 'Instrument Serif', serif; font-size: clamp(8rem, 25vw, 20rem); font-style: italic; color: rgba(255,255,255,0.02); white-space: nowrap; pointer-events: none; }
-        .linea-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.5fr; gap: 8rem; align-items: center; position: relative; z-index: 1; }
-        .linea-title-wrapper { position: sticky; top: 30vh; }
-        .linea-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.4em; text-transform: uppercase; color: var(--ottanio); margin-bottom: 2rem; opacity: 0; transform: translateX(-30px); transition: all 0.8s ease; }
-        .linea-label.visible { opacity: 1; transform: translateX(0); }
-        .linea-title { font-family: 'Instrument Serif', serif; font-size: clamp(3rem, 7vw, 5rem); font-weight: 400; line-height: 1.1; opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
-        .linea-title.visible { opacity: 1; transform: translateY(0); }
-        .linea-title em { font-style: italic; color: var(--ottanio); }
-        .linea-text { font-size: 1.15rem; line-height: 2.2; color: rgba(255,255,255,0.7); opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
-        .linea-text.visible { opacity: 1; transform: translateY(0); }
-
-        .collane-section { padding: 10rem 0; background: var(--crema); position: relative; }
-        .collane-header { text-align: center; padding: 0 3rem 8rem; }
-        .collane-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.4em; text-transform: uppercase; color: var(--ottanio); margin-bottom: 2rem; }
-        .collane-title { font-family: 'Instrument Serif', serif; font-size: clamp(3rem, 8vw, 6rem); font-weight: 400; color: var(--nero); }
-        .collane-title em { font-style: italic; color: var(--ottanio); }
-        .collane-grid { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 1400px; margin: 0 auto; }
-        .collana-item { padding: 4rem; border: 1px solid transparent; border-top-color: var(--grigio-chiaro); position: relative; overflow: hidden; transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); cursor: default; }
-        .collana-item:nth-child(odd) { border-right-color: var(--grigio-chiaro); }
-        .collana-item::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, var(--ottanio) 0%, var(--ottanio-scuro) 100%); opacity: 0; transition: opacity 0.6s ease; z-index: 0; }
-        .collana-item:hover::before { opacity: 1; }
-        .collana-item:hover { transform: scale(1.02); z-index: 2; box-shadow: 0 30px 60px rgba(0,0,0,0.15); }
-        .collana-item:hover .collana-nome, .collana-item:hover .collana-desc { color: var(--bianco); }
-        .collana-item:hover .collana-numero { color: rgba(255,255,255,0.2); }
-        .collana-content { position: relative; z-index: 1; }
-        .collana-numero { font-family: 'Instrument Serif', serif; font-size: 6rem; font-style: italic; line-height: 1; color: var(--grigio-chiaro); position: absolute; top: -1rem; right: 2rem; transition: color 0.6s ease; }
-        .collana-nome { font-family: 'Instrument Serif', serif; font-size: 2rem; font-style: italic; color: var(--nero); margin-bottom: 1.5rem; transition: color 0.6s ease; }
-        .collana-desc { font-size: 0.95rem; line-height: 1.9; color: var(--grigio); transition: color 0.6s ease; }
-
-        .libri { padding: 12rem 0; background: var(--nero); }
-        .libri-header { max-width: 1400px; margin: 0 auto 5rem; padding: 0 3rem; }
-        .libri-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.4em; text-transform: uppercase; color: var(--ottanio); margin-bottom: 2rem; }
-        .libri-header h2 { font-family: 'Instrument Serif', serif; font-size: clamp(3rem, 6vw, 5rem); font-weight: 400; margin-bottom: 1.5rem; }
-        .libri-header h2 em { font-style: italic; color: var(--ottanio); }
-        .libri-header p { font-size: 1.1rem; color: rgba(255,255,255,0.5); max-width: 600px; line-height: 1.8; }
-        .libri-scroll { display: flex; gap: 2.5rem; padding: 2rem 3rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-        .libri-scroll::-webkit-scrollbar { display: none; }
-        .libro-card { flex-shrink: 0; width: 280px; scroll-snap-align: start; transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
-        .libro-card:hover { transform: translateY(-15px); }
-        .libro-cover { width: 100%; aspect-ratio: 2/3; overflow: hidden; margin-bottom: 1.5rem; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,0.4); transition: box-shadow 0.6s ease; }
-        .libro-card:hover .libro-cover { box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
-        .libro-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
-        .libro-card:hover .libro-cover img { transform: scale(1.05); }
-        .libro-info { text-align: center; }
-        .libro-title { font-family: 'Instrument Serif', serif; font-size: 1.3rem; font-style: italic; line-height: 1.3; margin-bottom: 0.5rem; color: var(--bianco); }
-        .libro-author { font-size: 0.85rem; color: rgba(255,255,255,0.5); letter-spacing: 0.05em; }
-
-        .catalogo-link { padding: 8rem 3rem; background: var(--bianco); text-align: center; }
-        .catalogo-link-content { max-width: 700px; margin: 0 auto; }
-        .catalogo-link-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.4em; text-transform: uppercase; color: var(--ottanio); margin-bottom: 2rem; }
-        .catalogo-link-text { font-family: 'Instrument Serif', serif; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.6; color: var(--nero); margin-bottom: 3rem; }
-        .catalogo-link-btn { display: inline-block; padding: 1.4rem 3.5rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; background: var(--ottanio); color: var(--bianco); border: 1px solid var(--ottanio); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); position: relative; overflow: hidden; }
-        .catalogo-link-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--nero); transition: left 0.5s cubic-bezier(0.16, 1, 0.3, 1); z-index: -1; }
-        .catalogo-link-btn:hover::before { left: 0; }
-        .catalogo-link-btn:hover { border-color: var(--nero); }
-
-        .team { padding: 10rem 3rem; background: var(--crema); color: var(--nero); }
-        .team-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 6rem; }
-        .team-intro h2 { font-family: 'Instrument Serif', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; margin-bottom: 1.5rem; }
-        .team-intro h2 em { font-style: italic; color: var(--ottanio); }
-        .team-intro p { font-size: 1rem; line-height: 1.9; color: var(--grigio); }
-        .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--grigio-chiaro); }
-        .team-member { padding: 2rem; background: var(--crema); transition: background 0.4s ease; }
-        .team-member:hover { background: var(--bianco); }
-        .team-member:last-child:nth-child(odd) { grid-column: 1 / -1; }
-        .team-name { font-family: 'Instrument Serif', serif; font-size: 1.3rem; margin-bottom: 0.4rem; color: var(--nero); }
-        .team-role { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ottanio); }
-
-        .cta { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 6rem 3rem; background: var(--nero); position: relative; overflow: hidden; }
-        .cta-bg { position: absolute; width: 100%; height: 100%; }
-        .cta-glow { position: absolute; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(42, 107, 107, 0.25) 0%, transparent 60%); animation: float 12s ease-in-out infinite; }
-        .cta-glow:nth-child(1) { top: -300px; left: -200px; }
-        .cta-glow:nth-child(2) { bottom: -300px; right: -200px; animation-delay: -6s; }
-        @keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(50px, -50px) scale(1.15); } }
-        .cta-content { position: relative; z-index: 1; text-align: center; }
-        .cta-title { font-family: 'Instrument Serif', serif; font-size: clamp(4rem, 12vw, 9rem); font-weight: 400; line-height: 0.9; margin-bottom: 2rem; }
-        .cta-title em { font-style: italic; color: var(--ottanio); }
-        .cta-sub { font-size: 1.1rem; color: rgba(255,255,255,0.5); max-width: 600px; margin: 0 auto 4rem; line-height: 1.8; }
-        .cta-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
-        .cta-btn { padding: 1.4rem 3.5rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.2); color: var(--bianco); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); position: relative; overflow: hidden; }
-        .cta-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--ottanio); transition: left 0.5s cubic-bezier(0.16, 1, 0.3, 1); z-index: -1; }
-        .cta-btn:hover::before { left: 0; }
-        .cta-btn:hover { border-color: var(--ottanio); }
-        .cta-btn.primary { background: var(--ottanio); border-color: var(--ottanio); }
-        .cta-btn.primary::before { background: var(--bianco); }
-        .cta-btn.primary:hover { color: var(--nero); }
-        .cta-contact { margin-top: 5rem; padding-top: 3rem; border-top: 1px solid rgba(255,255,255,0.08); }
-        .cta-contact-label { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 1.5rem; }
-        .cta-contact-links { display: flex; gap: 3rem; justify-content: center; }
-        .cta-contact-link { font-family: 'Instrument Serif', serif; font-size: 1.3rem; font-style: italic; color: var(--ottanio); transition: color 0.3s ease; }
-        .cta-contact-link:hover { color: var(--bianco); }
-
-        footer { padding: 2rem 3rem; background: var(--nero); border-top: 1px solid rgba(255,255,255,0.05); }
-        .footer-content { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-        .footer-back { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.3); transition: color 0.3s ease; }
-        .footer-back:hover { color: var(--bianco); }
-        .footer-links { display: flex; gap: 2rem; }
-        .footer-links a { font-size: 0.75rem; color: rgba(255,255,255,0.3); transition: color 0.3s ease; }
-        .footer-links a:hover { color: var(--bianco); }
-
-        @media (max-width: 1000px) {
-            .numeri-grid { grid-template-columns: repeat(2, 1fr); }
-            .numero:nth-child(2)::after { display: none; }
-            .linea-container { grid-template-columns: 1fr; gap: 4rem; }
-            .linea-title-wrapper { position: relative; top: 0; }
-            .collane-grid { grid-template-columns: 1fr; }
-            .collana-item { border-right-color: transparent !important; }
-            .team-container { grid-template-columns: 1fr; gap: 3rem; }
-            .team-grid { grid-template-columns: 1fr; }
-        }
-
-        @media (max-width: 900px) {
-            nav { flex-wrap: nowrap; display: none; }
-            .hamburger { display: flex; }
-            .mobile-menu { display: flex; }
-            .lang-switch { display: none; }
-        }
-
-        @media (max-width: 768px) {
-            header { padding: 1.5rem; }
-            .cursor { display: none; }
-            .hero { padding: 8rem 1.5rem 5rem; }
-            .hero-label { margin-bottom: 2rem; }
-            .numeri-grid { grid-template-columns: 1fr; }
-            .numero::after { display: none; }
-            .about-hero { padding: 6rem 1.5rem; min-height: auto; }
-            .linea-editoriale { padding: 6rem 1.5rem; }
-            .collane-section { padding: 6rem 0; }
-            .collane-header { padding: 0 1.5rem 4rem; }
-            .collana-item { padding: 3rem 1.5rem; }
-            .collana-numero { font-size: 4rem; right: 1rem; }
-            .libro-card { width: 220px; }
-            .libri-header { padding: 0 1.5rem; }
-            .catalogo-link { padding: 5rem 1.5rem; }
-        }
-    
-        /* Rispetta la preferenza di sistema per il movimento ridotto:
-           orbite, particelle, parallasse e reveal diventano istantanei. */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.001ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.001ms !important;
-                scroll-behavior: auto !important;
-            }
-            .reveal { opacity: 1 !important; transform: none !important; }
-        }
-
-        .skip-link {
-            position: absolute; left: -9999px; top: 0; z-index: 3000;
-            background: #0a0a0a; color: #ffffff; padding: 0.75rem 1.25rem;
-            font-size: 0.85rem; letter-spacing: 0.05em;
-        }
-        .skip-link:focus { left: 0; }
-        :focus-visible { outline: 2px solid #2a6b6b; outline-offset: 3px; }
-
-        .mancavano { padding: 10rem 3rem; background: var(--bianco); color: var(--nero); }
-        .mancavano-inner { max-width: 1100px; margin: 0 auto; }
-        .mancavano h2 { font-family: 'Instrument Serif', serif; font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 400; line-height: 1.05; margin-bottom: 4rem; }
-        .mancavano h2 em { font-style: italic; color: var(--ottanio); }
-        .mancavano ol { list-style: none; }
-        .mancavano li { display: grid; grid-template-columns: 6rem 1fr; gap: 2rem; padding: 2rem 0; border-top: 1px solid var(--grigio-chiaro); }
-        .mancavano-anno { font-size: 0.95rem; color: var(--ottanio); padding-top: 0.5rem; }
-        .mancavano h3 { font-family: 'Instrument Serif', serif; font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 400; line-height: 1.25; }
-        .mancavano li p { font-size: 1rem; line-height: 1.7; color: var(--grigio); margin-top: 0.5rem; }
-        @media (max-width: 768px) {
-            .mancavano { padding: 5rem 1.5rem; }
-            .mancavano li { grid-template-columns: 1fr; gap: 0.25rem; }
-        }
+@keyframes fadeInLeft {to { opacity: 1; transform: translateX(0); }}
+@keyframes wordReveal {to { opacity: 1; transform: translateY(0); }}
+@keyframes scroll-left {0% { transform: translateX(0); } 100% { transform: translateX(-50%); }}
+.numeri { padding: 10rem 3rem; background: var(--foglio); color: var(--inchiostro); }
+.numeri-grid { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1200px; margin: 0 auto; }
+.numero { text-align: center; padding: 3rem; position: relative; }
+.numero::after { content: ''; position: absolute; right: 0; top: 20%; height: 60%; width: 1px; background: var(--grigio-chiaro); }
+.numero:last-child::after { display: none; }
+.numero-value { font-family: var(--display); font-size: clamp(4rem, 10vw, 7rem); font-style: normal; line-height: 1; color: var(--inchiostro); opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+.numero.visible .numero-value { opacity: 1; transform: translateY(0); }
+.numero-label { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--grafite); margin-top: 1rem; }
+.about-edizioni { position: relative; background: var(--foglio); overflow: hidden; }
+.about-hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 8rem 3rem; position: relative; background: none; }
+.about-hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--segnale); }
+.about-hero-content { max-width: 900px; text-align: center; }
+.about-hero-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 3rem; opacity: 0; transform: translateY(20px); transition: all 0.8s ease; }
+.about-hero-label.visible { opacity: 1; transform: translateY(0); }
+.about-hero-title { font-family: var(--display); font-size: clamp(4rem, 12vw, 10rem); font-weight: 400; line-height: 0.9; color: var(--inchiostro); margin-bottom: 4rem; opacity: 0; transform: translateY(60px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+.about-hero-title.visible { opacity: 1; transform: translateY(0); }
+.about-hero-title em { font-style: normal; color: var(--segnale); display: block; }
+.about-hero-text { font-size: 1.25rem; line-height: 2.2; color: var(--grafite); max-width: 750px; margin: 0 auto; opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s; }
+.about-hero-text.visible { opacity: 1; transform: translateY(0); }
+.linea-editoriale { padding: 12rem 3rem; background: var(--fondo); color: var(--inchiostro); position: relative; overflow: hidden; }
+.linea-editoriale::before { display: none; }
+.linea-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.5fr; gap: 8rem; align-items: center; position: relative; z-index: 1; }
+.linea-title-wrapper { position: sticky; top: 30vh; }
+.linea-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 2rem; opacity: 0; transform: translateX(-30px); transition: all 0.8s ease; }
+.linea-label.visible { opacity: 1; transform: translateX(0); }
+.linea-title { font-family: var(--display); font-size: clamp(3rem, 7vw, 5rem); font-weight: 400; line-height: 1.1; opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+.linea-title.visible { opacity: 1; transform: translateY(0); }
+.linea-title em { font-style: normal; color: var(--segnale); }
+.linea-text { font-size: 1.15rem; line-height: 2.2; color: var(--grafite); opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+.linea-text.visible { opacity: 1; transform: translateY(0); }
+.collane-section { padding: 10rem 0; background: var(--fondo); position: relative; }
+.collane-header { text-align: center; padding: 0 3rem 8rem; }
+.collane-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 2rem; }
+.collane-title { font-family: var(--display); font-size: clamp(3rem, 8vw, 6rem); font-weight: 400; color: var(--inchiostro); }
+.collane-title em { font-style: normal; color: var(--segnale); }
+.collane-grid { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 1400px; margin: 0 auto; }
+.collana-item { padding: 4rem; border: 1px solid transparent; border-top-color: var(--linea); position: relative; overflow: hidden; transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); cursor: default; }
+.collana-item:nth-child(odd) { border-right-color: var(--linea); }
+.collana-item::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: none; opacity: 0; transition: opacity 0.6s ease; z-index: 0; }
+.collana-item:hover::before { opacity: 1; }
+.collana-item:hover { transform: scale(1.02); z-index: 2; }
+.collana-item:hover .collana-nome, .collana-item:hover .collana-desc { color: var(--inchiostro); }
+.collana-item:hover .collana-numero { color: var(--linea); }
+.collana-content { position: relative; z-index: 1; }
+.collana-numero { font-family: var(--display); font-size: 6rem; font-style: normal; line-height: 1; color: var(--linea); position: absolute; top: -1rem; right: 2rem; transition: color 0.6s ease; }
+.collana-nome { font-family: var(--display); font-size: 2rem; font-style: normal; color: var(--inchiostro); margin-bottom: 1.5rem; transition: color 0.6s ease; }
+.collana-desc { font-size: 0.95rem; line-height: 1.9; color: var(--grafite); transition: color 0.6s ease; }
+.libri { padding: 12rem 0; background: var(--fondo); }
+.libri-header { max-width: 1400px; margin: 0 auto 5rem; padding: 0 3rem; }
+.libri-header h2 { font-family: var(--display); font-size: clamp(3rem, 6vw, 5rem); font-weight: 400; margin-bottom: 1.5rem; }
+.libri-header h2 em { font-style: normal; color: var(--segnale); }
+.libri-header p { font-size: 1.1rem; color: var(--grafite); max-width: 600px; line-height: 1.8; }
+.libri-scroll { display: flex; gap: 2.5rem; padding: 2rem 3rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.libri-scroll::-webkit-scrollbar { display: none; }
+.libro-card { flex-shrink: 0; width: 280px; scroll-snap-align: start; transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.libro-card:hover { transform: translateY(-15px); }
+.libro-cover { width: 100%; aspect-ratio: 2/3; overflow: hidden; margin-bottom: 1.5rem; position: relative; transition: box-shadow 0.6s ease; }
+.libro-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.libro-card:hover .libro-cover img { transform: scale(1.05); }
+.libro-info { text-align: center; }
+.libro-title { font-family: var(--display); font-size: 1.3rem; font-style: normal; line-height: 1.3; margin-bottom: 0.5rem; color: var(--inchiostro); }
+.libro-author { font-size: 0.85rem; color: var(--grafite); letter-spacing: 0.05em; }
+.catalogo-link { padding: 8rem 3rem; background: var(--foglio); text-align: center; }
+.catalogo-link-content { max-width: 700px; margin: 0 auto; }
+.catalogo-link-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 2rem; }
+.catalogo-link-text { font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.6; color: var(--inchiostro); margin-bottom: 3rem; }
+.catalogo-link-btn { display: inline-block; padding: 1.4rem 3.5rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; background: var(--segnale); color: var(--fondo); border: 1px solid var(--segnale); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); position: relative; overflow: hidden; }
+.catalogo-link-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--nero); transition: left 0.5s cubic-bezier(0.16, 1, 0.3, 1); z-index: -1; }
+.catalogo-link-btn:hover::before { left: 0; }
+.catalogo-link-btn:hover { border-color: var(--inchiostro); }
+.team { padding: 10rem 3rem; background: var(--fondo); color: var(--inchiostro); }
+.team-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 6rem; }
+.team-intro h2 { font-family: var(--display); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; margin-bottom: 1.5rem; }
+.team-intro h2 em { font-style: normal; color: var(--segnale); }
+.team-intro p { font-size: 1rem; line-height: 1.9; color: var(--grafite); }
+.team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--grigio-chiaro); }
+.team-member { padding: 2rem; background: var(--fondo); transition: background 0.4s ease; }
+.team-member:hover { background: var(--foglio); }
+.team-member:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.team-name { font-family: var(--display); font-size: 1.3rem; margin-bottom: 0.4rem; color: var(--inchiostro); }
+.team-role { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); }
+.cta { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 6rem 3rem; background: var(--fondo); position: relative; overflow: hidden; }
+.cta-bg { position: absolute; width: 100%; height: 100%; }
+.cta-glow { position: absolute; width: 800px; height: 800px; border-radius: 50%; background: none; animation: float 12s ease-in-out infinite; }
+.cta-glow:nth-child(1) { top: -300px; left: -200px; }
+.cta-glow:nth-child(2) { bottom: -300px; right: -200px; animation-delay: -6s; }
+@keyframes float {0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(50px, -50px) scale(1.15); }}
+.cta-content { position: relative; z-index: 1; text-align: center; }
+.cta-title { font-family: var(--display); font-size: clamp(4rem, 12vw, 9rem); font-weight: 400; line-height: 0.9; margin-bottom: 2rem; }
+.cta-title em { font-style: normal; color: var(--segnale); }
+.cta-sub { font-size: 1.1rem; color: var(--grafite); max-width: 600px; margin: 0 auto 4rem; line-height: 1.8; }
+.cta-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+.cta-btn { padding: 1.4rem 3.5rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--linea); color: var(--inchiostro); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); position: relative; overflow: hidden; }
+.cta-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--segnale); transition: left 0.5s cubic-bezier(0.16, 1, 0.3, 1); z-index: -1; }
+.cta-btn:hover::before { left: 0; }
+.cta-btn:hover { border-color: var(--segnale); }
+.cta-btn.primary { background: var(--segnale); border-color: var(--segnale); }
+.cta-btn.primary::before { background: var(--foglio); }
+.cta-btn.primary:hover { color: var(--inchiostro); }
+.cta-contact { margin-top: 5rem; padding-top: 3rem; border-top: 1px solid var(--linea); }
+.cta-contact-label { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--nebbia); margin-bottom: 1.5rem; }
+.cta-contact-links { display: flex; gap: 3rem; justify-content: center; }
+.cta-contact-link { font-family: var(--display); font-size: 1.3rem; font-style: normal; color: var(--segnale); transition: color 0.3s ease; }
+.cta-contact-link:hover { color: var(--inchiostro); }
+@media (max-width: 1000px) {
+.numeri-grid { grid-template-columns: repeat(2, 1fr); }
+.numero:nth-child(2)::after { display: none; }
+.linea-container { grid-template-columns: 1fr; gap: 4rem; }
+.linea-title-wrapper { position: relative; top: 0; }
+.collane-grid { grid-template-columns: 1fr; }
+.collana-item { border-right-color: transparent !important; }
+.team-container { grid-template-columns: 1fr; gap: 3rem; }
+.team-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+.numeri-grid { grid-template-columns: 1fr; }
+.numero::after { display: none; }
+.about-hero { padding: 6rem 1.5rem; min-height: auto; }
+.linea-editoriale { padding: 6rem 1.5rem; }
+.collane-section { padding: 6rem 0; }
+.collane-header { padding: 0 1.5rem 4rem; }
+.collana-item { padding: 3rem 1.5rem; }
+.collana-numero { font-size: 4rem; right: 1rem; }
+.libro-card { width: 220px; }
+.libri-header { padding: 0 1.5rem; }
+.catalogo-link { padding: 5rem 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+*::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+.reveal { opacity: 1 !important; transform: none !important; }
+}
+.mancavano { padding: 10rem 3rem; background: var(--foglio); color: var(--inchiostro); }
+.mancavano-inner { max-width: 1100px; margin: 0 auto; }
+.mancavano h2 { font-family: var(--display); font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 400; line-height: 1.05; margin-bottom: 4rem; }
+.mancavano h2 em { font-style: normal; color: var(--segnale); }
+.mancavano ol { list-style: none; }
+.mancavano li { display: grid; grid-template-columns: 6rem 1fr; gap: 2rem; padding: 2rem 0; border-top: 1px solid var(--linea); }
+.mancavano-anno { font-size: 0.95rem; color: var(--segnale); padding-top: 0.5rem; }
+.mancavano h3 { font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 400; line-height: 1.25; }
+.mancavano li p { font-size: 1rem; line-height: 1.7; color: var(--grafite); margin-top: 0.5rem; }
+@media (max-width: 768px) {
+.mancavano { padding: 5rem 1.5rem; }
+.mancavano li { grid-template-columns: 1fr; gap: 0.25rem; }
+}
 </style>
-    <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+    <noscript><style>
+.reveal { opacity: 1 !important; transform: none !important; }
+</style></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "@id": "https://www.tlon.it/edizioni.html", "url": "https://www.tlon.it/edizioni.html", "name": "Edizioni Tlon — Casa editrice di filosofia e immaginazione", "inLanguage": "it", "isPartOf": {"@id": "https://www.tlon.it/#website"}, "publisher": {"@id": "https://www.tlon.it/#organization"}, "about": {"@id": "https://www.tlon.it/#organization"}, "description": "Casa editrice indipendente dal 2016. In catalogo Anne Carson, Nobel per la letteratura 2026, Gerda Lerner, Élisabeth Badinter, Donna Haraway, Naomi Wolf, Peter Sloterdijk.", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Book", "name": "Le figure di Lichtenberg", "author": {"@type": "Person", "name": "Ben Lerner"}, "datePublished": "2017", "inLanguage": "it", "publisher": {"@type": "Organization", "name": "Edizioni Tlon"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Book", "name": "The Albertine Workout", "author": {"@type": "Person", "name": "Anne Carson"}, "datePublished": "2019", "inLanguage": "it", "publisher": {"@type": "Organization", "name": "Edizioni Tlon"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Book", "name": "Il mito della bellezza", "author": {"@type": "Person", "name": "Naomi Wolf"}, "datePublished": "2022", "inLanguage": "it", "publisher": {"@type": "Organization", "name": "Edizioni Tlon"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Book", "name": "Come una foglia", "author": {"@type": "Person", "name": "Donna Haraway"}, "datePublished": "2024", "inLanguage": "it", "publisher": {"@type": "Organization", "name": "Edizioni Tlon"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Book", "name": "L'amore in più", "author": {"@type": "Person", "name": "Élisabeth Badinter"}, "datePublished": "2024", "inLanguage": "it", "publisher": {"@type": "Organization", "name": "Edizioni Tlon"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Book", "name": "La creazione del patriarcato", "author": {"@type": "Person", "name": "Gerda Lerner"}, "datePublished": "2025", "inLanguage": "it", "publisher": {"@type": "Organization", "name": "Edizioni Tlon"}}}]}}</script>
+<link rel="stylesheet" href="/assets/css/casa.css">
+<link rel="stylesheet" href="/assets/css/indice.css">
 </head>
 <body>
 <a class="skip-link" href="#contenuto">Vai al contenuto</a>
 
-<div class="cursor" id="cursor"></div>
-
-<header>
-    <a href="./" class="logo"><img src="./assets/images/tlon-logo.png" alt="Tlon"></a>
-    <nav>
-        <a href="./il-progetto.html">Il Progetto</a>
-        <a href="./andrea-colamedici/">Colamedici</a>
-        <a href="./maura-gancitano/">Gancitano</a>
-        <a href="./edizioni.html">Edizioni</a>
-        <a href="./formazione.html">Formazione</a>
-        <a href="./eventi-festival.html">Eventi</a>
-        <a href="./contatti/">Contatti</a>
-    </nav>
-    <div class="lang-switch">
-        <a href="./edizioni.html" class="active">IT</a>
-        <a href="./edizioni-en.html">EN</a>
-    </div>
-    <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Apri il menu" aria-expanded="false" aria-controls="mobileMenu">
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
+<header class="casa-testa">
+<a href="./" class="logo"><img src="./assets/images/tlon-logo.png" alt="Tlon" width="112" height="28"></a>
+<nav><a href="./il-progetto.html">Il Progetto</a><a href="./andrea-colamedici/">Colamedici</a><a href="./maura-gancitano/">Gancitano</a><a href="./edizioni.html" aria-current="page">Edizioni</a><a href="./formazione.html">Formazione</a><a href="./eventi-festival.html">Eventi</a><a href="./contatti/">Contatti</a></nav>
+<div class="lang-switch"><a href="./edizioni.html" class="active">IT</a><a href="./edizioni-en.html">EN</a></div>
+<a class="nav-shop" href="https://shop.tlon.it/">Shop</a>
+<div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Apri il menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></div>
 </header>
 
-<div class="mobile-menu" id="mobileMenu">
-    <a href="./il-progetto.html">Il Progetto</a>
-    <a href="./andrea-colamedici/">Colamedici</a>
-    <a href="./maura-gancitano/">Gancitano</a>
-    <a href="./edizioni.html">Edizioni</a>
-    <a href="./formazione.html">Formazione</a>
-    <a href="./eventi-festival.html">Eventi</a>
-    <a href="./contatti/">Contatti</a>
-</div>
+<div class="mobile-menu" id="mobileMenu"><a href="./il-progetto.html">Il Progetto</a><a href="./andrea-colamedici/">Colamedici</a><a href="./maura-gancitano/">Gancitano</a><a href="./edizioni.html" aria-current="page">Edizioni</a><a href="./formazione.html">Formazione</a><a href="./eventi-festival.html">Eventi</a><a href="./contatti/">Contatti</a><a class="nav-shop" href="https://shop.tlon.it/">Shop</a><div class="mobile-menu-lang"><a href="./edizioni.html" class="active">IT</a><a href="./edizioni-en.html">EN</a></div></div>
 
 <main id="contenuto">
 
-<section class="hero">
-    <div class="hero-content">
-        <p class="hero-label">Il catalogo</p>
-        <p class="hero-text" id="heroText">Nel 2019 abbiamo pubblicato <em>Anne Carson</em>, Nobel per la letteratura 2026. Abbiamo portato in Italia <em>La creazione del patriarcato</em> di <em>Gerda Lerner</em> e riportato in libreria <em>Élisabeth Badinter</em> e <em>Donna Haraway</em>. Pubblichiamo <em>Peter Sloterdijk</em>, <em>Franco «Bifo» Berardi</em>, <em>Federico Campagna</em>, <em>Laurent De Sutter</em>, <em>Jude Ellison S. Doyle</em>, <em>Darío Sztajnszrajber</em>, <em>Julian Jaynes</em>. La poesia di <em>Ben Lerner</em>, <em>Frank Bidart</em>, <em>Terrance Hayes</em>, <em>Giorgiomaria Cornelio</em>, <em>René Daumal</em>. La narrativa di <em>Tom Robbins</em> e <em>Régis Messac</em>. Il nostro catalogo è un <span class="highlight">serpente editoriale</span> che si muove verso spazi ancora da esplorare.</p>
-        <div class="mobile-menu-lang"><a href="./edizioni.html" class="active">IT</a><a href="./edizioni-en.html">EN</a></div>
-    </div>
+<!-- INDICE: generato da tools/applica-indice.py -->
+<section class="indice" id="indice">
+<div class="indice-testa">
+<h1>Edizioni Tlon</h1>
+<p>Il catalogo come un libro solo, e questo è il suo indice analitico. Scegli una parola: si apre il libro che ci lavora.</p>
+<div class="indice-cerca"><label for="cercaParola">Cerca una parola, un titolo, un nome</label><input id="cercaParola" type="search" autocomplete="off" spellcheck="false"></div>
+</div>
+<div class="indice-corpo">
+<div><ul class="parole" id="parole">
+<li class="oltre"><a id="parola-abuso-di-coscienza" href="https://shop.tlon.it/prodotto/la-chiesa-che-non-ci-vuole-belotti-lazzarini-letizia/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=abuso-di-coscienza" data-l="50">Abuso di coscienza</a></li>
+<li><a id="parola-adolescenti-arcaici" href="https://shop.tlon.it/prodotto/cultura-profetica-messaggi-per-i-mondi-a-venire-federico-campagna/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=adolescenti-arcaici" data-l="73">Adolescenti arcaici</a></li>
+<li class="oltre"><a id="parola-adolescenza-come-soggetto-politico" href="https://shop.tlon.it/prodotto/difendersi-dagli-adulti-l-adolescenza-come-soggetto-politico-michele-arena/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=adolescenza-come-soggetto-politico" data-l="55">Adolescenza come soggetto politico</a></li>
+<li class="oltre"><a id="parola-adultismo" href="https://shop.tlon.it/prodotto/difendersi-dagli-adulti-l-adolescenza-come-soggetto-politico-michele-arena/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=adultismo" data-l="55">Adultismo</a></li>
+<li class="oltre"><a id="parola-altrove" href="https://shop.tlon.it/prodotto/abbiamo-bisogno-di-un-altrove-che-non-ce-lucie-azema/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=altrove" data-l="56">Altrove</a></li>
+<li><a id="parola-amore-in-piu" href="https://shop.tlon.it/prodotto/lamore-in-piu-storia-dellamore-materno-elisabeth-badinter/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=amore-in-piu" data-l="11">Amore in più</a></li>
+<li class="oltre"><a id="parola-andare-in-frantumi" href="https://shop.tlon.it/prodotto/donne-in-viaggio-lucie-azema/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=andare-in-frantumi" data-l="37">Andare in frantumi</a></li>
+<li class="oltre"><a id="parola-anima-digitale" href="https://shop.tlon.it/prodotto/la-fine-della-morte-vita-eterna-nell-era-dell-intelligenza-artificiale-moritz-riesewieck-hans-block/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=anima-digitale" data-l="94">Anima digitale</a></li>
+<li class="oltre"><a id="parola-annientamento-simbolico" href="https://shop.tlon.it/prodotto/eroine-marina-pierri/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=annientamento-simbolico" data-l="34">Annientamento simbolico</a></li>
+<li class="oltre"><a id="parola-antica-europa" href="https://shop.tlon.it/prodotto/dee-i-misteri-del-divino-femminile-joseph-campbell-nuova-edizione/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=antica-europa" data-l="48">Antica Europa</a></li>
+<li class="oltre"><a id="parola-antimeridionalismo" href="https://shop.tlon.it/prodotto/femminismo-terrone-per-un-alleanza-dei-margini-claudia-fauzia-valentina-amenta/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=antimeridionalismo" data-l="44">Antimeridionalismo</a></li>
+<li class="oltre"><a id="parola-antiprassi" href="https://shop.tlon.it/prodotto/how-to-accelerate-tiziano-cancelli/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=antiprassi" data-l="85">Antiprassi</a></li>
+<li><a id="parola-antropotecnica" href="https://shop.tlon.it/prodotto/non-siamo-ancora-stati-salvati-saggi-dopo-heidegger-peter-sloterdijk/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=antropotecnica" data-l="80">Antropotecnica</a></li>
+<li><a id="parola-anvedi" href="https://shop.tlon.it/prodotto/lezioni-di-meraviglia-andrea-colamedici-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=anvedi" data-l="62">Anvedi</a></li>
+<li class="oltre"><a id="parola-apocalisse-in-slow-motion" href="https://shop.tlon.it/prodotto/l-utopia-dei-miliardari-analisi-e-critica-del-lungotermismo-irene-doda/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=apocalisse-in-slow-motion" data-l="105">Apocalisse in slow motion</a></li>
+<li class="oltre"><a id="parola-apprendistato-criminale" href="https://shop.tlon.it/prodotto/sistemi-educativi-e-devianza/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=apprendistato-criminale" data-l="23">Apprendistato criminale</a></li>
+<li class="oltre"><a id="parola-archeologia-del-possibile" href="https://shop.tlon.it/prodotto/fossili-di-rivolta-immaginazione-e-rinascita-giorgiomaria-cornelio/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=archeologia-del-possibile" data-l="12">Archeologia del possibile</a></li>
+<li class="oltre"><a id="parola-arte-dell-agency" href="https://shop.tlon.it/prodotto/playher-rappresentazioni-femminili-nei-videogiochi-giulia-martino-francesco-toniolo/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=arte-dell-agency" data-l="22">Arte dell’agency</a></li>
+<li class="oltre"><a id="parola-assetto-laboratoriale" href="https://shop.tlon.it/prodotto/la-cattiva-scuola-stefania-auci-francesca-maccani/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=assetto-laboratoriale" data-l="3">Assetto laboratoriale</a></li>
+<li class="oltre"><a id="parola-assurda-evidenza" href="https://shop.tlon.it/prodotto/lassurda-evidenza-un-diario-filosofico-francesco-disa/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=assurda-evidenza" data-l="69">Assurda evidenza</a></li>
+<li class="oltre"><a id="parola-astinenza" href="https://shop.tlon.it/prodotto/i-corpi-astinenti-emmanuelle-richard/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=astinenza" data-l="36">Astinenza</a></li>
+<li class="oltre"><a id="parola-astronomia-multimessaggera" href="https://shop.tlon.it/prodotto/messaggeri-cosmici-l-universo-i-suoi-emissari-e-noi-loreta-minutilli/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=astronomia-multimessaggera" data-l="108">Astronomia multimessaggera</a></li>
+<li class="oltre"><a id="parola-attivismo-advocacy-lobbying" href="https://shop.tlon.it/prodotto/the-good-lobby-alberto-alemanno/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=attivismo-advocacy-lobbying" data-l="90">Attivismo, advocacy, lobbying</a></li>
+<li class="oltre"><a id="parola-attracchi" href="https://shop.tlon.it/prodotto/le-strade-del-te-sorseggiare-il-tempo-lucie-azema/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=attracchi" data-l="40">Attracchi</a></li>
+<li class="oltre"><a id="parola-attrattore-cosmico" href="https://shop.tlon.it/prodotto/la-mente-evolutiva-sheldrake-mckenna-abraham/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=attrattore-cosmico" data-l="61">Attrattore cosmico</a></li>
+<li class="oltre"><a id="parola-autoeducazione-dell-adulto" href="https://shop.tlon.it/prodotto/lasilo-nel-bosco-emilio-manes/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=autoeducazione-dell-adulto" data-l="1">Autoeducazione dell’adulto</a></li>
+<li class="oltre"><a id="parola-autorita-generativa" href="https://shop.tlon.it/prodotto/pensiero-osceno-lo-scandalo-delle-donne-che-pensano-annarosa-buttarelli/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=autorita-generativa" data-l="51">Autorità generativa</a></li>
+<li class="oltre"><a id="parola-autoscopia" href="https://shop.tlon.it/prodotto/la-figura-umana-friedrich-il-contagio-romantico-e-lapocalisse-gianluca-didino/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=autoscopia" data-l="103">Autoscopia</a></li>
+<li><a id="parola-babeuf-globale" href="https://shop.tlon.it/prodotto/lo-spirito-del-mondo-come-un-salmone-la-cina-e-l-intelligenza-artificiale-moritz-rudolph/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=babeuf-globale" data-l="96">Babeuf globale</a></li>
+<li class="oltre"><a id="parola-behemoth" href="https://shop.tlon.it/prodotto/mitologia-del-complottismo-gregorio-magini/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=behemoth" data-l="104">Behemoth</a></li>
+<li class="oltre"><a id="parola-bene-giustizia" href="https://shop.tlon.it/prodotto/bene-e-male-sottosopra-la-rivoluzione-delle-filosofe-annarosa-buttarelli/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=bene-giustizia" data-l="41">Bene-giustizia</a></li>
+<li class="oltre"><a id="parola-bioetica-larga" href="https://shop.tlon.it/prodotto/mi-fa-male-la-scienza-federico-germani-giovanni-spitale/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=bioetica-larga" data-l="16">Bioetica larga</a></li>
+<li class="oltre"><a id="parola-bypass-spirituale" href="https://shop.tlon.it/prodotto/a-occhi-aperti-il-discernimento-sul-sentiero-spirituale-mariana-caplan/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=bypass-spirituale" data-l="79">Bypass spirituale</a></li>
+<li class="oltre"><a id="parola-canone-filosofico" href="https://shop.tlon.it/prodotto/le-regine-della-filosofia-buxton-whiting/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=canone-filosofico" data-l="9,45">Canone filosofico</a></li>
+<li class="oltre"><a id="parola-canone-scolastico" href="https://shop.tlon.it/prodotto/lha-scritto-lei-ma-perche-a-scuola-non-si-studiano-le-autrici/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=canone-scolastico" data-l="57">Canone scolastico</a></li>
+<li class="oltre"><a id="parola-capitalismo-della-seduzione" href="https://shop.tlon.it/prodotto/i-corpi-astinenti-emmanuelle-richard/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=capitalismo-della-seduzione" data-l="36">Capitalismo della seduzione</a></li>
+<li class="oltre"><a id="parola-categorie-della-rimozione" href="https://shop.tlon.it/prodotto/lha-scritto-lei-ma-perche-a-scuola-non-si-studiano-le-autrici/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=categorie-della-rimozione" data-l="57">Categorie della rimozione</a></li>
+<li class="oltre"><a id="parola-centro-formatorio" href="https://shop.tlon.it/prodotto/incontri-con-gurdjieff-1941-1946/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=centro-formatorio" data-l="70">Centro formatorio</a></li>
+<li class="oltre"><a id="parola-cittadino-lobbista" href="https://shop.tlon.it/prodotto/the-good-lobby-alberto-alemanno/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=cittadino-lobbista" data-l="90">Cittadino lobbista</a></li>
+<li><a id="parola-comunita-in-fuga" href="https://shop.tlon.it/prodotto/come-si-cura-il-nazi-franco-bifo-berardi/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=comunita-in-fuga" data-l="91">Comunità in fuga</a></li>
+<li class="oltre"><a id="parola-conoscenza-funzionale" href="https://shop.tlon.it/prodotto/linsegnamento-di-g-i-gurdjieff-e-le-sue-origini-alessandro-boella-antonella-galli/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=conoscenza-funzionale" data-l="83">Conoscenza funzionale</a></li>
+<li class="oltre"><a id="parola-contagio-romantico" href="https://shop.tlon.it/prodotto/la-figura-umana-friedrich-il-contagio-romantico-e-lapocalisse-gianluca-didino/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=contagio-romantico" data-l="103">Contagio romantico</a></li>
+<li class="oltre"><a id="parola-contrasto-mentale" href="https://shop.tlon.it/prodotto/io-non-penso-positivo-come-realizzare-i-tuoi-desideri-gabriele-oettingen/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=contrasto-mentale" data-l="74">Contrasto mentale</a></li>
+<li class="oltre"><a id="parola-contromitologia" href="https://shop.tlon.it/prodotto/il-mostruoso-femminile-jude-ellison-sady-doyle/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=contromitologia" data-l="67">Contromitologia</a></li>
+<li class="oltre"><a id="parola-copione-culturale" href="https://shop.tlon.it/prodotto/purificare-il-diavolo-esorcismo-e-possessione-dopo-la-morte-di-dio/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=copione-culturale" data-l="101">Copione culturale</a></li>
+<li class="oltre"><a id="parola-copioni-sessuali" href="https://shop.tlon.it/prodotto/imparare-a-fare-lamore-alexandre-lacroix/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=copioni-sessuali" data-l="58">Copioni sessuali</a></li>
+<li class="oltre"><a id="parola-corpo-del-filosofo" href="https://shop.tlon.it/prodotto/filosofia-maschile-singolare-un-problema-di-genere-in-filosofia-lorenzo-gasparrini/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=corpo-del-filosofo" data-l="45">Corpo del filosofo</a></li>
+<li class="oltre"><a id="parola-corpo-elettrico" href="https://shop.tlon.it/prodotto/il-corpo-elettrico-jennifer-guerra/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=corpo-elettrico" data-l="33">Corpo elettrico</a></li>
+<li class="oltre"><a id="parola-corpo-pubblico" href="https://shop.tlon.it/prodotto/il-corpo-elettrico-jennifer-guerra/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=corpo-pubblico" data-l="33">Corpo pubblico</a></li>
+<li class="oltre"><a id="parola-crudelta-formale-del-pensiero" href="https://shop.tlon.it/prodotto/tortura-concreta-reza-negarestani/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=crudelta-formale-del-pensiero" data-l="6">Crudeltà formale del pensiero</a></li>
+<li class="oltre"><a id="parola-cultura-della-trainwreck" href="https://shop.tlon.it/prodotto/spezzate-jude-ellison-s-doyle/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=cultura-della-trainwreck" data-l="38">Cultura della trainwreck</a></li>
+<li><a id="parola-cultura-profetica" href="https://shop.tlon.it/prodotto/cultura-profetica-messaggi-per-i-mondi-a-venire-federico-campagna/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=cultura-profetica" data-l="73">Cultura profetica</a></li>
+<li><a id="parola-cura-collettiva" href="https://shop.tlon.it/prodotto/dopo-il-lavoro-helen-hester-nick-srnicek/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=cura-collettiva" data-l="95">Cura collettiva</a></li>
+<li><a id="parola-cura-della-cura" href="https://shop.tlon.it/prodotto/per-farla-finita-con-se-stessi-laurent-de-sutter/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=cura-della-cura" data-l="68">Cura della cura</a></li>
+<li><a id="parola-damigella-in-pericolo" href="https://shop.tlon.it/prodotto/lacrime-bianche-ferite-scure/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=damigella-in-pericolo" data-l="39">Damigella in pericolo</a></li>
+<li class="oltre"><a id="parola-damsel-in-distress" href="https://shop.tlon.it/prodotto/playher-rappresentazioni-femminili-nei-videogiochi-giulia-martino-francesco-toniolo/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=damsel-in-distress" data-l="22">Damsel in distress</a></li>
+<li class="oltre"><a id="parola-de" href="https://shop.tlon.it/prodotto/introduzione-alli-ching-tiziano-mattei/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=de" data-l="87">De</a></li>
+<li class="oltre"><a id="parola-dea-dei-misteri" href="https://shop.tlon.it/prodotto/dee-i-misteri-del-divino-femminile-joseph-campbell-nuova-edizione/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=dea-dei-misteri" data-l="48">Dea dei misteri</a></li>
+<li class="oltre"><a id="parola-declassamento" href="https://shop.tlon.it/prodotto/advaita-vedanta-una-ricostruzione-filosofica-eliot-deutsch/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=declassamento" data-l="86">Declassamento</a></li>
+<li class="oltre"><a id="parola-decostruzione" href="https://shop.tlon.it/prodotto/filosofia-col-martello-dario-sztajnszrajber/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=decostruzione" data-l="76">Decostruzione</a></li>
+<li><a id="parola-decrescita-interiore" href="https://shop.tlon.it/prodotto/tu-non-sei-dio-andrea-colamedici-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=decrescita-interiore" data-l="65">Decrescita interiore</a></li>
+<li class="oltre"><a id="parola-depenalizzazione" href="https://shop.tlon.it/prodotto/puttana-femminista-storie-di-una-sex-worker-georgina-orellano/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=depenalizzazione" data-l="53">Depenalizzazione</a></li>
+<li class="oltre"><a id="parola-deprogrammazione" href="https://shop.tlon.it/prodotto/purificare-il-diavolo-esorcismo-e-possessione-dopo-la-morte-di-dio/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=deprogrammazione" data-l="101">Deprogrammazione</a></li>
+<li class="oltre"><a id="parola-deriva-infinita" href="https://shop.tlon.it/prodotto/la-deriva-paolo-maria-clemente/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=deriva-infinita" data-l="32">Deriva infinita</a></li>
+<li class="oltre"><a id="parola-deriva-transumana" href="https://shop.tlon.it/prodotto/la-deriva-paolo-maria-clemente/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=deriva-transumana" data-l="32">Deriva transumana</a></li>
+<li class="oltre"><a id="parola-desiderare-diversamente" href="https://shop.tlon.it/prodotto/ecologia-erotica-sesso-libido-e-collasso-del-desiderio-dominic-pettman/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=desiderare-diversamente" data-l="75">Desiderare diversamente</a></li>
+<li class="oltre"><a id="parola-didattica-della-variegatezza" href="https://shop.tlon.it/prodotto/lha-scritto-lei-ma-perche-a-scuola-non-si-studiano-le-autrici/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=didattica-della-variegatezza" data-l="57">Didattica della variegatezza</a></li>
+<li class="oltre"><a id="parola-diffrazione" href="https://shop.tlon.it/prodotto/come-una-foglia-donna-j-haraway-in-conversazione-con-thyrza-nichols-goodeve/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=diffrazione" data-l="46">Diffrazione</a></li>
+<li class="oltre"><a id="parola-digital-afterlife-industry" href="https://shop.tlon.it/prodotto/la-fine-della-morte-vita-eterna-nell-era-dell-intelligenza-artificiale-moritz-riesewieck-hans-block/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=digital-afterlife-industry" data-l="94">Digital afterlife industry</a></li>
+<li class="oltre"><a id="parola-disamericanizzazione" href="https://shop.tlon.it/prodotto/meno-america-nelle-nostre-vite-riconquistare-la-sovranita-digitale-europea-bruno-giussani/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=disamericanizzazione" data-l="99">Disamericanizzazione</a></li>
+<li class="oltre"><a id="parola-discernimento-spirituale" href="https://shop.tlon.it/prodotto/a-occhi-aperti-il-discernimento-sul-sentiero-spirituale-mariana-caplan/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=discernimento-spirituale" data-l="79">Discernimento spirituale</a></li>
+<li class="oltre"><a id="parola-disincanto" href="https://shop.tlon.it/prodotto/invito-al-reincantamento-marco-mattei/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=disincanto" data-l="106">Disincanto</a></li>
+<li class="oltre"><a id="parola-dittatura-del-godimento" href="https://shop.tlon.it/prodotto/i-corpi-astinenti-emmanuelle-richard/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=dittatura-del-godimento" data-l="36">Dittatura del godimento</a></li>
+<li class="oltre"><a id="parola-ecologia-libidinale" href="https://shop.tlon.it/prodotto/ecologia-erotica-sesso-libido-e-collasso-del-desiderio-dominic-pettman/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=ecologia-libidinale" data-l="75">Ecologia libidinale</a></li>
+<li class="oltre"><a id="parola-economia-rigenerativa" href="https://shop.tlon.it/prodotto/scegliere-il-futuro-figueres-rivett-carnac/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=economia-rigenerativa" data-l="92">Economia rigenerativa</a></li>
+<li class="oltre"><a id="parola-educazione-sessuo-affettiva" href="https://shop.tlon.it/prodotto/senza-legge-perche-leducazione-sessuo-affettiva-e-una-questione-politica-celeste-costantino-giulia-minoli-monica-pasquino/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=educazione-sessuo-affettiva" data-l="49">Educazione sessuo-affettiva</a></li>
+<li class="oltre"><a id="parola-egualitarismo-ontologico" href="https://shop.tlon.it/prodotto/lassurda-evidenza-un-diario-filosofico-francesco-disa/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=egualitarismo-ontologico" data-l="69">Egualitarismo ontologico</a></li>
+<li class="oltre"><a id="parola-eroina-guida-ed-eroina-ombra" href="https://shop.tlon.it/prodotto/eroine-marina-pierri/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=eroina-guida-ed-eroina-ombra" data-l="34">Eroina-Guida ed Eroina-Ombra</a></li>
+<li class="oltre"><a id="parola-etica-della-rigenerazione" href="https://shop.tlon.it/prodotto/mi-fa-male-la-scienza-federico-germani-giovanni-spitale/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=etica-della-rigenerazione" data-l="16">Etica della rigenerazione</a></li>
+<li class="oltre"><a id="parola-etica-matematica" href="https://shop.tlon.it/prodotto/l-utopia-dei-miliardari-analisi-e-critica-del-lungotermismo-irene-doda/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=etica-matematica" data-l="105">Etica matematica</a></li>
+<li class="oltre"><a id="parola-etnomafie" href="https://shop.tlon.it/prodotto/sistemi-educativi-e-devianza/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=etnomafie" data-l="23">Etnomafie</a></li>
+<li class="oltre"><a id="parola-etnopedagogia-criminale" href="https://shop.tlon.it/prodotto/sistemi-educativi-e-devianza/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=etnopedagogia-criminale" data-l="23">Etnopedagogia criminale</a></li>
+<li class="oltre"><a id="parola-etnopedagogia-del-consumo-tossico" href="https://shop.tlon.it/prodotto/etnopedagogia-del-consumo-tossico/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=etnopedagogia-del-consumo-tossico" data-l="102">Etnopedagogia del consumo tossico</a></li>
+<li class="oltre"><a id="parola-facolta-x" href="https://shop.tlon.it/prodotto/supercoscienza-alla-ricerca-delle-esperienze-di-picco-colin-wilson/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=facolta-x" data-l="72">Facoltà X</a></li>
+<li class="oltre"><a id="parola-farmaco" href="https://shop.tlon.it/prodotto/invito-al-reincantamento-marco-mattei/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=farmaco" data-l="106">Farmaco</a></li>
+<li><a id="parola-faro-ideologico" href="https://shop.tlon.it/prodotto/lamore-in-piu-storia-dellamore-materno-elisabeth-badinter/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=faro-ideologico" data-l="11">Faro ideologico</a></li>
+<li><a id="parola-femminismo-bianco" href="https://shop.tlon.it/prodotto/lacrime-bianche-ferite-scure/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=femminismo-bianco" data-l="39">Femminismo bianco</a></li>
+<li class="oltre"><a id="parola-femminismo-terrone" href="https://shop.tlon.it/prodotto/femminismo-terrone-per-un-alleanza-dei-margini-claudia-fauzia-valentina-amenta/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=femminismo-terrone" data-l="44">Femminismo terrone</a></li>
+<li class="oltre"><a id="parola-fiction-condivisa" href="https://shop.tlon.it/prodotto/indiscreto-il-fine-del-mondo/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=fiction-condivisa" data-l="8">Fiction condivisa</a></li>
+<li class="oltre"><a id="parola-fine-della-fine-della-storia" href="https://shop.tlon.it/prodotto/la-fine-della-fine-della-storia-alex-hochuli-george-hoare-philip-cunliffe/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=fine-della-fine-della-storia" data-l="93">Fine della fine della storia</a></li>
+<li class="oltre"><a id="parola-finto-e-falso" href="https://shop.tlon.it/prodotto/corpi-da-intrattenimento-teatro-e-narrazione-contro-lipnosi-collettiva-gabriele-vacis/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=finto-e-falso" data-l="64">Finto e falso</a></li>
+<li class="oltre"><a id="parola-forma-mentis-dicotomica" href="https://shop.tlon.it/prodotto/pensiero-osceno-lo-scandalo-delle-donne-che-pensano-annarosa-buttarelli/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=forma-mentis-dicotomica" data-l="51">Forma mentis dicotomica</a></li>
+<li class="oltre"><a id="parola-fossili-di-rivolta" href="https://shop.tlon.it/prodotto/fossili-di-rivolta-immaginazione-e-rinascita-giorgiomaria-cornelio/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=fossili-di-rivolta" data-l="12">Fossili di rivolta</a></li>
+<li class="oltre"><a id="parola-freudporn" href="https://shop.tlon.it/prodotto/imparare-a-fare-lamore-alexandre-lacroix/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=freudporn" data-l="58">Freudporn</a></li>
+<li class="oltre"><a id="parola-frugalita-per-una-nuova-abbondanza" href="https://shop.tlon.it/prodotto/ultima-generazione-disobbedienza-civile-e-disobbedienza-climatica/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=frugalita-per-una-nuova-abbondanza" data-l="98">Frugalità per una nuova abbondanza</a></li>
+<li class="oltre"><a id="parola-furto-della-narrazione" href="https://shop.tlon.it/prodotto/spezzate-jude-ellison-s-doyle/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=furto-della-narrazione" data-l="38">Furto della narrazione</a></li>
+<li class="oltre"><a id="parola-gabbie-di-genere" href="https://shop.tlon.it/prodotto/si-e-sempre-fatto-cosi-spunti-per-una-pedagogia-di-genere-alessia-dulbecco/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=gabbie-di-genere" data-l="42">Gabbie di genere</a></li>
+<li><a id="parola-gerarchia-delle-arti" href="https://shop.tlon.it/prodotto/vecchie-maestre-donne-arte-ideologia-griselda-pollock-rozsika-parker/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=gerarchia-delle-arti" data-l="54">Gerarchia delle arti</a></li>
+<li class="oltre"><a id="parola-giocare-a-cambiare-punto-di-vista" href="https://shop.tlon.it/prodotto/vaffanguru-ka-bizzarro/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=giocare-a-cambiare-punto-di-vista" data-l="4">Giocare a cambiare punto di vista</a></li>
+<li class="oltre"><a id="parola-giustizia-sociale-a-cascata" href="https://shop.tlon.it/prodotto/e-cosi-vuoi-parlare-di-razza-ijeoma-oluo/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=giustizia-sociale-a-cascata" data-l="43">Giustizia sociale a cascata</a></li>
+<li class="oltre"><a id="parola-grande-dea" href="https://shop.tlon.it/prodotto/dee-i-misteri-del-divino-femminile-joseph-campbell-nuova-edizione/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=grande-dea" data-l="48">Grande Dea</a></li>
+<li class="oltre"><a id="parola-hesychia" href="https://shop.tlon.it/prodotto/introduzione-all-esicasmo-daniele-capuano/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=hesychia" data-l="89">Hesychía</a></li>
+<li class="oltre"><a id="parola-i-tre-filtri" href="https://shop.tlon.it/prodotto/creiamo-cultura-insieme-irene-facheris/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=i-tre-filtri" data-l="28">I tre filtri</a></li>
+<li class="oltre"><a id="parola-ideologia-gender" href="https://shop.tlon.it/prodotto/senza-legge-perche-leducazione-sessuo-affettiva-e-una-questione-politica-celeste-costantino-giulia-minoli-monica-pasquino/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=ideologia-gender" data-l="49">Ideologia gender</a></li>
+<li class="oltre"><a id="parola-il-fine-del-mondo" href="https://shop.tlon.it/prodotto/indiscreto-il-fine-del-mondo/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=il-fine-del-mondo" data-l="8">Il fine del mondo</a></li>
+<li class="oltre"><a id="parola-illusionista-come-guida" href="https://shop.tlon.it/prodotto/il-mio-libro-di-magia-mariano-tomatis/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=illusionista-come-guida" data-l="13">Illusionista come guida</a></li>
+<li class="oltre"><a id="parola-immersivita" href="https://shop.tlon.it/prodotto/la-filosofia-del-gaming-da-talete-alla-playstation-tommaso-ariemma/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=immersivita" data-l="77">Immersività</a></li>
+<li class="oltre"><a id="parola-immortalita-digitale" href="https://shop.tlon.it/prodotto/la-fine-della-morte-vita-eterna-nell-era-dell-intelligenza-artificiale-moritz-riesewieck-hans-block/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=immortalita-digitale" data-l="94">Immortalità digitale</a></li>
+<li><a id="parola-imperatore-artificiale" href="https://shop.tlon.it/prodotto/lo-spirito-del-mondo-come-un-salmone-la-cina-e-l-intelligenza-artificiale-moritz-rudolph/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=imperatore-artificiale" data-l="96">Imperatore artificiale</a></li>
+<li><a id="parola-impero-del-peggio" href="https://shop.tlon.it/prodotto/come-si-cura-il-nazi-franco-bifo-berardi/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=impero-del-peggio" data-l="91">Impero del Peggio</a></li>
+<li><a id="parola-impostazioni-di-realta" href="https://shop.tlon.it/prodotto/magia-e-tecnica-federico-campagna/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=impostazioni-di-realta" data-l="66">Impostazioni di realtà</a></li>
+<li class="oltre"><a id="parola-impronta-positiva" href="https://shop.tlon.it/prodotto/coltivare-lintelligenza-emotiva-daniel-goleman/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=impronta-positiva" data-l="0">Impronta positiva</a></li>
+<li class="oltre"><a id="parola-impulso-al-gioco" href="https://shop.tlon.it/prodotto/la-filosofia-del-gaming-da-talete-alla-playstation-tommaso-ariemma/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=impulso-al-gioco" data-l="77">Impulso al gioco</a></li>
+<li class="oltre"><a id="parola-impulso-utopico" href="https://shop.tlon.it/prodotto/abbiamo-bisogno-di-un-altrove-che-non-ce-lucie-azema/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=impulso-utopico" data-l="56">Impulso utopico</a></li>
+<li class="oltre"><a id="parola-indifferenziato" href="https://shop.tlon.it/prodotto/lassurda-evidenza-un-diario-filosofico-francesco-disa/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=indifferenziato" data-l="69">Indifferenziato</a></li>
+<li class="oltre"><a id="parola-industria-della-nostalgia" href="https://shop.tlon.it/prodotto/nostalgoritmo-politica-della-nostalgia-grafton-tanner/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=industria-della-nostalgia" data-l="97">Industria della nostalgia</a></li>
+<li><a id="parola-ineffabile-come-vita" href="https://shop.tlon.it/prodotto/magia-e-tecnica-federico-campagna/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=ineffabile-come-vita" data-l="66">Ineffabile come vita</a></li>
+<li class="oltre"><a id="parola-inquinamento-epistemico" href="https://shop.tlon.it/prodotto/mi-fa-male-la-scienza-federico-germani-giovanni-spitale/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=inquinamento-epistemico" data-l="16">Inquinamento epistemico</a></li>
+<li class="oltre"><a id="parola-insperabile" href="https://shop.tlon.it/prodotto/vertigine-della-soglia-ferite-passaggi-metamorfosi-davide-susanetti/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=insperabile" data-l="20">Insperabile</a></li>
+<li class="oltre"><a id="parola-iperstizione" href="https://shop.tlon.it/prodotto/how-to-accelerate-tiziano-cancelli/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=iperstizione" data-l="85">Iperstizione</a></li>
+<li><a id="parola-ipnocrazia" href="https://shop.tlon.it/prodotto/ipnocrazia-trump-musk-e-la-nuova-architettura-della-realta-janwei-xun/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=ipnocrazia" data-l="21">Ipnocrazia</a></li>
+<li class="oltre"><a id="parola-l-ambiente-che-educa" href="https://shop.tlon.it/prodotto/lasilo-nel-bosco-emilio-manes/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=l-ambiente-che-educa" data-l="1">L’ambiente che educa</a></li>
+<li><a id="parola-l-arca" href="https://shop.tlon.it/prodotto/la-societa-della-performance-maura-gancitano-andrea-colamedici/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=l-arca" data-l="63">L’Arca</a></li>
+<li class="oltre"><a id="parola-l-impossibile" href="https://shop.tlon.it/prodotto/filosofia-col-martello-dario-sztajnszrajber/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=l-impossibile" data-l="76,81">L’impossibile</a></li>
+<li class="oltre"><a id="parola-la-paurosa-o-la-puttana" href="https://shop.tlon.it/prodotto/donne-in-viaggio-lucie-azema/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=la-paurosa-o-la-puttana" data-l="37">La paurosa o la puttana</a></li>
+<li class="oltre"><a id="parola-laboratorio-di-marginalita" href="https://shop.tlon.it/prodotto/difendersi-dagli-adulti-l-adolescenza-come-soggetto-politico-michele-arena/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=laboratorio-di-marginalita" data-l="55">Laboratorio di marginalità</a></li>
+<li><a id="parola-lacrime-bianche" href="https://shop.tlon.it/prodotto/lacrime-bianche-ferite-scure/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=lacrime-bianche" data-l="39">Lacrime bianche</a></li>
+<li class="oltre"><a id="parola-lavoratore-selvaggio" href="https://shop.tlon.it/prodotto/showpero-manifesto-selvaggio-contro-il-talento-niccolo-fettarappa-lorenzo-maragoni/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=lavoratore-selvaggio" data-l="15">Lavoratore selvaggio</a></li>
+<li class="oltre"><a id="parola-le-due-storie-dei-tarocchi" href="https://shop.tlon.it/prodotto/i-tarocchi-e-la-tradizione-iniziatica-daniele-palmieri/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=le-due-storie-dei-tarocchi" data-l="84">Le due storie dei Tarocchi</a></li>
+<li><a id="parola-linguaggio-assoluto" href="https://shop.tlon.it/prodotto/magia-e-tecnica-federico-campagna/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=linguaggio-assoluto" data-l="66">Linguaggio assoluto</a></li>
+<li class="oltre"><a id="parola-listificazione" href="https://shop.tlon.it/prodotto/filosofia-in-undici-passi-dario-sztajnszrajber/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=listificazione" data-l="71">Listificazione</a></li>
+<li class="oltre"><a id="parola-lobbying-civico" href="https://shop.tlon.it/prodotto/the-good-lobby-alberto-alemanno/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=lobbying-civico" data-l="90">Lobbying civico</a></li>
+<li class="oltre"><a id="parola-lungotermismo" href="https://shop.tlon.it/prodotto/l-utopia-dei-miliardari-analisi-e-critica-del-lungotermismo-irene-doda/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=lungotermismo" data-l="105">Lungotermismo</a></li>
+<li class="oltre"><a id="parola-macchina-combinatoria" href="https://shop.tlon.it/prodotto/i-tarocchi-e-la-tradizione-iniziatica-daniele-palmieri/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=macchina-combinatoria" data-l="84">Macchina combinatoria</a></li>
+<li class="oltre"><a id="parola-macchina-conversazionale" href="https://shop.tlon.it/prodotto/conversazioni-con-la-macchina-il-dialogo-dell-arte-con-le-intelligenze-artificiali-valentina-tanni/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=macchina-conversazionale" data-l="110">Macchina conversazionale</a></li>
+<li class="oltre"><a id="parola-macchina-filosofica" href="https://shop.tlon.it/prodotto/il-simbolismo-dei-tarocchi-petr-d-ouspensky/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=macchina-filosofica" data-l="2">Macchina filosofica</a></li>
+<li class="oltre"><a id="parola-macchine-nietzscheane" href="https://shop.tlon.it/prodotto/la-filosofia-del-gaming-da-talete-alla-playstation-tommaso-ariemma/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=macchine-nietzscheane" data-l="77">Macchine nietzscheane</a></li>
+<li class="oltre"><a id="parola-maestro-facilitatore" href="https://shop.tlon.it/prodotto/lasilo-nel-bosco-emilio-manes/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=maestro-facilitatore" data-l="1">Maestro facilitatore</a></li>
+<li class="oltre"><a id="parola-magia-gentile" href="https://shop.tlon.it/prodotto/il-mio-libro-di-magia-mariano-tomatis/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=magia-gentile" data-l="13">Magia gentile</a></li>
+<li class="oltre"><a id="parola-maledizione-della-liberta" href="https://shop.tlon.it/prodotto/io-non-penso-positivo-come-realizzare-i-tuoi-desideri-gabriele-oettingen/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=maledizione-della-liberta" data-l="74">Maledizione della libertà</a></li>
+<li><a id="parola-management-dell-identita" href="https://shop.tlon.it/prodotto/per-farla-finita-con-se-stessi-laurent-de-sutter/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=management-dell-identita" data-l="68">Management dell’identità</a></li>
+<li class="oltre"><a id="parola-marchiatura-algoritmica" href="https://shop.tlon.it/prodotto/fossili-di-rivolta-immaginazione-e-rinascita-giorgiomaria-cornelio/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=marchiatura-algoritmica" data-l="12">Marchiatura algoritmica</a></li>
+<li class="oltre"><a id="parola-maschilita-come-prestazione" href="https://shop.tlon.it/prodotto/tutti-gli-uomini-possono-cambiare-le-cose-irene-facheris/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=maschilita-come-prestazione" data-l="52">Maschilità come prestazione</a></li>
+<li class="oltre"><a id="parola-maschilita-virilita-maschilismo" href="https://shop.tlon.it/prodotto/non-sono-sessista-ma-lorenzo-gasparrini/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=maschilita-virilita-maschilismo" data-l="30">Maschilità, virilità, maschilismo</a></li>
+<li class="oltre"><a id="parola-materiali-automatici" href="https://shop.tlon.it/prodotto/prompting-poetiche-e-politiche-dell-ia-generativa-niccolo-monti/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=materiali-automatici" data-l="109">Materiali automatici</a></li>
+<li class="oltre"><a id="parola-meme-apocalittici" href="https://shop.tlon.it/prodotto/indiscreto-il-fine-del-mondo/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=meme-apocalittici" data-l="8">Meme apocalittici</a></li>
+<li class="oltre"><a id="parola-meme-magick" href="https://shop.tlon.it/prodotto/la-stella-nera-magia-e-potere-nell-era-di-putin-e-trump-gary-lachman/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=meme-magick" data-l="24">Meme magick</a></li>
+<li><a id="parola-mente-bicamerale" href="https://shop.tlon.it/prodotto/le-voci-perdute-degli-dei-julian-jaynes/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=mente-bicamerale" data-l="82">Mente bicamerale</a></li>
+<li class="oltre"><a id="parola-mente-superiore" href="https://shop.tlon.it/prodotto/vaffanguru-ka-bizzarro/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=mente-superiore" data-l="4">Mente superiore</a></li>
+<li><a id="parola-meraviglia" href="https://shop.tlon.it/prodotto/lezioni-di-meraviglia-andrea-colamedici-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=meraviglia" data-l="62">Meraviglia</a></li>
+<li class="oltre"><a id="parola-messaggeri-cosmici" href="https://shop.tlon.it/prodotto/messaggeri-cosmici-l-universo-i-suoi-emissari-e-noi-loreta-minutilli/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=messaggeri-cosmici" data-l="108">Messaggeri cosmici</a></li>
+<li class="oltre"><a id="parola-messaggio-in-prima-persona" href="https://shop.tlon.it/prodotto/creiamo-cultura-insieme-irene-facheris/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=messaggio-in-prima-persona" data-l="28">Messaggio in Prima Persona</a></li>
+<li><a id="parola-metaferendo-e-metaferente" href="https://shop.tlon.it/prodotto/le-voci-perdute-degli-dei-julian-jaynes/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=metaferendo-e-metaferente" data-l="82">Metaferendo e metaferente</a></li>
+<li class="oltre"><a id="parola-metafore-della-relazione" href="https://shop.tlon.it/prodotto/conversazioni-con-la-macchina-il-dialogo-dell-arte-con-le-intelligenze-artificiali-valentina-tanni/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=metafore-della-relazione" data-l="110">Metafore della relazione</a></li>
+<li><a id="parola-mito-dell-istinto-materno" href="https://shop.tlon.it/prodotto/lamore-in-piu-storia-dellamore-materno-elisabeth-badinter/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=mito-dell-istinto-materno" data-l="11">Mito dell’istinto materno</a></li>
+<li><a id="parola-mito-della-bellezza" href="https://shop.tlon.it/prodotto/il-mito-della-bellezza/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=mito-della-bellezza" data-l="10">Mito della bellezza</a></li>
+<li class="oltre"><a id="parola-mito-di-penelope" href="https://shop.tlon.it/prodotto/donne-in-viaggio-lucie-azema/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=mito-di-penelope" data-l="37">Mito di Penelope</a></li>
+<li class="oltre"><a id="parola-mitopoiesi" href="https://shop.tlon.it/prodotto/mitologia-del-complottismo-gregorio-magini/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=mitopoiesi" data-l="104">Mitopoiesi</a></li>
+<li class="oltre"><a id="parola-modello-sentinelli" href="https://shop.tlon.it/prodotto/i-sentinelli-chiara-palumbo/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=modello-sentinelli" data-l="35">Modello Sentinelli</a></li>
+<li class="oltre"><a id="parola-modernita-coloniale" href="https://shop.tlon.it/prodotto/femminismo-terrone-per-un-alleanza-dei-margini-claudia-fauzia-valentina-amenta/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=modernita-coloniale" data-l="44">Modernità coloniale</a></li>
+<li class="oltre"><a id="parola-monoteismo-amoroso" href="https://shop.tlon.it/prodotto/l-amore-e-impossibile-dario-sztajnszrajber-copia/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=monoteismo-amoroso" data-l="81">Monoteismo amoroso</a></li>
+<li class="oltre"><a id="parola-mostro" href="https://shop.tlon.it/prodotto/il-mostruoso-femminile-jude-ellison-sady-doyle/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=mostro" data-l="67">Mostro</a></li>
+<li class="oltre"><a id="parola-mozart-da-dentista" href="https://shop.tlon.it/prodotto/mozart-in-rock-il-genio-dal-classico-alla-cultura-pop-loredana-lipperini/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=mozart-da-dentista" data-l="18">Mozart da dentista</a></li>
+<li class="oltre"><a id="parola-mozartcult" href="https://shop.tlon.it/prodotto/mozart-in-rock-il-genio-dal-classico-alla-cultura-pop-loredana-lipperini/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=mozartcult" data-l="18">Mozartcult</a></li>
+<li class="oltre"><a id="parola-nepsis" href="https://shop.tlon.it/prodotto/introduzione-all-esicasmo-daniele-capuano/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=nepsis" data-l="89">Nêpsis</a></li>
+<li class="oltre"><a id="parola-neurodivergente" href="https://shop.tlon.it/prodotto/neurodivergente-capire-e-coltivare-la-diversita-dei-cervelli-umani-eleonora-marocchini/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=neurodivergente" data-l="47">Neurodivergente</a></li>
+<li class="oltre"><a id="parola-neurodiversita" href="https://shop.tlon.it/prodotto/neurodivergente-capire-e-coltivare-la-diversita-dei-cervelli-umani-eleonora-marocchini/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=neurodiversita" data-l="47">Neurodiversità</a></li>
+<li class="oltre"><a id="parola-nomadismo-dei-saperi" href="https://shop.tlon.it/prodotto/mozart-in-rock-il-genio-dal-classico-alla-cultura-pop-loredana-lipperini/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=nomadismo-dei-saperi" data-l="18">Nomadismo dei saperi</a></li>
+<li class="oltre"><a id="parola-non-dualismo" href="https://shop.tlon.it/prodotto/advaita-vedanta-una-ricostruzione-filosofica-eliot-deutsch/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=non-dualismo" data-l="86">Non-dualismo</a></li>
+<li class="oltre"><a id="parola-nonviolenza" href="https://shop.tlon.it/prodotto/ultima-generazione-disobbedienza-civile-e-disobbedienza-climatica/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=nonviolenza" data-l="98">Nonviolenza</a></li>
+<li class="oltre"><a id="parola-normalita-come-prescrizione" href="https://shop.tlon.it/prodotto/la-psicologia-e-politica-la-scienza-psicologica-tra-potere-cura-e-giustizia-sociale-eleonora-marocchini-federico-dibennardo/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=normalita-come-prescrizione" data-l="59">Normalità come prescrizione</a></li>
+<li class="oltre"><a id="parola-nostalgoritmo" href="https://shop.tlon.it/prodotto/nostalgoritmo-politica-della-nostalgia-grafton-tanner/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=nostalgoritmo" data-l="97">Nostalgoritmo</a></li>
+<li class="oltre"><a id="parola-oltranza" href="https://shop.tlon.it/prodotto/vertigine-della-soglia-ferite-passaggi-metamorfosi-davide-susanetti/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=oltranza" data-l="20">Oltranza</a></li>
+<li><a id="parola-omeotecnica" href="https://shop.tlon.it/prodotto/non-siamo-ancora-stati-salvati-saggi-dopo-heidegger-peter-sloterdijk/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=omeotecnica" data-l="80">Omeotecnica</a></li>
+<li class="oltre"><a id="parola-ordinamento-acausale" href="https://shop.tlon.it/prodotto/divin-azione-e-sincronicita-marie-louise-von-franz/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=ordinamento-acausale" data-l="78">Ordinamento acausale</a></li>
+<li class="oltre"><a id="parola-ottimismo-ostinato" href="https://shop.tlon.it/prodotto/scegliere-il-futuro-figueres-rivett-carnac/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=ottimismo-ostinato" data-l="92">Ottimismo ostinato</a></li>
+<li class="oltre"><a id="parola-panopticontent" href="https://shop.tlon.it/prodotto/turisti-della-realta-francesco-marino/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=panopticontent" data-l="19">Panopticontent</a></li>
+<li class="oltre"><a id="parola-paradigma-della-copia" href="https://shop.tlon.it/prodotto/prompting-poetiche-e-politiche-dell-ia-generativa-niccolo-monti/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=paradigma-della-copia" data-l="109">Paradigma della copia</a></li>
+<li><a id="parola-parco-umano" href="https://shop.tlon.it/prodotto/non-siamo-ancora-stati-salvati-saggi-dopo-heidegger-peter-sloterdijk/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=parco-umano" data-l="80">Parco umano</a></li>
+<li class="oltre"><a id="parola-parole-in-azione" href="https://shop.tlon.it/prodotto/corpi-da-intrattenimento-teatro-e-narrazione-contro-lipnosi-collettiva-gabriele-vacis/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=parole-in-azione" data-l="64">Parole in azione</a></li>
+<li class="oltre"><a id="parola-patriarcato" href="https://shop.tlon.it/prodotto/il-mostruoso-femminile-jude-ellison-sady-doyle/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=patriarcato" data-l="67">Patriarcato</a></li>
+<li class="oltre"><a id="parola-pedagogia-come-megafono" href="https://shop.tlon.it/prodotto/il-piacere-sovversivo-breve-storia-della-masturbazione-alessia-dulbecco/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=pedagogia-come-megafono" data-l="107">Pedagogia come megafono</a></li>
+<li class="oltre"><a id="parola-pedagogia-di-genere" href="https://shop.tlon.it/prodotto/si-e-sempre-fatto-cosi-spunti-per-una-pedagogia-di-genere-alessia-dulbecco/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=pedagogia-di-genere" data-l="42">Pedagogia di genere</a></li>
+<li class="oltre"><a id="parola-pensare-veramente" href="https://shop.tlon.it/prodotto/bene-e-male-sottosopra-la-rivoluzione-delle-filosofe-annarosa-buttarelli/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=pensare-veramente" data-l="41">Pensare veramente</a></li>
+<li class="oltre"><a id="parola-pensiero-sincronico" href="https://shop.tlon.it/prodotto/divin-azione-e-sincronicita-marie-louise-von-franz/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=pensiero-sincronico" data-l="78">Pensiero sincronico</a></li>
+<li class="oltre"><a id="parola-perispasmos" href="https://shop.tlon.it/prodotto/introduzione-all-esicasmo-daniele-capuano/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=perispasmos" data-l="89">Perispasmós</a></li>
+<li class="oltre"><a id="parola-persone-cattoliche-della-soglia" href="https://shop.tlon.it/prodotto/la-chiesa-che-non-ci-vuole-belotti-lazzarini-letizia/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=persone-cattoliche-della-soglia" data-l="50">Persone cattoliche della soglia</a></li>
+<li class="oltre"><a id="parola-piacere-queer" href="https://shop.tlon.it/prodotto/il-piacere-sovversivo-breve-storia-della-masturbazione-alessia-dulbecco/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=piacere-queer" data-l="107">Piacere queer</a></li>
+<li class="oltre"><a id="parola-piacere-sovversivo" href="https://shop.tlon.it/prodotto/il-piacere-sovversivo-breve-storia-della-masturbazione-alessia-dulbecco/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=piacere-sovversivo" data-l="107">Piacere sovversivo</a></li>
+<li class="oltre"><a id="parola-piattaforme-mondo" href="https://shop.tlon.it/prodotto/meno-america-nelle-nostre-vite-riconquistare-la-sovranita-digitale-europea-bruno-giussani/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=piattaforme-mondo" data-l="99">Piattaforme-mondo</a></li>
+<li class="oltre"><a id="parola-piattino-diritto" href="https://shop.tlon.it/prodotto/i-sentinelli-chiara-palumbo/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=piattino-diritto" data-l="35">Piattino-diritto</a></li>
+<li class="oltre"><a id="parola-picco-della-libido" href="https://shop.tlon.it/prodotto/ecologia-erotica-sesso-libido-e-collasso-del-desiderio-dominic-pettman/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=picco-della-libido" data-l="75">Picco della libido</a></li>
+<li class="oltre"><a id="parola-politica-occulta" href="https://shop.tlon.it/prodotto/la-stella-nera-magia-e-potere-nell-era-di-putin-e-trump-gary-lachman/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=politica-occulta" data-l="24">Politica occulta</a></li>
+<li class="oltre"><a id="parola-polo-paterno-e-polo-maschile" href="https://shop.tlon.it/prodotto/essere-un-padre-michele-mezzanotte/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=polo-paterno-e-polo-maschile" data-l="60">Polo paterno e polo maschile</a></li>
+<li class="oltre"><a id="parola-porre-in-essere-la-realta" href="https://shop.tlon.it/prodotto/la-stella-nera-magia-e-potere-nell-era-di-putin-e-trump-gary-lachman/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=porre-in-essere-la-realta" data-l="24">Porre in essere la realtà</a></li>
+<li class="oltre"><a id="parola-possessione" href="https://shop.tlon.it/prodotto/purificare-il-diavolo-esorcismo-e-possessione-dopo-la-morte-di-dio/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=possessione" data-l="101">Possessione</a></li>
+<li class="oltre"><a id="parola-possibilismo" href="https://shop.tlon.it/prodotto/il-lavoro-senza-di-noi-le-macchine-la-fine-dei-mestieri-e-il-reddito-universale-filippo-lubrano/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=possibilismo" data-l="100">Possibilismo</a></li>
+<li><a id="parola-postlavoro" href="https://shop.tlon.it/prodotto/dopo-il-lavoro-helen-hester-nick-srnicek/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=postlavoro" data-l="95">Postlavoro</a></li>
+<li class="oltre"><a id="parola-postpolitica-e-antipolitica" href="https://shop.tlon.it/prodotto/la-fine-della-fine-della-storia-alex-hochuli-george-hoare-philip-cunliffe/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=postpolitica-e-antipolitica" data-l="93">Postpolitica e antipolitica</a></li>
+<li class="oltre"><a id="parola-potere-poietico-delle-relazioni" href="https://shop.tlon.it/prodotto/la-terapia-non-ci-salvera-nuove-pratiche-di-vicinanza-oltre-la-vita-psicologizzata/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=potere-poietico-delle-relazioni" data-l="111">Potere poietico delle relazioni</a></li>
+<li><a id="parola-preghiera-di-non-contraddizione" href="https://shop.tlon.it/prodotto/lezioni-di-meraviglia-andrea-colamedici-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=preghiera-di-non-contraddizione" data-l="62">Preghiera di non contraddizione</a></li>
+<li class="oltre"><a id="parola-preistoria-economica" href="https://shop.tlon.it/prodotto/il-lavoro-senza-di-noi-le-macchine-la-fine-dei-mestieri-e-il-reddito-universale-filippo-lubrano/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=preistoria-economica" data-l="100">Preistoria Economica</a></li>
+<li class="oltre"><a id="parola-privilegio-come-responsabilita" href="https://shop.tlon.it/prodotto/ostinata-umanita-a-bordo-della-global-sumud-flotilla/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=privilegio-come-responsabilita" data-l="25">Privilegio come responsabilità</a></li>
+<li class="oltre"><a id="parola-privilegio-come-strumento" href="https://shop.tlon.it/prodotto/tutti-gli-uomini-possono-cambiare-le-cose-irene-facheris/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=privilegio-come-strumento" data-l="52">Privilegio come strumento</a></li>
+<li class="oltre"><a id="parola-promptismo" href="https://shop.tlon.it/prodotto/prompting-poetiche-e-politiche-dell-ia-generativa-niccolo-monti/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=promptismo" data-l="109">Promptismo</a></li>
+<li class="oltre"><a id="parola-punto-cieco-collettivo" href="https://shop.tlon.it/prodotto/coltivare-lintelligenza-emotiva-daniel-goleman/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=punto-cieco-collettivo" data-l="0">Punto cieco collettivo</a></li>
+<li><a id="parola-puo-essere-chiunque" href="https://shop.tlon.it/prodotto/per-farla-finita-con-se-stessi-laurent-de-sutter/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=puo-essere-chiunque" data-l="68">Può-essere chiunque</a></li>
+<li class="oltre"><a id="parola-puttana-femminista" href="https://shop.tlon.it/prodotto/puttana-femminista-storie-di-una-sex-worker-georgina-orellano/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=puttana-femminista" data-l="53">Puttana femminista</a></li>
+<li class="oltre"><a id="parola-quarta-via" href="https://shop.tlon.it/prodotto/linsegnamento-di-g-i-gurdjieff-e-le-sue-origini-alessandro-boella-antonella-galli/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=quarta-via" data-l="83">Quarta via</a></li>
+<li class="oltre"><a id="parola-rabbia" href="https://shop.tlon.it/prodotto/il-corpo-elettrico-jennifer-guerra/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=rabbia" data-l="33">Rabbia</a></li>
+<li class="oltre"><a id="parola-racconto-iniziatico" href="https://shop.tlon.it/prodotto/i-tarocchi-e-la-tradizione-iniziatica-daniele-palmieri/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=racconto-iniziatico" data-l="84">Racconto iniziatico</a></li>
+<li class="oltre"><a id="parola-re-introduzione" href="https://shop.tlon.it/prodotto/neurodivergente-capire-e-coltivare-la-diversita-dei-cervelli-umani-eleonora-marocchini/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=re-introduzione" data-l="47">Re-Introduzione</a></li>
+<li class="oltre"><a id="parola-recitare-un-ruolo" href="https://shop.tlon.it/prodotto/incontri-con-gurdjieff-1941-1946/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=recitare-un-ruolo" data-l="70">Recitare un ruolo</a></li>
+<li class="oltre"><a id="parola-regine-della-filosofia" href="https://shop.tlon.it/prodotto/le-regine-della-filosofia-buxton-whiting/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=regine-della-filosofia" data-l="9">Regine della filosofia</a></li>
+<li class="oltre"><a id="parola-reincantamento" href="https://shop.tlon.it/prodotto/invito-al-reincantamento-marco-mattei/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=reincantamento" data-l="106">Reincantamento</a></li>
+<li class="oltre"><a id="parola-resistenza-civile" href="https://shop.tlon.it/prodotto/ultima-generazione-disobbedienza-civile-e-disobbedienza-climatica/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=resistenza-civile" data-l="98">Resistenza civile</a></li>
+<li><a id="parola-resistenza-invisibile" href="https://shop.tlon.it/prodotto/ipnocrazia-trump-musk-e-la-nuova-architettura-della-realta-janwei-xun/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=resistenza-invisibile" data-l="21">Resistenza invisibile</a></li>
+<li class="oltre"><a id="parola-reti-di-legittimazione" href="https://shop.tlon.it/prodotto/la-terapia-non-ci-salvera-nuove-pratiche-di-vicinanza-oltre-la-vita-psicologizzata/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=reti-di-legittimazione" data-l="111">Reti di legittimazione</a></li>
+<li class="oltre"><a id="parola-retorica-della-sostituzione" href="https://shop.tlon.it/prodotto/conversazioni-con-la-macchina-il-dialogo-dell-arte-con-le-intelligenze-artificiali-valentina-tanni/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=retorica-della-sostituzione" data-l="110">Retorica della sostituzione</a></li>
+<li class="oltre"><a id="parola-retrobait" href="https://shop.tlon.it/prodotto/nostalgoritmo-politica-della-nostalgia-grafton-tanner/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=retrobait" data-l="97">Retrobait</a></li>
+<li><a id="parola-riproduzione-sociale" href="https://shop.tlon.it/prodotto/dopo-il-lavoro-helen-hester-nick-srnicek/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=riproduzione-sociale" data-l="95">Riproduzione sociale</a></li>
+<li class="oltre"><a id="parola-risonanza-morfica" href="https://shop.tlon.it/prodotto/la-mente-evolutiva-sheldrake-mckenna-abraham/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=risonanza-morfica" data-l="61">Risonanza morfica</a></li>
+<li class="oltre"><a id="parola-s-performance" href="https://shop.tlon.it/prodotto/etnopedagogia-del-consumo-tossico/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=s-performance" data-l="102">S-performance</a></li>
+<li class="oltre"><a id="parola-sabotaggio" href="https://shop.tlon.it/prodotto/segni-particolari-giuseppe-sorgi/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=sabotaggio" data-l="7">Sabotaggio</a></li>
+<li><a id="parola-salmone-dialettico" href="https://shop.tlon.it/prodotto/lo-spirito-del-mondo-come-un-salmone-la-cina-e-l-intelligenza-artificiale-moritz-rudolph/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=salmone-dialettico" data-l="96">Salmone dialettico</a></li>
+<li class="oltre"><a id="parola-scienza-in-tempo-reale" href="https://shop.tlon.it/prodotto/messaggeri-cosmici-l-universo-i-suoi-emissari-e-noi-loreta-minutilli/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=scienza-in-tempo-reale" data-l="108">Scienza in tempo reale</a></li>
+<li class="oltre"><a id="parola-scienza-situata" href="https://shop.tlon.it/prodotto/la-psicologia-e-politica-la-scienza-psicologica-tra-potere-cura-e-giustizia-sociale-eleonora-marocchini-federico-dibennardo/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=scienza-situata" data-l="59">Scienza situata</a></li>
+<li class="oltre"><a id="parola-scuola-azienda" href="https://shop.tlon.it/prodotto/la-cattiva-scuola-stefania-auci-francesca-maccani/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=scuola-azienda" data-l="3">Scuola-azienda</a></li>
+<li class="oltre"><a id="parola-sehnsucht" href="https://shop.tlon.it/prodotto/la-figura-umana-friedrich-il-contagio-romantico-e-lapocalisse-gianluca-didino/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=sehnsucht" data-l="103">Sehnsucht</a></li>
+<li class="oltre"><a id="parola-self" href="https://shop.tlon.it/prodotto/showpero-manifesto-selvaggio-contro-il-talento-niccolo-fettarappa-lorenzo-maragoni/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=self" data-l="15">Self</a></li>
+<li class="oltre"><a id="parola-semiosi-materializzata" href="https://shop.tlon.it/prodotto/come-una-foglia-donna-j-haraway-in-conversazione-con-thyrza-nichols-goodeve/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=semiosi-materializzata" data-l="46">Semiosi materializzata</a></li>
+<li class="oltre"><a id="parola-sessismo" href="https://shop.tlon.it/prodotto/non-sono-sessista-ma-lorenzo-gasparrini/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=sessismo" data-l="30">Sessismo</a></li>
+<li class="oltre"><a id="parola-sette-livelli-della-coscienza" href="https://shop.tlon.it/prodotto/supercoscienza-alla-ricerca-delle-esperienze-di-picco-colin-wilson/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=sette-livelli-della-coscienza" data-l="72">Sette livelli della coscienza</a></li>
+<li class="oltre"><a id="parola-sguardo-verticale" href="https://shop.tlon.it/prodotto/essere-un-padre-michele-mezzanotte/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=sguardo-verticale" data-l="60">Sguardo verticale</a></li>
+<li class="oltre"><a id="parola-showpero" href="https://shop.tlon.it/prodotto/showpero-manifesto-selvaggio-contro-il-talento-niccolo-fettarappa-lorenzo-maragoni/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=showpero" data-l="15">Showpero</a></li>
+<li class="oltre"><a id="parola-sistemi-simbolici-paralleli" href="https://shop.tlon.it/prodotto/il-simbolismo-dei-tarocchi-petr-d-ouspensky/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=sistemi-simbolici-paralleli" data-l="2">Sistemi simbolici paralleli</a></li>
+<li class="oltre"><a id="parola-socializzazione-di-genere" href="https://shop.tlon.it/prodotto/si-e-sempre-fatto-cosi-spunti-per-una-pedagogia-di-genere-alessia-dulbecco/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=socializzazione-di-genere" data-l="42">Socializzazione di genere</a></li>
+<li class="oltre"><a id="parola-societa-dell-iperspettacolo" href="https://shop.tlon.it/prodotto/turisti-della-realta-francesco-marino/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=societa-dell-iperspettacolo" data-l="19">Società dell’iperspettacolo</a></li>
+<li><a id="parola-societa-della-performance" href="https://shop.tlon.it/prodotto/la-societa-della-performance-maura-gancitano-andrea-colamedici/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=societa-della-performance" data-l="63">Società della performance</a></li>
+<li class="oltre"><a id="parola-sottosopra" href="https://shop.tlon.it/prodotto/bene-e-male-sottosopra-la-rivoluzione-delle-filosofe-annarosa-buttarelli/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=sottosopra" data-l="41">Sottosopra</a></li>
+<li class="oltre"><a id="parola-sovranita-digitale" href="https://shop.tlon.it/prodotto/meno-america-nelle-nostre-vite-riconquistare-la-sovranita-digitale-europea-bruno-giussani/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=sovranita-digitale" data-l="99">Sovranità digitale</a></li>
+<li><a id="parola-spazio-mentale" href="https://shop.tlon.it/prodotto/le-voci-perdute-degli-dei-julian-jaynes/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=spazio-mentale" data-l="82">Spazio mentale</a></li>
+<li class="oltre"><a id="parola-spazio-terapeutico" href="https://shop.tlon.it/prodotto/la-terapia-non-ci-salvera-nuove-pratiche-di-vicinanza-oltre-la-vita-psicologizzata/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=spazio-terapeutico" data-l="111">Spazio terapeutico</a></li>
+<li><a id="parola-spiritualita-allo-stato-gassoso" href="https://shop.tlon.it/prodotto/tu-non-sei-dio-andrea-colamedici-maura-gancitano/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=spiritualita-allo-stato-gassoso" data-l="65">Spiritualità allo stato gassoso</a></li>
+<li><a id="parola-stereotipo-femminile" href="https://shop.tlon.it/prodotto/vecchie-maestre-donne-arte-ideologia-griselda-pollock-rozsika-parker/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=stereotipo-femminile" data-l="54">Stereotipo femminile</a></li>
+<li><a id="parola-stimolante-o-tranquillante" href="https://shop.tlon.it/prodotto/la-societa-della-performance-maura-gancitano-andrea-colamedici/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=stimolante-o-tranquillante" data-l="63">Stimolante o tranquillante</a></li>
+<li class="oltre"><a id="parola-strade-immobili" href="https://shop.tlon.it/prodotto/le-strade-del-te-sorseggiare-il-tempo-lucie-azema/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=strade-immobili" data-l="40">Strade immobili</a></li>
+<li class="oltre"><a id="parola-sumud" href="https://shop.tlon.it/prodotto/ostinata-umanita-a-bordo-della-global-sumud-flotilla/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=sumud" data-l="25">Sumud</a></li>
+<li class="oltre"><a id="parola-teologia-queer" href="https://shop.tlon.it/prodotto/la-chiesa-che-non-ci-vuole-belotti-lazzarini-letizia/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=teologia-queer" data-l="50">Teologia queer</a></li>
+<li class="oltre"><a id="parola-territorio-interiore" href="https://shop.tlon.it/prodotto/abbiamo-bisogno-di-un-altrove-che-non-ce-lucie-azema/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=territorio-interiore" data-l="56">Territorio interiore</a></li>
+<li class="oltre"><a id="parola-trainwreck" href="https://shop.tlon.it/prodotto/spezzate-jude-ellison-s-doyle/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=trainwreck" data-l="38">Trainwreck</a></li>
+<li><a id="parola-trance-algoritmica" href="https://shop.tlon.it/prodotto/ipnocrazia-trump-musk-e-la-nuova-architettura-della-realta-janwei-xun/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=trance-algoritmica" data-l="21">Trance algoritmica</a></li>
+<li class="oltre"><a id="parola-trialogo" href="https://shop.tlon.it/prodotto/la-mente-evolutiva-sheldrake-mckenna-abraham/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=trialogo" data-l="61">Trialogo</a></li>
+<li class="oltre"><a id="parola-turismo-della-realta" href="https://shop.tlon.it/prodotto/turisti-della-realta-francesco-marino/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=turismo-della-realta" data-l="19">Turismo della realtà</a></li>
+<li class="oltre"><a id="parola-tutti-gli-uomini" href="https://shop.tlon.it/prodotto/tutti-gli-uomini-possono-cambiare-le-cose-irene-facheris/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=tutti-gli-uomini" data-l="52">Tutti gli uomini</a></li>
+<li class="oltre"><a id="parola-unus-mundus" href="https://shop.tlon.it/prodotto/divin-azione-e-sincronicita-marie-louise-von-franz/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=unus-mundus" data-l="78">Unus mundus</a></li>
+<li class="oltre"><a id="parola-utopia-erotica" href="https://shop.tlon.it/prodotto/imparare-a-fare-lamore-alexandre-lacroix/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=utopia-erotica" data-l="58">Utopia erotica</a></li>
+<li><a id="parola-vecchie-maestre" href="https://shop.tlon.it/prodotto/vecchie-maestre-donne-arte-ideologia-griselda-pollock-rozsika-parker/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=vecchie-maestre" data-l="54">Vecchie maestre</a></li>
+<li><a id="parola-vergine-di-ferro" href="https://shop.tlon.it/prodotto/il-mito-della-bellezza/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=vergine-di-ferro" data-l="10">Vergine di Ferro</a></li>
+<li class="oltre"><a id="parola-viaggio-dell-eroina" href="https://shop.tlon.it/prodotto/eroine-marina-pierri/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=viaggio-dell-eroina" data-l="34">Viaggio dell’Eroina</a></li>
+<li><a id="parola-worlding" href="https://shop.tlon.it/prodotto/cultura-profetica-messaggi-per-i-mondi-a-venire-federico-campagna/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=worlding" data-l="73">Worlding</a></li>
+<li class="oltre"><a id="parola-yi" href="https://shop.tlon.it/prodotto/introduzione-alli-ching-tiziano-mattei/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=yi" data-l="87">Yi</a></li>
+<li class="oltre"><a id="parola-zhong" href="https://shop.tlon.it/prodotto/introduzione-alli-ching-tiziano-mattei/?utm_source=tlon.it&amp;utm_medium=indice&amp;utm_campaign=zhong" data-l="87">Zhong</a></li>
+</ul>
+<p class="indice-vuoto" id="paroleVuoto" hidden>Nessuna parola così nell’indice. <a href="https://shop.tlon.it/catalogo/casa-editrice/">Guarda tutto il catalogo</a></p>
+<button class="indice-tutte" id="paroleTutte" type="button" hidden>Mostra tutte le parole</button></div>
+<aside class="scheda-libro" id="schedaLibro" aria-live="polite" hidden></aside>
+</div>
 </section>
+<!-- /INDICE -->
 
-<section class="marquee-section">
-    <div class="marquee">
-        <span class="marquee-item">Sloterdijk</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Haraway</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Anne Carson</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Badinter</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Bifo Berardi</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Von Franz</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Gurdjieff</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Jaynes</span><span class="marquee-dot"></span>
-        <span class="marquee-item">De Sutter</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Campagna</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Frank Bidart</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Tom Robbins</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Sloterdijk</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Haraway</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Anne Carson</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Badinter</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Bifo Berardi</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Von Franz</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Gurdjieff</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Jaynes</span><span class="marquee-dot"></span>
-        <span class="marquee-item">De Sutter</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Campagna</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Frank Bidart</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Tom Robbins</span><span class="marquee-dot"></span>
-    </div>
+<section class="chi" aria-label="Autrici e autori">
+<p>Nel 2019 abbiamo pubblicato <em>Anne Carson</em>, Nobel per la letteratura 2026. Abbiamo portato in Italia <em>La creazione del patriarcato</em> di <em>Gerda Lerner</em> e riportato in libreria <em>Élisabeth Badinter</em> e <em>Donna Haraway</em>. Pubblichiamo <em>Peter Sloterdijk</em>, <em>Franco «Bifo» Berardi</em>, <em>Federico Campagna</em>, <em>Laurent De Sutter</em>, <em>Jude Ellison S. Doyle</em>, <em>Darío Sztajnszrajber</em>, <em>Julian Jaynes</em>. La poesia di <em>Ben Lerner</em>, <em>Frank Bidart</em>, <em>Terrance Hayes</em>, <em>Giorgiomaria Cornelio</em>, <em>René Daumal</em>. La narrativa di <em>Tom Robbins</em> e <em>Régis Messac</em>. Il nostro catalogo è un serpente editoriale che si muove verso spazi ancora da esplorare.</p>
 </section>
 
 <section class="numeri">
@@ -440,70 +535,70 @@
             <div class="collana-item">
                 <span class="collana-numero">01</span>
                 <div class="collana-content">
-                    <h4 class="collana-nome">Numeri Primi</h4>
+                    <h4 class="collana-nome"><a href="https://shop.tlon.it/catalogo/casa-editrice/numeri-primi-casa-editrice/">Numeri Primi</a></h4>
                     <p class="collana-desc">Studi di genere, femminismi, genealogie del potere. Testi fondamentali per comprendere la costruzione storica delle disuguaglianze e le forme contemporanee del dominio.</p>
                 </div>
             </div>
             <div class="collana-item">
                 <span class="collana-numero">02</span>
                 <div class="collana-content">
-                    <h4 class="collana-nome">Planetari</h4>
+                    <h4 class="collana-nome"><a href="https://shop.tlon.it/catalogo/casa-editrice/planetari-casa-editrice/">Planetari</a></h4>
                     <p class="collana-desc">Filosofia e pensiero contemporaneo. Libri che affrontano i grandi temi del presente: spiritualità, soggettività, tecnica, senso, comunità.</p>
                 </div>
             </div>
             <div class="collana-item">
                 <span class="collana-numero">03</span>
                 <div class="collana-content">
-                    <h4 class="collana-nome">Planetari Big</h4>
+                    <h4 class="collana-nome"><a href="https://shop.tlon.it/catalogo/casa-editrice/planetari-big-casa-editrice/">Planetari Big</a></h4>
                     <p class="collana-desc">Testi di maggiore estensione e complessità teorica. Una collana pensata per lavori strutturali, non occasionali.</p>
                 </div>
             </div>
             <div class="collana-item">
                 <span class="collana-numero">04</span>
                 <div class="collana-content">
-                    <h4 class="collana-nome">Hrönir</h4>
+                    <h4 class="collana-nome"><a href="https://shop.tlon.it/catalogo/casa-editrice/hronir-casa-editrice/">Hrönir</a></h4>
                     <p class="collana-desc">Saggi filosofici in forma estesa. Libri che cercano l'approfondimento, e che richiedono un tempo di lettura non accelerato.</p>
                 </div>
             </div>
             <div class="collana-item">
                 <span class="collana-numero">05</span>
                 <div class="collana-content">
-                    <h4 class="collana-nome">Soglie</h4>
+                    <h4 class="collana-nome"><a href="https://shop.tlon.it/catalogo/casa-editrice/soglie/">Soglie</a></h4>
                     <p class="collana-desc">Saggistica politica e sociale. Testi che lavorano sui confini tra individuo e collettivo, norma e deviazione, privato e pubblico.</p>
                 </div>
             </div>
             <div class="collana-item">
                 <span class="collana-numero">06</span>
                 <div class="collana-content">
-                    <h4 class="collana-nome">Radici</h4>
+                    <h4 class="collana-nome"><a href="https://shop.tlon.it/catalogo/casa-editrice/radici-casa-editrice/">Radici</a></h4>
                     <p class="collana-desc">Spiritualità, simbolismo, tradizioni religiose e loro trasformazioni contemporanee. Il sacro senza folklore né psicologia spicciola.</p>
                 </div>
             </div>
             <div class="collana-item">
                 <span class="collana-numero">07</span>
                 <div class="collana-content">
-                    <h4 class="collana-nome">Finzioni</h4>
+                    <h4 class="collana-nome"><a href="https://shop.tlon.it/catalogo/casa-editrice/finzioni-casa-editrice/">Finzioni</a></h4>
                     <p class="collana-desc">Narrativa italiana e straniera. Romanzi e racconti che esplorano identità instabili, memorie fratturate, mondi interiori e immaginari perturbanti.</p>
                 </div>
             </div>
             <div class="collana-item">
                 <span class="collana-numero">08</span>
                 <div class="collana-content">
-                    <h4 class="collana-nome">Controcielo</h4>
+                    <h4 class="collana-nome"><a href="https://shop.tlon.it/catalogo/casa-editrice/controcielo/">Controcielo</a></h4>
                     <p class="collana-desc">Poesia. La parola poetica come spazio di precisione, ricerca e resistenza al linguaggio standardizzato.</p>
                 </div>
             </div>
             <div class="collana-item">
                 <span class="collana-numero">09</span>
                 <div class="collana-content">
-                    <h4 class="collana-nome">Tlon Aleph</h4>
+                    <h4 class="collana-nome"><a href="https://shop.tlon.it/catalogo/casa-editrice/tlon-aleph/">Tlon Aleph</a></h4>
                     <p class="collana-desc">Cataloghi d'arte e libri ibridi, nati dal lavoro di Tlon nei bookshop museali e nei contesti espositivi.</p>
                 </div>
             </div>
             <div class="collana-item">
                 <span class="collana-numero">10</span>
                 <div class="collana-content">
-                    <h4 class="collana-nome">Uqbar</h4>
+                    <h4 class="collana-nome"><a href="https://shop.tlon.it/catalogo/casa-editrice/uqbar-casa-editrice/">Uqbar</a></h4>
                     <p class="collana-desc">Produzioni digitali ed ebook, spesso pensate come estensioni o variazioni del catalogo cartaceo.</p>
                 </div>
             </div>
@@ -515,12 +610,12 @@
     <div class="mancavano-inner">
         <h2>Libri che <em>mancavano</em></h2>
         <ol>
-            <li><span class="mancavano-anno">2017</span><div><h3>Ben Lerner, <em>Le figure di Lichtenberg</em></h3><p>Il suo esordio in poesia, tradotto da Damiano Abeni e Moira Egan.</p></div></li>
-            <li><span class="mancavano-anno">2019</span><div><h3>Anne Carson, <em>The Albertine Workout</em></h3><p>Con testo a fronte, nella traduzione di Giulio Silvano. Sette anni dopo, il Nobel per la letteratura.</p></div></li>
-            <li><span class="mancavano-anno">2022</span><div><h3>Naomi Wolf, <em>Il mito della bellezza</em></h3><p>Uscito in Italia nel 1991, ripubblicato a cura di Maura Gancitano e Jennifer Guerra.</p></div></li>
-            <li><span class="mancavano-anno">2024</span><div><h3>Donna Haraway, <em>Come una foglia</em></h3><p>La conversazione con Thyrza Nichols Goodeve, di nuovo in libreria.</p></div></li>
-            <li><span class="mancavano-anno">2024</span><div><h3>Élisabeth Badinter, <em>L'amore in più</em></h3><p>La storia dell'amore materno, tornata in Italia dopo anni di assenza.</p></div></li>
-            <li><span class="mancavano-anno">2025</span><div><h3>Gerda Lerner, <em>La creazione del patriarcato</em></h3><p>Un classico del 1986, per la prima volta in edizione italiana. Traduzione di Carlotta Di Mauro.</p></div></li>
+            <li><span class="mancavano-anno">2017</span><div><h3><a href="https://shop.tlon.it/prodotto/le-figure-di-lichtenberg-ben-lerner/">Ben Lerner, <em>Le figure di Lichtenberg</em></a></h3><p>Il suo esordio in poesia, tradotto da Damiano Abeni e Moira Egan.</p></div></li>
+            <li><span class="mancavano-anno">2019</span><div><h3><a href="https://shop.tlon.it/prodotto/the-albertine-workout-anne-carson/">Anne Carson, <em>The Albertine Workout</em></a></h3><p>Con testo a fronte, nella traduzione di Giulio Silvano. Sette anni dopo, il Nobel per la letteratura.</p></div></li>
+            <li><span class="mancavano-anno">2022</span><div><h3><a href="https://shop.tlon.it/prodotto/il-mito-della-bellezza/">Naomi Wolf, <em>Il mito della bellezza</em></a></h3><p>Uscito in Italia nel 1991, ripubblicato a cura di Maura Gancitano e Jennifer Guerra.</p></div></li>
+            <li><span class="mancavano-anno">2024</span><div><h3><a href="https://shop.tlon.it/prodotto/come-una-foglia-donna-j-haraway-in-conversazione-con-thyrza-nichols-goodeve/">Donna Haraway, <em>Come una foglia</em></a></h3><p>La conversazione con Thyrza Nichols Goodeve, di nuovo in libreria.</p></div></li>
+            <li><span class="mancavano-anno">2024</span><div><h3><a href="https://shop.tlon.it/prodotto/lamore-in-piu-storia-dellamore-materno-elisabeth-badinter/">Élisabeth Badinter, <em>L'amore in più</em></a></h3><p>La storia dell'amore materno, tornata in Italia dopo anni di assenza.</p></div></li>
+            <li><span class="mancavano-anno">2025</span><div><h3><a href="https://shop.tlon.it/prodotto/la-creazione-del-patriarcato-gerda-lerner/">Gerda Lerner, <em>La creazione del patriarcato</em></a></h3><p>Un classico del 1986, per la prima volta in edizione italiana. Traduzione di Carlotta Di Mauro.</p></div></li>
         </ol>
     </div>
 </section>
@@ -532,69 +627,69 @@
         <p>Libri che hanno definito l'identità editoriale di Edizioni Tlon negli anni.</p>
     </div>
     <div class="libri-scroll">
-        <div class="libro-card">
+        <a class="libro-card" href="https://shop.tlon.it/prodotto/il-mito-della-bellezza/">
             <div class="libro-cover">
                 <img src="./assets/libri/bellezza.jpg" alt="Il mito della bellezza" width="1000" height="1499" loading="lazy" decoding="async">
             </div>
             <div class="libro-info">
                 <h3 class="libro-title">Il mito della bellezza</h3>
                 <p class="libro-author">Naomi Wolf</p>
-            </div>
-        </div>
-        <div class="libro-card">
+            </div></a>
+
+        <a class="libro-card" href="https://shop.tlon.it/prodotto/il-mostruoso-femminile-jude-ellison-sady-doyle/">
             <div class="libro-cover">
                 <img src="./assets/libri/mostruoso.jpg" alt="Il mostruoso femminile" width="1000" height="1404" loading="lazy" decoding="async">
             </div>
             <div class="libro-info">
                 <h3 class="libro-title">Il mostruoso femminile</h3>
                 <p class="libro-author">J. E. S. Doyle</p>
-            </div>
-        </div>
-        <div class="libro-card">
+            </div></a>
+
+        <a class="libro-card" href="https://shop.tlon.it/prodotto/lamore-in-piu-storia-dellamore-materno-elisabeth-badinter/">
             <div class="libro-cover">
                 <img src="./assets/libri/amore.jpg" alt="L'amore in più" width="1000" height="1499" loading="lazy" decoding="async">
             </div>
             <div class="libro-info">
                 <h3 class="libro-title">L'amore in più</h3>
                 <p class="libro-author">Élisabeth Badinter</p>
-            </div>
-        </div>
-        <div class="libro-card">
+            </div></a>
+
+        <a class="libro-card" href="https://shop.tlon.it/prodotto/dopo-il-lavoro-helen-hester-nick-srnicek/">
             <div class="libro-cover">
                 <img src="./assets/libri/lavoro.jpg" alt="Dopo il lavoro" width="536" height="755" loading="lazy" decoding="async">
             </div>
             <div class="libro-info">
                 <h3 class="libro-title">Dopo il lavoro</h3>
                 <p class="libro-author">Helen Hester · Nick Srnicek</p>
-            </div>
-        </div>
-        <div class="libro-card">
+            </div></a>
+
+        <a class="libro-card" href="https://shop.tlon.it/prodotto/per-farla-finita-con-se-stessi-laurent-de-sutter/">
             <div class="libro-cover">
                 <img src="./assets/libri/finita.jpg" alt="Per farla finita con se stessi" width="500" height="704" loading="lazy" decoding="async">
             </div>
             <div class="libro-info">
                 <h3 class="libro-title">Per farla finita con se stessi</h3>
                 <p class="libro-author">Laurent de Sutter</p>
-            </div>
-        </div>
-        <div class="libro-card">
+            </div></a>
+
+        <a class="libro-card" href="https://shop.tlon.it/prodotto/filosofia-col-martello-dario-sztajnszrajber/">
             <div class="libro-cover">
                 <img src="./assets/libri/martello.jpg" alt="Filosofia col martello" width="456" height="652" loading="lazy" decoding="async">
             </div>
             <div class="libro-info">
                 <h3 class="libro-title">Filosofia col martello</h3>
                 <p class="libro-author">Darío Sztajnszrajber</p>
-            </div>
-        </div>
-        <div class="libro-card">
+            </div></a>
+
+        <a class="libro-card" href="https://shop.tlon.it/prodotto/non-siamo-ancora-stati-salvati-saggi-dopo-heidegger-peter-sloterdijk/">
             <div class="libro-cover">
                 <img src="./assets/libri/salvati.jpg" alt="Non siamo ancora stati salvati" width="536" height="755" loading="lazy" decoding="async">
             </div>
             <div class="libro-info">
                 <h3 class="libro-title">Non siamo ancora stati salvati</h3>
                 <p class="libro-author">Peter Sloterdijk</p>
-            </div>
-        </div>
+            </div></a>
+
     </div>
 </section>
 
@@ -602,7 +697,7 @@
     <div class="catalogo-link-content">
         <p class="catalogo-link-label">Il catalogo completo</p>
         <p class="catalogo-link-text">Il catalogo completo di Edizioni Tlon, con tutte le pubblicazioni disponibili, è consultabile online.</p>
-        <a href="https://shop.tlon.it" class="catalogo-link-btn" target="_blank">Esplora il catalogo</a>
+        <a href="https://shop.tlon.it/catalogo/casa-editrice/" class="catalogo-link-btn">Esplora il catalogo</a>
     </div>
 </section>
 
@@ -680,16 +775,15 @@
             </div>
         </div>
     </section>
-<footer>
-    <div class="footer-content">
-        <a href="./" class="footer-back">← Home</a>
-        <div class="footer-links">
-            <a href="./il-progetto.html">Il progetto</a>
-            <a href="./formazione.html">Formazione</a>
-            <a href="./eventi-festival.html">Eventi</a>
-            <a href="./privacy.html">Privacy</a>
-        </div>
-    </div>
+<footer class="casa-piede">
+<div class="footer-grid">
+<div><div class="footer-brand">TLON</div><p class="footer-tagline">Un pianeta immaginario. Che esiste.</p></div>
+<div class="footer-links"><div class="footer-col"><h3>Progetto</h3><a href="./il-progetto.html">Chi siamo</a><a href="./librerie.html">Librerie</a><a href="./contatti/">Contatti</a><a href="./privacy.html">Privacy</a></div><div class="footer-col"><h3>Pensare</h3><a href="./eventi-festival.html">Eventi</a><a href="./podcast.html">Podcast</a><a href="./enciclopedia/">Enciclopedia</a><a href="https://www.tlonletter.it">Tlonletter</a></div><div class="footer-col"><h3>Leggere</h3><a href="./edizioni.html">Edizioni Tlon</a><a href="https://shop.tlon.it/catalogo/casa-editrice/">Il catalogo</a><a href="https://shop.tlon.it/autori/">Autori</a><a href="https://shop.tlon.it/">Shop</a></div></div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 Tlon Srl | Sede legale: Via Federico Nansen, 14 — 00154 Roma | P.IVA: 13583341006</p>
+<div class="footer-social"><a href="https://www.instagram.com/tlon.it/">Instagram</a><a href="https://www.facebook.com/associazionetlon">Facebook</a><a href="https://www.youtube.com/c/AssociazioneTlon/videos">YouTube</a></div>
+</div>
 </footer>
 
 <script>
@@ -712,61 +806,6 @@ mobileMenu.querySelectorAll('a').forEach(link => {
         document.body.style.overflow = '';
     });
 });
-
-const cursor = document.getElementById('cursor');
-let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0;
-
-document.addEventListener('mousemove', e => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-});
-
-function animateCursor() {
-    cursorX += (mouseX - cursorX) * 0.15;
-    cursorY += (mouseY - cursorY) * 0.15;
-    cursor.style.left = cursorX - 10 + 'px';
-    cursor.style.top = cursorY - 10 + 'px';
-    requestAnimationFrame(animateCursor);
-}
-animateCursor();
-
-document.querySelectorAll('a, button, .libro-card, .team-member, .marquee-item, .collana-item').forEach(el => {
-    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-});
-
-const heroText = document.getElementById('heroText');
-if (heroText) {
-    const html = heroText.innerHTML;
-    const parts = html.split(/(<em>.*?<\/em>|<span[^>]*>.*?<\/span>)/g);
-    let newHtml = '';
-    let wordIndex = 0;
-    
-    parts.forEach(part => {
-        if (part.startsWith('<em>')) {
-            const inner = part.replace(/<\/?em>/g, '');
-            newHtml += `<em><span class="word" style="animation-delay: ${wordIndex * 0.03}s">${inner}</span></em>`;
-            wordIndex++;
-        } else if (part.startsWith('<span')) {
-            const match = part.match(/<span([^>]*)>(.*?)<\/span>/);
-            if (match) {
-                newHtml += `<span${match[1]}><span class="word" style="animation-delay: ${wordIndex * 0.03}s">${match[2]}</span></span>`;
-                wordIndex++;
-            }
-        } else {
-            const words = part.split(/(\s+)/);
-            words.forEach(word => {
-                if (word.trim()) {
-                    newHtml += `<span class="word" style="animation-delay: ${wordIndex * 0.03}s">${word}</span>`;
-                    wordIndex++;
-                } else {
-                    newHtml += word;
-                }
-            });
-        }
-    });
-    heroText.innerHTML = newHtml;
-}
 
 const numeri = document.querySelectorAll('.numero');
 const numObserver = new IntersectionObserver(entries => {
@@ -843,5 +882,6 @@ document.querySelectorAll('.libro-card').forEach(el => {
 });
 </script>
 
+<script src="./assets/js/indice.js" defer></script>
 </body>
 </html>

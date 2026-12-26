@@ -29,446 +29,57 @@
     <meta name="twitter:image" content="https://www.tlon.it/assets/images/og-tlon.png">
     <link rel="stylesheet" href="/assets/fonts/fonts.css">
     <style>
-        :root {
-            --bianco: #ffffff;
-            --nero: #0a0a0a;
-            --ottanio: #2a6b6b;
-            --grigio: #6b6b6b;
-            --grigio-chiaro: #e5e5e5;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        /* le dimensioni in HTML servono a evitare il salto del layout: qui
-           si preserva il rapporto d'aspetto quando la larghezza è fluida */
-        img { height: auto; }
-
-
-        html {
-            font-size: 16px;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background: var(--bianco);
-            color: var(--nero);
-            -webkit-font-smoothing: antialiased;
-        }
-
-        ::selection {
-            background: var(--nero);
-            color: var(--bianco);
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        /* HEADER */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 100;
-            padding: 1.5rem 3rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--bianco);
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-        }
-
-        .logo img {
-            height: 28px;
-            width: auto;
-            transition: filter 0.3s ease;
-        }
-
-        nav {
-            display: flex;
-            flex-wrap: nowrap;
-            gap: clamp(1.1rem, 2.2vw, 3rem);
-        }
-
-        nav a {
-            white-space: nowrap;
-        }
-
-        nav a {
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--nero);
-            opacity: 0.5;
-            transition: opacity 0.3s ease;
-        }
-
-        nav a:hover {
-            opacity: 1;
-        }
-
-        /* MAIN CONTENT */
-        main {
-            padding-top: 120px;
-        }
-
-        /* PAGE HERO */
-        .page-hero {
-            padding: 4rem 3rem 4rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .page-label {
-            font-size: 0.85rem;
-            font-weight: 500;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: var(--ottanio);
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .page-label::before {
-            content: '';
-            width: 40px;
-            height: 1px;
-            background: var(--ottanio);
-        }
-
-        .page-title {
-            font-family: 'Instrument Serif', serif;
-            font-size: clamp(3rem, 7vw, 5.5rem);
-            font-weight: 400;
-            line-height: 1.1;
-            letter-spacing: -0.02em;
-            margin-bottom: 2rem;
-        }
-
-        .page-title em {
-            font-style: italic;
-        }
-
-        .page-intro {
-            font-size: 1.15rem;
-            line-height: 1.9;
-            color: var(--grigio);
-            max-width: 680px;
-        }
-
-        /* PRIVACY CONTENT */
-        .privacy-content {
-            padding: 0 3rem 8rem;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .privacy-section {
-            padding: 3rem 0;
-            border-top: 1px solid var(--grigio-chiaro);
-        }
-
-        .privacy-section:first-child {
-            border-top: none;
-            padding-top: 0;
-        }
-
-        .section-number {
-            font-size: 0.7rem;
-            font-weight: 500;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--ottanio);
-            margin-bottom: 1rem;
-        }
-
-        .section-title {
-            font-family: 'Instrument Serif', serif;
-            font-size: 1.8rem;
-            font-weight: 400;
-            margin-bottom: 1.5rem;
-            line-height: 1.3;
-        }
-
-        .section-title em {
-            font-style: italic;
-        }
-
-        .section-text {
-            font-size: 1rem;
-            line-height: 1.9;
-            color: var(--grigio);
-        }
-
-        .section-text p {
-            margin-bottom: 1.25rem;
-        }
-
-        .section-text p:last-child {
-            margin-bottom: 0;
-        }
-
-        .section-text strong {
-            color: var(--nero);
-            font-weight: 500;
-        }
-
-        .section-text a {
-            color: var(--ottanio);
-            border-bottom: 1px solid var(--ottanio);
-            transition: opacity 0.3s ease;
-        }
-
-        .section-text a:hover {
-            opacity: 0.7;
-        }
-
-        .data-box {
-            background: linear-gradient(135deg, rgba(42, 107, 107, 0.03) 0%, rgba(42, 107, 107, 0.08) 100%);
-            padding: 2rem;
-            margin: 1.5rem 0;
-        }
-
-        .data-box p {
-            margin-bottom: 0.5rem;
-        }
-
-        .data-box p:last-child {
-            margin-bottom: 0;
-        }
-
-        .update-notice {
-            font-size: 0.85rem;
-            color: var(--grigio);
-            padding-top: 3rem;
-            border-top: 1px solid var(--grigio-chiaro);
-            margin-top: 2rem;
-        }
-
-        /* FOOTER */
-        footer {
-            background: var(--nero);
-            color: var(--bianco);
-            padding: 4rem 3rem 2rem;
-        }
-
-        .footer-grid {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 4rem;
-            flex-wrap: wrap;
-            gap: 3rem;
-        }
-
-        .footer-brand {
-            font-family: 'Instrument Serif', serif;
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-tagline {
-            font-size: 0.85rem;
-            color: rgba(255, 255, 255, 0.5);
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 5rem;
-        }
-
-        .footer-col h4 {
-            font-size: 0.7rem;
-            font-weight: 500;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            margin-bottom: 1.5rem;
-            color: rgba(255, 255, 255, 0.4);
-        }
-
-        .footer-col a {
-            display: block;
-            font-size: 0.9rem;
-            margin-bottom: 0.75rem;
-            color: rgba(255, 255, 255, 0.7);
-            transition: color 0.3s ease;
-        }
-
-        .footer-col a:hover {
-            color: var(--bianco);
-        }
-
-        .footer-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .footer-bottom p {
-            font-size: 0.7rem;
-            color: rgba(255, 255, 255, 0.4);
-            line-height: 1.8;
-        }
-
-        .footer-social {
-            display: flex;
-            gap: 2rem;
-        }
-
-        .footer-social a {
-            font-size: 0.75rem;
-            color: rgba(255, 255, 255, 0.5);
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            transition: color 0.3s ease;
-        }
-
-        .footer-social a:hover {
-            color: var(--bianco);
-        }
-
-        /* REVEAL ANIMATION */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 768px) {
-            header {
-                padding: 1rem 1.5rem;
-            }
-
-            nav {
-                gap: 1.5rem;
-            }
-
-            nav a {
-                font-size: 0.65rem;
-            }
-
-            .page-hero {
-                padding: 3rem 1.5rem 3rem;
-            }
-
-            .privacy-content {
-                padding: 0 1.5rem 5rem;
-            }
-
-            .data-box {
-                padding: 1.5rem;
-            }
-
-            .footer-links {
-                gap: 3rem;
-            }
-
-            .footer-bottom {
-                flex-direction: column;
-                gap: 1.5rem;
-                text-align: center;
-            }
-        }
-
-        @media (max-width: 480px) {
-            nav {
-                display: none;
-            }
-
-            .footer-grid {
-                flex-direction: column;
-            }
-
-            .footer-links {
-                flex-wrap: wrap;
-                gap: 2rem;
-            }
-
-            .footer-social {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 1rem;
-            }
-        }
-    
-        /* Rispetta la preferenza di sistema per il movimento ridotto:
-           orbite, particelle, parallasse e reveal diventano istantanei. */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.001ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.001ms !important;
-                scroll-behavior: auto !important;
-            }
-            .reveal { opacity: 1 !important; transform: none !important; }
-        }
-
-        .skip-link {
-            position: absolute; left: -9999px; top: 0; z-index: 3000;
-            background: #0a0a0a; color: #ffffff; padding: 0.75rem 1.25rem;
-            font-size: 0.85rem; letter-spacing: 0.05em;
-        }
-        .skip-link:focus { left: 0; }
-        :focus-visible { outline: 2px solid #2a6b6b; outline-offset: 3px; }
-
-        /* Navigazione mobile: sotto i 900px la nav è nascosta,
-           serve un modo per raggiungere le altre pagine. */
-        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer;
-            padding: 4px; background: none; border: 0; }
-        .hamburger span { width: 24px; height: 2px; background: currentColor;
-            transition: all 0.3s ease; display: block; }
-        .mobile-menu { position: fixed; inset: 0; background: #0a0a0a; z-index: 1500;
-            display: none; flex-direction: column; justify-content: center;
-            align-items: center; gap: 1.4rem; }
-        .mobile-menu.active { display: flex; }
-        .mobile-menu a { color: #ffffff; font-size: 1.35rem;
-            font-family: 'Instrument Serif', serif; text-decoration: none; }
-        .mobile-menu .lang-switch { display: flex; margin-top: 1rem; }
-        .mobile-menu .lang-switch a { font-size: 0.85rem; font-family: inherit; }
-        @media (max-width: 900px) { .hamburger { display: flex; } }
+main { padding-top: 120px; }
+.page-hero { padding: 4rem 3rem 4rem; max-width: 1400px; margin: 0 auto; }
+.page-label { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; }
+.page-label::before { content: ''; width: 40px; height: 1px; background: var(--segnale); }
+.page-title { font-family: var(--display); font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 2rem; }
+.page-title em { font-style: normal; }
+.page-intro { font-size: 1.15rem; line-height: 1.9; color: var(--grafite); max-width: 680px; }
+.privacy-content { padding: 0 3rem 8rem; max-width: 900px; margin: 0 auto; }
+.privacy-section { padding: 3rem 0; border-top: 1px solid var(--linea); }
+.privacy-section:first-child { border-top: none; padding-top: 0; }
+.section-number { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 1rem; }
+.section-title { font-family: var(--display); font-size: 1.8rem; font-weight: 400; margin-bottom: 1.5rem; line-height: 1.3; }
+.section-title em { font-style: normal; }
+.section-text { font-size: 1rem; line-height: 1.9; color: var(--grafite); }
+.section-text p { margin-bottom: 1.25rem; }
+.section-text p:last-child { margin-bottom: 0; }
+.section-text strong { color: var(--inchiostro); font-weight: 500; }
+.section-text a { color: var(--segnale); border-bottom: 1px solid var(--segnale); transition: opacity 0.3s ease; }
+.section-text a:hover { opacity: 0.7; }
+.data-box { background: none; padding: 2rem; margin: 1.5rem 0; }
+.data-box p { margin-bottom: 0.5rem; }
+.data-box p:last-child { margin-bottom: 0; }
+.update-notice { font-size: 0.85rem; color: var(--grafite); padding-top: 3rem; border-top: 1px solid var(--linea); margin-top: 2rem; }
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@media (max-width: 768px) {
+.page-hero { padding: 3rem 1.5rem 3rem; }
+.privacy-content { padding: 0 1.5rem 5rem; }
+.data-box { padding: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+*::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+.reveal { opacity: 1 !important; transform: none !important; }
+}
 </style>
-    <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+    <noscript><style>
+.reveal { opacity: 1 !important; transform: none !important; }
+</style></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://www.tlon.it/privacy.html", "url": "https://www.tlon.it/privacy.html", "name": "Privacy Policy — Tlon", "inLanguage": "it", "isPartOf": {"@id": "https://www.tlon.it/#website"}, "publisher": {"@id": "https://www.tlon.it/#organization"}, "about": {"@id": "https://www.tlon.it/#organization"}, "description": "Informativa sul trattamento dei dati personali ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR)."}</script>
+<link rel="stylesheet" href="/assets/css/casa.css">
 </head>
 <body>
 <a class="skip-link" href="#contenuto">Vai al contenuto</a>
-    <header>
-        <a href="./" class="logo"><img src="./assets/images/tlon-logo.png" alt="Tlon"></a>
-        <nav>
-            <a href="./il-progetto.html">Il Progetto</a>
-            <a href="./andrea-colamedici/">Colamedici</a>
-            <a href="./maura-gancitano/">Gancitano</a>
-            <a href="./edizioni.html">Edizioni</a>
-            <a href="./formazione.html">Formazione</a>
-            <a href="./eventi-festival.html">Eventi</a>
-            <a href="./contatti/">Contatti</a>
-        </nav>
-            <button class="hamburger" id="hamburger" aria-label="Apri il menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+    <header class="casa-testa">
+<a href="./" class="logo"><img src="./assets/images/tlon-logo.png" alt="Tlon" width="112" height="28"></a>
+<nav><a href="./il-progetto.html">Il Progetto</a><a href="./andrea-colamedici/">Colamedici</a><a href="./maura-gancitano/">Gancitano</a><a href="./edizioni.html">Edizioni</a><a href="./formazione.html">Formazione</a><a href="./eventi-festival.html">Eventi</a><a href="./contatti/">Contatti</a></nav>
+
+<a class="nav-shop" href="https://shop.tlon.it/">Shop</a>
+<div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Apri il menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></div>
 </header>
-<div class="mobile-menu" id="mobileMenu"><a href="./il-progetto.html">Il Progetto</a><a href="./andrea-colamedici/">Colamedici</a><a href="./maura-gancitano/">Gancitano</a><a href="./edizioni.html">Edizioni</a><a href="./formazione.html">Formazione</a><a href="./eventi-festival.html">Eventi</a><a href="./contatti/">Contatti</a></div>
+<div class="mobile-menu" id="mobileMenu"><a href="./il-progetto.html">Il Progetto</a><a href="./andrea-colamedici/">Colamedici</a><a href="./maura-gancitano/">Gancitano</a><a href="./edizioni.html">Edizioni</a><a href="./formazione.html">Formazione</a><a href="./eventi-festival.html">Eventi</a><a href="./contatti/">Contatti</a><a class="nav-shop" href="https://shop.tlon.it/">Shop</a></div>
 
 
     <main id="contenuto">
@@ -584,41 +195,16 @@
         </section>
     </main>
 
-    <footer>
-        <div class="footer-grid">
-            <div>
-                <div class="footer-brand">TLON</div>
-                <p class="footer-tagline">Un pianeta immaginario. Che esiste.</p>
-            </div>
-            <div class="footer-links">
-                <div class="footer-col">
-                    <h4>Progetto</h4>
-                    <a href="./il-progetto.html">Chi siamo</a>
-                    <a href="./contatti/">Contatti</a>
-                </div>
-                <div class="footer-col">
-                    <h4>Edizioni</h4>
-                    <a href="https://shop.tlon.it/edizioni-tlon/">Catalogo</a>
-                    <a href="https://shop.tlon.it/autori/">Autori</a>
-                </div>
-                <div class="footer-col">
-                    <h4>Attività</h4>
-                    <a href="./eventi-festival.html">Eventi</a>
-                    <a href="./formazione.html">Formazione</a>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© 2026 Tlon | Tlon srl | Sede legale: Via Federico Nansen, 14 — 00154 Roma<br>
-            P.IVA: 13583341006 | C.F.: 13583341006 | REA: RM – 1458496 | <a href="./privacy.html" style="color: rgba(255,255,255,0.6);">Privacy Policy</a></p>
-            <div class="footer-social">
-                <a href="https://www.instagram.com/tlon.it/" target="_blank">Instagram</a>
-                <a href="https://www.facebook.com/associazionetlon" target="_blank">Facebook</a>
-                <a href="https://www.youtube.com/c/AssociazioneTlon/videos" target="_blank">YouTube</a>
-                <a href="https://www.tlonletter.it" target="_blank">Substack</a>
-            </div>
-        </div>
-    </footer>
+    <footer class="casa-piede">
+<div class="footer-grid">
+<div><div class="footer-brand">TLON</div><p class="footer-tagline">Un pianeta immaginario. Che esiste.</p></div>
+<div class="footer-links"><div class="footer-col"><h3>Progetto</h3><a href="./il-progetto.html">Chi siamo</a><a href="./librerie.html">Librerie</a><a href="./contatti/">Contatti</a><a href="./privacy.html">Privacy</a></div><div class="footer-col"><h3>Pensare</h3><a href="./eventi-festival.html">Eventi</a><a href="./podcast.html">Podcast</a><a href="./enciclopedia/">Enciclopedia</a><a href="https://www.tlonletter.it">Tlonletter</a></div><div class="footer-col"><h3>Leggere</h3><a href="./edizioni.html">Edizioni Tlon</a><a href="https://shop.tlon.it/catalogo/casa-editrice/">Il catalogo</a><a href="https://shop.tlon.it/autori/">Autori</a><a href="https://shop.tlon.it/">Shop</a></div></div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 Tlon Srl | Sede legale: Via Federico Nansen, 14 — 00154 Roma | P.IVA: 13583341006</p>
+<div class="footer-social"><a href="https://www.instagram.com/tlon.it/">Instagram</a><a href="https://www.facebook.com/associazionetlon">Facebook</a><a href="https://www.youtube.com/c/AssociazioneTlon/videos">YouTube</a></div>
+</div>
+</footer>
 
     <script>
         // Scroll reveal

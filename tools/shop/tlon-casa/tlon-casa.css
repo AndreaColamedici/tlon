@@ -1,0 +1,92 @@
+/* Lo shop nella casa di Tlon. Token identici a assets/css/casa.css di tlon.it (tools/MASTER.md). */
+@font-face { font-family: 'Bricolage Grotesque'; src: url(font/BricolageGrotesque-200-800-latin.woff2) format('woff2'); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans'; src: url(font/IBMPlexSans-var-latin.woff2) format('woff2'); font-weight: 100 700; font-display: swap; }
+:root {
+  --fondo: #F2F4F3; --foglio: #FFF; --inchiostro: #0E1116; --grafite: #3A3F47; --nebbia: #626870; --linea: #D3D7D5;
+  --segnale: #C72B2C; --segnale-notte: #F0605C;
+  --display: 'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif; --testo: 'IBM Plex Sans',system-ui,sans-serif;
+  --casa-pad: clamp(1.25rem,4vw,3rem);
+  /* la tavolozza di Astra prende i colori di casa */
+  --ast-global-color-0: #0E1116 !important; --ast-global-color-1: #C72B2C !important;
+  --ast-global-color-2: #C72B2C !important; --ast-global-color-3: #0E1116 !important;
+}
+@view-transition { navigation: auto; }
+
+body, body.ast-separate-container, .ast-separate-container .ast-article-single, .ast-separate-container .ast-woocommerce-container { background: var(--fondo) !important; color: var(--inchiostro); font-family: var(--testo); }
+body :is(button, input, select, textarea, .button, .menu-link, .price, p, li, td, th, label) { font-family: var(--testo); }
+body :is(h1, h2, h3, h4, .entry-title, .woocommerce-loop-product__title) { font-family: var(--display) !important; font-weight: 400 !important; letter-spacing: -.02em; color: var(--inchiostro) !important; }
+:focus-visible { outline: 2px solid var(--segnale) !important; outline-offset: 3px; }
+
+/* barra di casa */
+.casa-barra { display: flex; gap: clamp(1rem,2.2vw,2rem); padding: 0 var(--casa-pad); background: var(--inchiostro); overflow-x: auto; scrollbar-width: none; }
+.casa-barra a { flex: none; padding: 12px 0; font: 400 .9rem/1.2 var(--testo); color: var(--fondo); text-decoration: none; }
+.casa-barra a:hover { color: var(--segnale-notte); }
+.casa-barra .casa-barra-casa { font-weight: 600; }
+
+/* testata */
+.custom-logo { content: url(tlon-logo.png); width: 112px !important; height: auto !important; }
+:is(.ast-above-header-bar, .ast-primary-header-bar, .main-header-bar, .ast-below-header-bar, .ast-below-header, .ast-mobile-header-content) { background: var(--fondo) !important; }
+.ast-primary-header-bar { border-bottom: 1px solid var(--linea) !important; }
+.ast-above-header-bar, .ast-below-header-bar { border: 0 !important; }
+.ast-header-html-2 p { font: 400 1rem/1.3 var(--testo) !important; color: var(--grafite) !important; margin: 0; }
+.main-header-menu .menu-link { font-weight: 500 !important; }
+.main-header-menu .menu-item:hover > .menu-link, .main-header-menu .current-menu-item > .menu-link { color: var(--segnale) !important; }
+.menu-toggle.main-header-menu-toggle { background: var(--inchiostro) !important; border-radius: 0 !important; }
+:is(.ast-archive-entry-banner, .ast-title-bar-wrap) { background: var(--fondo) !important; }
+:is(.ast-archive-entry-banner, .ast-title-bar-wrap) * { color: var(--inchiostro) !important; }
+
+/* pulsanti */
+body :is(.button, .ast-custom-button, .single_add_to_cart_button, button[type="submit"], .checkout-button, #place_order) { background: var(--inchiostro) !important; color: var(--fondo) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; font-family: var(--testo) !important; font-weight: 500 !important; transition: background-color 140ms linear; }
+body :is(.button, .ast-custom-button, .single_add_to_cart_button, button[type="submit"], .checkout-button, #place_order):hover { background: var(--segnale) !important; }
+
+/* home: le fasce colorate prendono il fondo di casa */
+.home .vc_row-has-fill { background: var(--fondo) !important; }
+.home .vc_row-has-fill :is(h2, p, span, strong) { color: var(--inchiostro) !important; }
+.home .vc_row-has-fill a[style*="background"] { background: var(--inchiostro) !important; color: var(--fondo) !important; border-radius: 0 !important; }
+.home .vc_row-has-fill a[style*="background"]:hover { background: var(--segnale) !important; }
+.home .wpb_text_column h2 { text-align: left !important; font-size: clamp(2.2rem,5.5vw,4.6rem) !important; line-height: .95 !important; font-weight: 300 !important; }
+.home .vc_row-has-fill img { box-shadow: none !important; border-radius: 0 !important; }
+
+/* griglie di libri */
+.woocommerce ul.products li.product .ast-woo-product-category { color: var(--nebbia) !important; }
+.woocommerce ul.products li.product .woocommerce-loop-product__title { font-size: 1.15rem !important; line-height: 1.2 !important; font-weight: 500 !important; }
+.woocommerce ul.products li.product a:hover .woocommerce-loop-product__title { color: var(--segnale) !important; }
+.price, .price ins, .price .amount { color: var(--inchiostro) !important; }
+.awl-label-text { background: var(--inchiostro) !important; }
+.page-numbers .page-numbers { border-radius: 0 !important; border-color: var(--linea) !important; }
+.page-numbers .page-numbers.current { background: var(--inchiostro) !important; color: var(--fondo) !important; }
+
+/* scheda del libro */
+.single-product div.product .product_title { font-size: clamp(2rem,3.6vw,3.4rem) !important; line-height: 1 !important; font-weight: 300 !important; text-wrap: balance; }
+.single-product div.product .price { font-size: 1.5rem !important; }
+.casa-parole { margin: 28px 0 0; padding: 24px; background: var(--foglio); clear: both; }
+.casa-parole h2 { font-size: 1.2rem !important; margin: 0 0 10px !important; }
+.casa-parole-elenco { display: flex; flex-wrap: wrap; gap: .1em .6em; margin: 0; font: 300 clamp(1.4rem,2.2vw,1.9rem)/1.2 var(--display) !important; letter-spacing: -.02em; }
+.casa-parole-elenco a, .casa-voce { color: var(--inchiostro); text-decoration: none; }
+.casa-voce { display: inline-block; margin-top: 14px; border-bottom: 1px solid var(--segnale); }
+.casa-parole-elenco a:hover, .casa-voce:hover { color: var(--segnale); }
+
+/* l'indice prima del piede */
+.casa-indice { padding: clamp(3.5rem,8vw,7rem) var(--casa-pad); background: var(--foglio); }
+.casa-indice h2 { font-size: clamp(2.6rem,7vw,6rem) !important; font-weight: 300 !important; line-height: .92; margin: 0 0 32px; }
+.casa-indice .casa-parole-elenco { font-size: clamp(1.4rem,2.6vw,2.3rem) !important; }
+
+/* piede: resta quello dell'editore, con i dati di Edizioni Tlon srl */
+.site-footer, .site-footer :is(.site-above-footer-wrap, .site-primary-footer-wrap, .site-below-footer-wrap) { background: var(--inchiostro) !important; border-color: #2A2F37 !important; }
+.site-footer :is(p, span, .menu-link, a, h2, div) { color: var(--fondo) !important; font-family: var(--testo) !important; }
+.site-footer a:hover, .site-footer a:hover span { color: var(--segnale-notte) !important; }
+.site-footer .ast-custom-button { background: var(--fondo) !important; color: var(--inchiostro) !important; }
+.site-footer img[src*="Natale"] { content: url(tlon-logo-chiaro.png); width: 150px; height: auto; }
+.site-footer svg { fill: var(--fondo); }
+
+/* residui dell'ottanio, scritti a mano nel tema */
+body .site-content a:not(.button, .casa-parole-elenco a, .woocommerce-loop-product__link) { color: var(--inchiostro); }
+body .site-content a:not(.button):hover, .site-header a:hover { color: var(--segnale); }
+.site-header :is(.ast-header-html-1, .ast-header-html-1 a), .site-header .ast-icon svg { color: var(--inchiostro) !important; fill: var(--inchiostro); }
+.woocommerce :is(.woocommerce-message, .woocommerce-info), .woocommerce-tabs ul.tabs li.active::before { border-top-color: var(--segnale) !important; background-color: var(--foglio); }
+.woocommerce-tabs ul.tabs li.active::before { background: var(--segnale) !important; }
+.tlon-car button, .woocommerce-info::before { background-color: var(--inchiostro) !important; color: var(--fondo) !important; }
+.woocommerce-info::before { background: none !important; color: var(--segnale) !important; }
+/* un solo margine per tutte le fasce della home */
+.home .vc_row:not(.vc_inner) > .vc_column_container > .vc_column-inner { padding-left: var(--casa-pad) !important; padding-right: var(--casa-pad) !important; }
+.home .vc_row-has-fill:has(h2) { padding-top: 24px !important; padding-bottom: 0 !important; }

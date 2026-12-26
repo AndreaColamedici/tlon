@@ -1,0 +1,40 @@
+/* L'indice analitico del catalogo, in edizioni.html */
+.indice { padding: calc(72px + clamp(2rem,5vw,4.5rem)) var(--pad) clamp(4rem,8vw,7rem); max-width: calc(var(--max) + 2*var(--pad)); margin: 0 auto; }
+.indice-testa { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(300px,1fr); gap: 24px 64px; align-items: end; margin-bottom: clamp(2.5rem,5vw,4.5rem); }
+.indice h1 { font: 300 clamp(3.2rem,9vw,8.5rem)/.88 var(--display); letter-spacing: -.035em; grid-row: span 2; }
+.indice-testa p { font-size: 1.2rem; line-height: 1.45; max-width: 40ch; }
+.indice-cerca label { display: block; font-size: .95rem; color: var(--grafite); margin-bottom: 6px; }
+.indice-cerca input { width: 100%; padding: 14px 16px; border: 1px solid var(--inchiostro); border-radius: 0; background: var(--foglio); font: 400 1.1rem var(--testo); color: inherit; }
+.indice-corpo { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 64px; align-items: start; }
+.parole { list-style: none; display: flex; flex-wrap: wrap; gap: .1em .55em; font: 300 clamp(1.65rem,3.1vw,2.9rem)/1.14 var(--display); letter-spacing: -.02em; }
+.parole a { display: block; padding: .06em 0; transition: color 140ms linear; }
+.parole a:hover { color: var(--segnale); }
+.parole a[aria-current] { color: var(--segnale); font-weight: 600; font-stretch: 88%; }
+.parole.breve .oltre, .parole [hidden] { display: none; }
+.indice-tutte { margin-top: 32px; padding: 16px 24px; border: 1px solid var(--inchiostro); background: transparent; color: inherit; font: 500 1rem/1 var(--testo); cursor: pointer; }
+.indice-tutte:hover { color: var(--segnale); border-color: var(--segnale); }
+.indice-vuoto { font-size: 1.2rem; } .indice-vuoto a { border-bottom: 1px solid var(--segnale); }
+.scheda-libro { position: sticky; top: 96px; background: var(--foglio); padding: 20px; font: 400 1rem/1.5 var(--testo); letter-spacing: 0; }
+.scheda-libro .riga { display: grid; gap: 16px; }
+.scheda-libro img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--linea); }
+.scheda-libro h2 { font: 500 1.3rem/1.15 var(--display); }
+.scheda-libro .di { color: var(--grafite); margin-top: 6px; }
+.scheda-libro blockquote { margin: 16px 0 0; font-size: .98rem; }
+.scheda-libro .azioni { display: grid; gap: 10px; margin-top: 18px; }
+.scheda-libro .compra { padding: 15px 18px; background: var(--inchiostro); color: var(--fondo); font-weight: 500; text-align: center; }
+.scheda-libro .compra:hover { background: var(--segnale); }
+.scheda-libro .voce { text-align: center; border-bottom: 1px solid var(--segnale); justify-self: center; }
+@media (max-width: 960px) {
+  .indice-testa, .indice-corpo { grid-template-columns: minmax(0,1fr); }
+  .indice h1 { grid-row: auto; }
+  .parole .scheda-libro { position: static; flex: 0 0 100%; margin: 10px 0 18px; }
+  .scheda-libro .riga { grid-template-columns: 110px 1fr; }
+}
+/* sotto l'indice */
+.chi { background: var(--foglio); padding: clamp(4rem,8vw,7rem) var(--pad); }
+.chi p { max-width: var(--max); margin: 0 auto; font: 300 clamp(1.4rem,2.5vw,2.3rem)/1.3 var(--display); letter-spacing: -.015em; }
+.chi em { font-style: normal; font-weight: 600; }
+.collana-numero, .linea-editoriale::before { display: none; }
+.collana-nome a:hover, .mancavano h3 a:hover { color: var(--segnale); }
+.collana-item:hover { transform: none; } .collana-item::before { display: none; }
+.collana-item:hover :is(.collana-nome,.collana-desc) { color: inherit; }

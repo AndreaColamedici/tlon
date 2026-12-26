@@ -6,6 +6,7 @@ footer, media query e il blocco prefers-reduced-motion. Le pagine aggiungono
 in coda le proprie regole specifiche.
 """
 import html, json, datetime
+from tema_interno import applica
 
 NAV_IT = [('./il-progetto.html', 'Il Progetto'), ('./andrea-colamedici/', 'Colamedici'),
           ('./maura-gancitano/', 'Gancitano'), ('./edizioni.html', 'Edizioni'), ('./formazione.html', 'Formazione'),
@@ -143,7 +144,7 @@ def guscio(lang, nav, attiva, css, jsonld, title, desc, canonical, ogimg,
     if metodo:
         blocco_metodo = ('<section class="metodo"><h2>%s</h2>%s</section>'
                          % (html.escape(metodo[0]), ''.join('<p>%s</p>' % p for p in metodo[1])))
-    return """<!DOCTYPE html>
+    pagina = """<!DOCTYPE html>
 <html lang="{lang}">
 <head>
 <meta charset="UTF-8">
@@ -204,3 +205,5 @@ def guscio(lang, nav, attiva, css, jsonld, title, desc, canonical, ogimg,
            progetto=E['progetto'], progetto_url=E['progetto_url'],
            contatti=E['contatti'], contatti_url=E['contatti_url'],
            script_header=SCRIPT_HEADER, script=script)
+    # testata, piede e colori vengono dal guscio comune
+    return applica(pagina, canonical.split('tlon.it/', 1)[1])

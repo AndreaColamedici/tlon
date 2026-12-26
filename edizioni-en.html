@@ -29,326 +29,191 @@
     <meta name="twitter:description" content="Independent Italian publisher since 2016. Its list includes Anne Carson, Nobel Prize in Literature 2026, Gerda Lerner, Élisabeth Badinter, Donna Haraway, Naomi Wolf, Peter Sloterdijk.">
     <meta name="twitter:image" content="https://www.tlon.it/assets/images/og-tlon-en.png">
     <link rel="stylesheet" href="/assets/fonts/fonts.css">
-    <link rel="stylesheet" href="/tlonletter.css">
     <style>
-        :root {
-            --bianco: #ffffff;
-            --nero: #0a0a0a;
-            --ottanio: #2a6b6b;
-            --ottanio-scuro: #1a4848;
-            --grigio: #6b6b6b;
-            --grigio-chiaro: #e5e5e5;
-            --crema: #f8f6f3;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        /* le dimensioni in HTML servono a evitare il salto del layout: qui
-           si preserva il rapporto d'aspetto quando la larghezza è fluida */
-        img { height: auto; }
-
-        html { font-size: 16px; scroll-behavior: smooth; }
-        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--nero); color: var(--bianco); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-        ::selection { background: var(--ottanio); color: var(--bianco); }
-        a { color: inherit; text-decoration: none; }
-
-        .cursor { width: 20px; height: 20px; border: 2px solid var(--ottanio); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, background 0.2s ease; mix-blend-mode: difference; }
-        .cursor.hover { width: 60px; height: 60px; background: var(--bianco); border-color: var(--bianco); }
-
-        header { position: fixed; top: 0; left: 0; right: 0; z-index: 1002; padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; mix-blend-mode: difference; }
-        header.menu-open { background: var(--nero); mix-blend-mode: normal; }
-        header.menu-open .logo img { filter: invert(1); }
-        .logo img { height: 24px; filter: invert(1); }
-        nav { flex-wrap: nowrap; display: flex; gap: clamp(0.9rem, 1.9vw, 2.6rem); }
-        nav a { white-space: nowrap; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.5; transition: opacity 0.3s ease; }
-        nav a:hover { opacity: 1; }
-
-        .lang-switch { display: flex; gap: 0.5rem; align-items: center; margin-left: 2rem; padding-left: 2rem; border-left: 1px solid rgba(255,255,255,0.2); }
-        .lang-switch a { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); transition: opacity 0.3s ease; }
-        .lang-switch a:hover, .lang-switch a.active { color: var(--bianco); }
-        .lang-switch a.active { color: var(--ottanio); }
-
-        .hamburger { display: none; flex-direction: column; justify-content: center; align-items: center; width: 32px; height: 32px; cursor: pointer; position: relative; z-index: 1003; }
-        .hamburger span { display: block; width: 24px; height: 2px; background: var(--bianco); margin: 3px 0; transition: all 0.3s ease; }
-        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-        .hamburger.active span:nth-child(2) { opacity: 0; }
-        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -6px); }
-        .hamburger.active span { background: var(--bianco); mix-blend-mode: normal; }
-
-        .mobile-menu { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: var(--nero); z-index: 1000; flex-direction: column; justify-content: center; align-items: center; gap: 2rem; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
-        .mobile-menu.active { opacity: 1; pointer-events: auto; }
-        .mobile-menu a { font-family: 'Instrument Serif', serif; font-size: 2rem; font-style: italic; color: var(--bianco); opacity: 0; transform: translateY(20px); transition: all 0.4s ease, color 0.3s ease; }
-        .mobile-menu-lang {
-            display: flex;
-            gap: 2.5rem;
-            margin-top: 1.5rem;
-        }
-        .mobile-menu-lang a {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.8rem;
-            font-style: normal;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-        }
-        .mobile-menu.active a { opacity: 1; transform: translateY(0); }
-        .mobile-menu.active a:nth-child(1) { transition-delay: 0.1s; }
-        .mobile-menu.active a:nth-child(2) { transition-delay: 0.15s; }
-        .mobile-menu.active a:nth-child(3) { transition-delay: 0.2s; }
-        .mobile-menu.active a:nth-child(4) { transition-delay: 0.25s; }
-        .mobile-menu.active a:nth-child(5) { transition-delay: 0.3s; }
-        .mobile-menu.active a:nth-child(6) { transition-delay: 0.35s; }
-        .mobile-menu.active a:nth-child(7) { transition-delay: 0.4s; }
-        .mobile-menu.active a:nth-child(8) { transition-delay: 0.45s; }
-        .mobile-menu a:hover { color: var(--ottanio); }
-
-        .hero { min-height: 100vh; display: flex; align-items: center; padding: 10rem 3rem 8rem; background: var(--nero); position: relative; }
-        .hero-content { max-width: 1400px; margin: 0 auto; }
-        .hero-label { font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 4rem; opacity: 0; transform: translateX(-20px); animation: fadeInLeft 0.8s ease forwards; animation-delay: 0.2s; }
-        @keyframes fadeInLeft { to { opacity: 1; transform: translateX(0); } }
-        .hero-text { font-family: 'Instrument Serif', serif; font-size: clamp(2rem, 4.5vw, 3.8rem); line-height: 1.35; color: var(--bianco); }
-        .hero-text em { font-style: italic; color: var(--ottanio); }
-        .hero-text .highlight { color: var(--ottanio); }
-        .hero-text .word { display: inline-block; opacity: 0; transform: translateY(50px); animation: wordReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes wordReveal { to { opacity: 1; transform: translateY(0); } }
-
-        .marquee-section { padding: 5rem 0; background: var(--nero); border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); overflow: hidden; }
-        .marquee { display: flex; animation: scroll-left 60s linear infinite; }
-        .marquee:hover { animation-play-state: paused; }
-        @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-        .marquee-item { flex-shrink: 0; padding: 0 3rem; font-family: 'Instrument Serif', serif; font-size: clamp(1.8rem, 4vw, 3rem); font-style: italic; color: rgba(255,255,255,0.12); white-space: nowrap; transition: color 0.4s ease; cursor: default; }
-        .marquee-item:hover { color: var(--ottanio); }
-        .marquee-dot { flex-shrink: 0; width: 8px; height: 8px; background: var(--ottanio); border-radius: 50%; margin: auto 1.5rem; opacity: 0.3; }
-
-        .numeri { padding: 10rem 3rem; background: var(--bianco); color: var(--nero); }
-        .numeri-grid { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1200px; margin: 0 auto; }
-        .numero { text-align: center; padding: 3rem; position: relative; }
-        .numero::after { content: ''; position: absolute; right: 0; top: 20%; height: 60%; width: 1px; background: var(--grigio-chiaro); }
-        .numero:last-child::after { display: none; }
-        .numero-value { font-family: 'Instrument Serif', serif; font-size: clamp(4rem, 10vw, 7rem); font-style: italic; line-height: 1; color: var(--nero); opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
-        .numero.visible .numero-value { opacity: 1; transform: translateY(0); }
-        .numero-label { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grigio); margin-top: 1rem; }
-
-        .about-edizioni { position: relative; background: var(--bianco); overflow: hidden; }
-        .about-hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 8rem 3rem; position: relative; background: linear-gradient(180deg, var(--bianco) 0%, var(--crema) 100%); }
-        .about-hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--ottanio), transparent); }
-        .about-hero-content { max-width: 900px; text-align: center; }
-        .about-hero-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.4em; text-transform: uppercase; color: var(--ottanio); margin-bottom: 3rem; opacity: 0; transform: translateY(20px); transition: all 0.8s ease; }
-        .about-hero-label.visible { opacity: 1; transform: translateY(0); }
-        .about-hero-title { font-family: 'Instrument Serif', serif; font-size: clamp(4rem, 12vw, 10rem); font-weight: 400; line-height: 0.9; color: var(--nero); margin-bottom: 4rem; opacity: 0; transform: translateY(60px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
-        .about-hero-title.visible { opacity: 1; transform: translateY(0); }
-        .about-hero-title em { font-style: italic; color: var(--ottanio); display: block; }
-        .about-hero-text { font-size: 1.25rem; line-height: 2.2; color: var(--grigio); max-width: 750px; margin: 0 auto; opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s; }
-        .about-hero-text.visible { opacity: 1; transform: translateY(0); }
-
-        .linea-editoriale { padding: 12rem 3rem; background: var(--nero); color: var(--bianco); position: relative; overflow: hidden; }
-        .linea-editoriale::before { content: 'PHILOSOPHY'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: 'Instrument Serif', serif; font-size: clamp(8rem, 25vw, 20rem); font-style: italic; color: rgba(255,255,255,0.02); white-space: nowrap; pointer-events: none; }
-        .linea-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.5fr; gap: 8rem; align-items: center; position: relative; z-index: 1; }
-        .linea-title-wrapper { position: sticky; top: 30vh; }
-        .linea-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.4em; text-transform: uppercase; color: var(--ottanio); margin-bottom: 2rem; opacity: 0; transform: translateX(-30px); transition: all 0.8s ease; }
-        .linea-label.visible { opacity: 1; transform: translateX(0); }
-        .linea-title { font-family: 'Instrument Serif', serif; font-size: clamp(3rem, 7vw, 5rem); font-weight: 400; line-height: 1.1; opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
-        .linea-title.visible { opacity: 1; transform: translateY(0); }
-        .linea-title em { font-style: italic; color: var(--ottanio); }
-        .linea-text { font-size: 1.15rem; line-height: 2.2; color: rgba(255,255,255,0.7); opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
-        .linea-text.visible { opacity: 1; transform: translateY(0); }
-
-        .collane-section { padding: 10rem 0; background: var(--crema); position: relative; }
-        .collane-header { text-align: center; padding: 0 3rem 8rem; }
-        .collane-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.4em; text-transform: uppercase; color: var(--ottanio); margin-bottom: 2rem; }
-        .collane-title { font-family: 'Instrument Serif', serif; font-size: clamp(3rem, 8vw, 6rem); font-weight: 400; color: var(--nero); }
-        .collane-title em { font-style: italic; color: var(--ottanio); }
-        .collane-grid { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 1400px; margin: 0 auto; }
-        .collana-item { padding: 4rem; border: 1px solid transparent; border-top-color: var(--grigio-chiaro); position: relative; overflow: hidden; transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); cursor: default; }
-        .collana-item:nth-child(odd) { border-right-color: var(--grigio-chiaro); }
-        .collana-item::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, var(--ottanio) 0%, var(--ottanio-scuro) 100%); opacity: 0; transition: opacity 0.6s ease; z-index: 0; }
-        .collana-item:hover::before { opacity: 1; }
-        .collana-item:hover { transform: scale(1.02); z-index: 2; box-shadow: 0 30px 60px rgba(0,0,0,0.15); }
-        .collana-item:hover .collana-nome, .collana-item:hover .collana-desc { color: var(--bianco); }
-        .collana-item:hover .collana-numero { color: rgba(255,255,255,0.2); }
-        .collana-content { position: relative; z-index: 1; }
-        .collana-numero { font-family: 'Instrument Serif', serif; font-size: 6rem; font-style: italic; line-height: 1; color: var(--grigio-chiaro); position: absolute; top: -1rem; right: 2rem; transition: color 0.6s ease; }
-        .collana-nome { font-family: 'Instrument Serif', serif; font-size: 2rem; font-style: italic; color: var(--nero); margin-bottom: 1.5rem; transition: color 0.6s ease; }
-        .collana-desc { font-size: 0.95rem; line-height: 1.9; color: var(--grigio); transition: color 0.6s ease; }
-
-        .libri { padding: 12rem 0; background: var(--nero); }
-        .libri-header { max-width: 1400px; margin: 0 auto 5rem; padding: 0 3rem; }
-        .libri-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.4em; text-transform: uppercase; color: var(--ottanio); margin-bottom: 2rem; }
-        .libri-header h2 { font-family: 'Instrument Serif', serif; font-size: clamp(3rem, 6vw, 5rem); font-weight: 400; margin-bottom: 1.5rem; }
-        .libri-header h2 em { font-style: italic; color: var(--ottanio); }
-        .libri-header p { font-size: 1.1rem; color: rgba(255,255,255,0.5); max-width: 600px; line-height: 1.8; }
-        .libri-scroll { display: flex; gap: 2.5rem; padding: 2rem 3rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-        .libri-scroll::-webkit-scrollbar { display: none; }
-        .libro-card { flex-shrink: 0; width: 280px; scroll-snap-align: start; transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
-        .libro-card:hover { transform: translateY(-15px); }
-        .libro-cover { width: 100%; aspect-ratio: 2/3; overflow: hidden; margin-bottom: 1.5rem; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,0.4); transition: box-shadow 0.6s ease; }
-        .libro-card:hover .libro-cover { box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
-        .libro-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
-        .libro-card:hover .libro-cover img { transform: scale(1.05); }
-        .libro-info { text-align: center; }
-        .libro-title { font-family: 'Instrument Serif', serif; font-size: 1.3rem; font-style: italic; line-height: 1.3; margin-bottom: 0.5rem; color: var(--bianco); }
-        .libro-author { font-size: 0.85rem; color: rgba(255,255,255,0.5); letter-spacing: 0.05em; }
-
-        .catalogo-link { padding: 8rem 3rem; background: var(--bianco); text-align: center; }
-        .catalogo-link-content { max-width: 700px; margin: 0 auto; }
-        .catalogo-link-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.4em; text-transform: uppercase; color: var(--ottanio); margin-bottom: 2rem; }
-        .catalogo-link-text { font-family: 'Instrument Serif', serif; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.6; color: var(--nero); margin-bottom: 3rem; }
-        .catalogo-link-btn { display: inline-block; padding: 1.4rem 3.5rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; background: var(--ottanio); color: var(--bianco); border: 1px solid var(--ottanio); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); position: relative; overflow: hidden; }
-        .catalogo-link-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--nero); transition: left 0.5s cubic-bezier(0.16, 1, 0.3, 1); z-index: -1; }
-        .catalogo-link-btn:hover::before { left: 0; }
-        .catalogo-link-btn:hover { border-color: var(--nero); }
-
-        .team { padding: 10rem 3rem; background: var(--crema); color: var(--nero); }
-        .team-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 6rem; }
-        .team-intro h2 { font-family: 'Instrument Serif', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; margin-bottom: 1.5rem; }
-        .team-intro h2 em { font-style: italic; color: var(--ottanio); }
-        .team-intro p { font-size: 1rem; line-height: 1.9; color: var(--grigio); }
-        .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--grigio-chiaro); }
-        .team-member { padding: 2rem; background: var(--crema); transition: background 0.4s ease; }
-        .team-member:hover { background: var(--bianco); }
-        .team-member:last-child:nth-child(odd) { grid-column: 1 / -1; }
-        .team-name { font-family: 'Instrument Serif', serif; font-size: 1.3rem; margin-bottom: 0.4rem; color: var(--nero); }
-        .team-role { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ottanio); }
-
-        .cta { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 6rem 3rem; background: var(--nero); position: relative; overflow: hidden; }
-        .cta-bg { position: absolute; width: 100%; height: 100%; }
-        .cta-glow { position: absolute; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(42, 107, 107, 0.25) 0%, transparent 60%); animation: float 12s ease-in-out infinite; }
-        .cta-glow:nth-child(1) { top: -300px; left: -200px; }
-        .cta-glow:nth-child(2) { bottom: -300px; right: -200px; animation-delay: -6s; }
-        @keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(50px, -50px) scale(1.15); } }
-        .cta-content { position: relative; z-index: 1; text-align: center; }
-        .cta-title { font-family: 'Instrument Serif', serif; font-size: clamp(4rem, 12vw, 9rem); font-weight: 400; line-height: 0.9; margin-bottom: 2rem; }
-        .cta-title em { font-style: italic; color: var(--ottanio); }
-        .cta-sub { font-size: 1.1rem; color: rgba(255,255,255,0.5); max-width: 600px; margin: 0 auto 4rem; line-height: 1.8; }
-        .cta-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
-        .cta-btn { padding: 1.4rem 3.5rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.2); color: var(--bianco); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); position: relative; overflow: hidden; }
-        .cta-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--ottanio); transition: left 0.5s cubic-bezier(0.16, 1, 0.3, 1); z-index: -1; }
-        .cta-btn:hover::before { left: 0; }
-        .cta-btn:hover { border-color: var(--ottanio); }
-        .cta-btn.primary { background: var(--ottanio); border-color: var(--ottanio); }
-        .cta-btn.primary::before { background: var(--bianco); }
-        .cta-btn.primary:hover { color: var(--nero); }
-        .cta-contact { margin-top: 5rem; padding-top: 3rem; border-top: 1px solid rgba(255,255,255,0.08); }
-        .cta-contact-label { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 1.5rem; }
-        .cta-contact-links { display: flex; gap: 3rem; justify-content: center; }
-        .cta-contact-link { font-family: 'Instrument Serif', serif; font-size: 1.3rem; font-style: italic; color: var(--ottanio); transition: color 0.3s ease; }
-        .cta-contact-link:hover { color: var(--bianco); }
-
-        footer { padding: 2rem 3rem; background: var(--nero); border-top: 1px solid rgba(255,255,255,0.05); }
-        .footer-content { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-        .footer-back { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.3); transition: color 0.3s ease; }
-        .footer-back:hover { color: var(--bianco); }
-        .footer-links { display: flex; gap: 2rem; }
-        .footer-links a { font-size: 0.75rem; color: rgba(255,255,255,0.3); transition: color 0.3s ease; }
-        .footer-links a:hover { color: var(--bianco); }
-
-        @media (max-width: 1000px) {
-            .numeri-grid { grid-template-columns: repeat(2, 1fr); }
-            .numero:nth-child(2)::after { display: none; }
-            .linea-container { grid-template-columns: 1fr; gap: 4rem; }
-            .linea-title-wrapper { position: relative; top: 0; }
-            .collane-grid { grid-template-columns: 1fr; }
-            .collana-item { border-right-color: transparent !important; }
-            .team-container { grid-template-columns: 1fr; gap: 3rem; }
-            .team-grid { grid-template-columns: 1fr; }
-        }
-
-        @media (max-width: 900px) {
-            nav { flex-wrap: nowrap; display: none; }
-            .hamburger { display: flex; }
-            .mobile-menu { display: flex; }
-            .lang-switch { display: none; }
-        }
-
-        @media (max-width: 768px) {
-            header { padding: 1.5rem; }
-            .cursor { display: none; }
-            .hero { padding: 8rem 1.5rem 5rem; }
-            .hero-label { margin-bottom: 2rem; }
-            .numeri-grid { grid-template-columns: 1fr; }
-            .numero::after { display: none; }
-            .about-hero { padding: 6rem 1.5rem; min-height: auto; }
-            .linea-editoriale { padding: 6rem 1.5rem; }
-            .collane-section { padding: 6rem 0; }
-            .collane-header { padding: 0 1.5rem 4rem; }
-            .collana-item { padding: 3rem 1.5rem; }
-            .collana-numero { font-size: 4rem; right: 1rem; }
-            .libro-card { width: 220px; }
-            .libri-header { padding: 0 1.5rem; }
-            .catalogo-link { padding: 5rem 1.5rem; }
-        }
-    
-        /* Rispetta la preferenza di sistema per il movimento ridotto:
-           orbite, particelle, parallasse e reveal diventano istantanei. */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.001ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.001ms !important;
-                scroll-behavior: auto !important;
-            }
-            .reveal { opacity: 1 !important; transform: none !important; }
-        }
-
-        .skip-link {
-            position: absolute; left: -9999px; top: 0; z-index: 3000;
-            background: #0a0a0a; color: #ffffff; padding: 0.75rem 1.25rem;
-            font-size: 0.85rem; letter-spacing: 0.05em;
-        }
-        .skip-link:focus { left: 0; }
-        :focus-visible { outline: 2px solid #2a6b6b; outline-offset: 3px; }
-
-        .mancavano { padding: 10rem 3rem; background: var(--bianco); color: var(--nero); }
-        .mancavano-inner { max-width: 1100px; margin: 0 auto; }
-        .mancavano h2 { font-family: 'Instrument Serif', serif; font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 400; line-height: 1.05; margin-bottom: 4rem; }
-        .mancavano h2 em { font-style: italic; color: var(--ottanio); }
-        .mancavano ol { list-style: none; }
-        .mancavano li { display: grid; grid-template-columns: 6rem 1fr; gap: 2rem; padding: 2rem 0; border-top: 1px solid var(--grigio-chiaro); }
-        .mancavano-anno { font-size: 0.95rem; color: var(--ottanio); padding-top: 0.5rem; }
-        .mancavano h3 { font-family: 'Instrument Serif', serif; font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 400; line-height: 1.25; }
-        .mancavano li p { font-size: 1rem; line-height: 1.7; color: var(--grigio); margin-top: 0.5rem; }
-        @media (max-width: 768px) {
-            .mancavano { padding: 5rem 1.5rem; }
-            .mancavano li { grid-template-columns: 1fr; gap: 0.25rem; }
-        }
+.hero { min-height: 100vh; display: flex; align-items: center; padding: 10rem 3rem 8rem; background: var(--fondo); position: relative; }
+.hero-content { max-width: 1400px; margin: 0 auto; }
+.hero-label { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--nebbia); margin-bottom: 4rem; opacity: 0; transform: translateX(-20px); animation: fadeInLeft 0.8s ease forwards; animation-delay: 0.2s; }
+@keyframes fadeInLeft {to { opacity: 1; transform: translateX(0); }}
+.hero-text { font-family: var(--display); font-size: clamp(2rem, 4.5vw, 3.8rem); line-height: 1.35; color: var(--inchiostro); }
+.hero-text em { font-style: normal; color: var(--segnale); }
+.hero-text .highlight { color: var(--segnale); }
+.hero-text .word { display: inline-block; opacity: 0; transform: translateY(50px); animation: wordReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+@keyframes wordReveal {to { opacity: 1; transform: translateY(0); }}
+.marquee-section { padding: 5rem 0; background: var(--fondo); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); overflow: hidden; }
+.marquee { display: flex; animation: scroll-left 60s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes scroll-left {0% { transform: translateX(0); } 100% { transform: translateX(-50%); }}
+.marquee-item { flex-shrink: 0; padding: 0 3rem; font-family: var(--display); font-size: clamp(1.8rem, 4vw, 3rem); font-style: normal; color: var(--linea); white-space: nowrap; transition: color 0.4s ease; cursor: default; }
+.marquee-item:hover { color: var(--segnale); }
+.marquee-dot { flex-shrink: 0; width: 8px; height: 8px; background: var(--segnale); border-radius: 50%; margin: auto 1.5rem; opacity: 0.3; }
+.numeri { padding: 10rem 3rem; background: var(--foglio); color: var(--inchiostro); }
+.numeri-grid { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1200px; margin: 0 auto; }
+.numero { text-align: center; padding: 3rem; position: relative; }
+.numero::after { content: ''; position: absolute; right: 0; top: 20%; height: 60%; width: 1px; background: var(--grigio-chiaro); }
+.numero:last-child::after { display: none; }
+.numero-value { font-family: var(--display); font-size: clamp(4rem, 10vw, 7rem); font-style: normal; line-height: 1; color: var(--inchiostro); opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+.numero.visible .numero-value { opacity: 1; transform: translateY(0); }
+.numero-label { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--grafite); margin-top: 1rem; }
+.about-edizioni { position: relative; background: var(--foglio); overflow: hidden; }
+.about-hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 8rem 3rem; position: relative; background: none; }
+.about-hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--segnale); }
+.about-hero-content { max-width: 900px; text-align: center; }
+.about-hero-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 3rem; opacity: 0; transform: translateY(20px); transition: all 0.8s ease; }
+.about-hero-label.visible { opacity: 1; transform: translateY(0); }
+.about-hero-title { font-family: var(--display); font-size: clamp(4rem, 12vw, 10rem); font-weight: 400; line-height: 0.9; color: var(--inchiostro); margin-bottom: 4rem; opacity: 0; transform: translateY(60px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+.about-hero-title.visible { opacity: 1; transform: translateY(0); }
+.about-hero-title em { font-style: normal; color: var(--segnale); display: block; }
+.about-hero-text { font-size: 1.25rem; line-height: 2.2; color: var(--grafite); max-width: 750px; margin: 0 auto; opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s; }
+.about-hero-text.visible { opacity: 1; transform: translateY(0); }
+.linea-editoriale { padding: 12rem 3rem; background: var(--fondo); color: var(--inchiostro); position: relative; overflow: hidden; }
+.linea-editoriale::before { display: none; }
+.linea-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.5fr; gap: 8rem; align-items: center; position: relative; z-index: 1; }
+.linea-title-wrapper { position: sticky; top: 30vh; }
+.linea-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 2rem; opacity: 0; transform: translateX(-30px); transition: all 0.8s ease; }
+.linea-label.visible { opacity: 1; transform: translateX(0); }
+.linea-title { font-family: var(--display); font-size: clamp(3rem, 7vw, 5rem); font-weight: 400; line-height: 1.1; opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+.linea-title.visible { opacity: 1; transform: translateY(0); }
+.linea-title em { font-style: normal; color: var(--segnale); }
+.linea-text { font-size: 1.15rem; line-height: 2.2; color: var(--grafite); opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+.linea-text.visible { opacity: 1; transform: translateY(0); }
+.collane-section { padding: 10rem 0; background: var(--fondo); position: relative; }
+.collane-header { text-align: center; padding: 0 3rem 8rem; }
+.collane-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 2rem; }
+.collane-title { font-family: var(--display); font-size: clamp(3rem, 8vw, 6rem); font-weight: 400; color: var(--inchiostro); }
+.collane-title em { font-style: normal; color: var(--segnale); }
+.collane-grid { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 1400px; margin: 0 auto; }
+.collana-item { padding: 4rem; border: 1px solid transparent; border-top-color: var(--linea); position: relative; overflow: hidden; transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); cursor: default; }
+.collana-item:nth-child(odd) { border-right-color: var(--linea); }
+.collana-item::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: none; opacity: 0; transition: opacity 0.6s ease; z-index: 0; }
+.collana-item:hover::before { opacity: 1; }
+.collana-item:hover { transform: scale(1.02); z-index: 2; }
+.collana-item:hover .collana-nome, .collana-item:hover .collana-desc { color: var(--inchiostro); }
+.collana-item:hover .collana-numero { color: var(--linea); }
+.collana-content { position: relative; z-index: 1; }
+.collana-numero { font-family: var(--display); font-size: 6rem; font-style: normal; line-height: 1; color: var(--linea); position: absolute; top: -1rem; right: 2rem; transition: color 0.6s ease; }
+.collana-nome { font-family: var(--display); font-size: 2rem; font-style: normal; color: var(--inchiostro); margin-bottom: 1.5rem; transition: color 0.6s ease; }
+.collana-desc { font-size: 0.95rem; line-height: 1.9; color: var(--grafite); transition: color 0.6s ease; }
+.libri { padding: 12rem 0; background: var(--fondo); }
+.libri-header { max-width: 1400px; margin: 0 auto 5rem; padding: 0 3rem; }
+.libri-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 2rem; }
+.libri-header h2 { font-family: var(--display); font-size: clamp(3rem, 6vw, 5rem); font-weight: 400; margin-bottom: 1.5rem; }
+.libri-header h2 em { font-style: normal; color: var(--segnale); }
+.libri-header p { font-size: 1.1rem; color: var(--grafite); max-width: 600px; line-height: 1.8; }
+.libri-scroll { display: flex; gap: 2.5rem; padding: 2rem 3rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.libri-scroll::-webkit-scrollbar { display: none; }
+.libro-card { flex-shrink: 0; width: 280px; scroll-snap-align: start; transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.libro-card:hover { transform: translateY(-15px); }
+.libro-cover { width: 100%; aspect-ratio: 2/3; overflow: hidden; margin-bottom: 1.5rem; position: relative; transition: box-shadow 0.6s ease; }
+.libro-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.libro-card:hover .libro-cover img { transform: scale(1.05); }
+.libro-info { text-align: center; }
+.libro-title { font-family: var(--display); font-size: 1.3rem; font-style: normal; line-height: 1.3; margin-bottom: 0.5rem; color: var(--inchiostro); }
+.libro-author { font-size: 0.85rem; color: var(--grafite); letter-spacing: 0.05em; }
+.catalogo-link { padding: 8rem 3rem; background: var(--foglio); text-align: center; }
+.catalogo-link-content { max-width: 700px; margin: 0 auto; }
+.catalogo-link-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 2rem; }
+.catalogo-link-text { font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.6; color: var(--inchiostro); margin-bottom: 3rem; }
+.catalogo-link-btn { display: inline-block; padding: 1.4rem 3.5rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; background: var(--segnale); color: var(--fondo); border: 1px solid var(--segnale); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); position: relative; overflow: hidden; }
+.catalogo-link-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--nero); transition: left 0.5s cubic-bezier(0.16, 1, 0.3, 1); z-index: -1; }
+.catalogo-link-btn:hover::before { left: 0; }
+.catalogo-link-btn:hover { border-color: var(--inchiostro); }
+.team { padding: 10rem 3rem; background: var(--fondo); color: var(--inchiostro); }
+.team-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 6rem; }
+.team-intro h2 { font-family: var(--display); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; margin-bottom: 1.5rem; }
+.team-intro h2 em { font-style: normal; color: var(--segnale); }
+.team-intro p { font-size: 1rem; line-height: 1.9; color: var(--grafite); }
+.team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--grigio-chiaro); }
+.team-member { padding: 2rem; background: var(--fondo); transition: background 0.4s ease; }
+.team-member:hover { background: var(--foglio); }
+.team-member:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.team-name { font-family: var(--display); font-size: 1.3rem; margin-bottom: 0.4rem; color: var(--inchiostro); }
+.team-role { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); }
+.cta { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 6rem 3rem; background: var(--fondo); position: relative; overflow: hidden; }
+.cta-bg { position: absolute; width: 100%; height: 100%; }
+.cta-glow { position: absolute; width: 800px; height: 800px; border-radius: 50%; background: none; animation: float 12s ease-in-out infinite; }
+.cta-glow:nth-child(1) { top: -300px; left: -200px; }
+.cta-glow:nth-child(2) { bottom: -300px; right: -200px; animation-delay: -6s; }
+@keyframes float {0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(50px, -50px) scale(1.15); }}
+.cta-content { position: relative; z-index: 1; text-align: center; }
+.cta-title { font-family: var(--display); font-size: clamp(4rem, 12vw, 9rem); font-weight: 400; line-height: 0.9; margin-bottom: 2rem; }
+.cta-title em { font-style: normal; color: var(--segnale); }
+.cta-sub { font-size: 1.1rem; color: var(--grafite); max-width: 600px; margin: 0 auto 4rem; line-height: 1.8; }
+.cta-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+.cta-btn { padding: 1.4rem 3.5rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--linea); color: var(--inchiostro); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); position: relative; overflow: hidden; }
+.cta-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--segnale); transition: left 0.5s cubic-bezier(0.16, 1, 0.3, 1); z-index: -1; }
+.cta-btn:hover::before { left: 0; }
+.cta-btn:hover { border-color: var(--segnale); }
+.cta-btn.primary { background: var(--segnale); border-color: var(--segnale); }
+.cta-btn.primary::before { background: var(--foglio); }
+.cta-btn.primary:hover { color: var(--inchiostro); }
+.cta-contact { margin-top: 5rem; padding-top: 3rem; border-top: 1px solid var(--linea); }
+.cta-contact-label { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--nebbia); margin-bottom: 1.5rem; }
+.cta-contact-links { display: flex; gap: 3rem; justify-content: center; }
+.cta-contact-link { font-family: var(--display); font-size: 1.3rem; font-style: normal; color: var(--segnale); transition: color 0.3s ease; }
+.cta-contact-link:hover { color: var(--inchiostro); }
+@media (max-width: 1000px) {
+.numeri-grid { grid-template-columns: repeat(2, 1fr); }
+.numero:nth-child(2)::after { display: none; }
+.linea-container { grid-template-columns: 1fr; gap: 4rem; }
+.linea-title-wrapper { position: relative; top: 0; }
+.collane-grid { grid-template-columns: 1fr; }
+.collana-item { border-right-color: transparent !important; }
+.team-container { grid-template-columns: 1fr; gap: 3rem; }
+.team-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+.hero { padding: 8rem 1.5rem 5rem; }
+.hero-label { margin-bottom: 2rem; }
+.numeri-grid { grid-template-columns: 1fr; }
+.numero::after { display: none; }
+.about-hero { padding: 6rem 1.5rem; min-height: auto; }
+.linea-editoriale { padding: 6rem 1.5rem; }
+.collane-section { padding: 6rem 0; }
+.collane-header { padding: 0 1.5rem 4rem; }
+.collana-item { padding: 3rem 1.5rem; }
+.collana-numero { font-size: 4rem; right: 1rem; }
+.libro-card { width: 220px; }
+.libri-header { padding: 0 1.5rem; }
+.catalogo-link { padding: 5rem 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+*::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+.reveal { opacity: 1 !important; transform: none !important; }
+}
+.mancavano { padding: 10rem 3rem; background: var(--foglio); color: var(--inchiostro); }
+.mancavano-inner { max-width: 1100px; margin: 0 auto; }
+.mancavano h2 { font-family: var(--display); font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 400; line-height: 1.05; margin-bottom: 4rem; }
+.mancavano h2 em { font-style: normal; color: var(--segnale); }
+.mancavano ol { list-style: none; }
+.mancavano li { display: grid; grid-template-columns: 6rem 1fr; gap: 2rem; padding: 2rem 0; border-top: 1px solid var(--linea); }
+.mancavano-anno { font-size: 0.95rem; color: var(--segnale); padding-top: 0.5rem; }
+.mancavano h3 { font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 400; line-height: 1.25; }
+.mancavano li p { font-size: 1rem; line-height: 1.7; color: var(--grafite); margin-top: 0.5rem; }
+@media (max-width: 768px) {
+.mancavano { padding: 5rem 1.5rem; }
+.mancavano li { grid-template-columns: 1fr; gap: 0.25rem; }
+}
 </style>
-    <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+    <noscript><style>
+.reveal { opacity: 1 !important; transform: none !important; }
+</style></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "@id": "https://www.tlon.it/edizioni-en.html", "url": "https://www.tlon.it/edizioni-en.html", "name": "Edizioni Tlon — Publishing house of philosophy and imagination", "inLanguage": "en", "isPartOf": {"@id": "https://www.tlon.it/#website"}, "publisher": {"@id": "https://www.tlon.it/#organization"}, "about": {"@id": "https://www.tlon.it/#organization"}, "description": "Independent Italian publisher since 2016. Its list includes Anne Carson, Nobel Prize in Literature 2026, Gerda Lerner, Élisabeth Badinter, Donna Haraway, Naomi Wolf, Peter Sloterdijk.", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Book", "name": "Le figure di Lichtenberg", "author": {"@type": "Person", "name": "Ben Lerner"}, "datePublished": "2017", "inLanguage": "it", "publisher": {"@type": "Organization", "name": "Edizioni Tlon"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Book", "name": "The Albertine Workout", "author": {"@type": "Person", "name": "Anne Carson"}, "datePublished": "2019", "inLanguage": "it", "publisher": {"@type": "Organization", "name": "Edizioni Tlon"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Book", "name": "Il mito della bellezza", "author": {"@type": "Person", "name": "Naomi Wolf"}, "datePublished": "2022", "inLanguage": "it", "publisher": {"@type": "Organization", "name": "Edizioni Tlon"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Book", "name": "Come una foglia", "author": {"@type": "Person", "name": "Donna Haraway"}, "datePublished": "2024", "inLanguage": "it", "publisher": {"@type": "Organization", "name": "Edizioni Tlon"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Book", "name": "L'amore in più", "author": {"@type": "Person", "name": "Élisabeth Badinter"}, "datePublished": "2024", "inLanguage": "it", "publisher": {"@type": "Organization", "name": "Edizioni Tlon"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Book", "name": "La creazione del patriarcato", "author": {"@type": "Person", "name": "Gerda Lerner"}, "datePublished": "2025", "inLanguage": "it", "publisher": {"@type": "Organization", "name": "Edizioni Tlon"}}}]}}</script>
+<link rel="stylesheet" href="/assets/css/casa.css">
 </head>
 <body>
 <a class="skip-link" href="#contenuto">Skip to content</a>
 
 <div class="cursor" id="cursor"></div>
 
-<header>
-    <a href="./" class="logo"><img src="./assets/images/tlon-logo.png" alt="Tlon"></a>
-    <nav>
-        <a href="./il-progetto-en.html">The Project</a>
-        <a href="./andrea-colamedici/en.html">Colamedici</a>
-        <a href="./maura-gancitano/en.html">Gancitano</a>
-        <a href="./edizioni-en.html">Publishing</a>
-        <a href="./formazione-en.html">Education</a>
-        <a href="./eventi-festival-en.html">Events</a>
-        <a href="./contatti/en.html">Contact</a>
-    </nav>
-    <div class="lang-switch">
-        <a href="./edizioni.html">IT</a>
-        <a href="./edizioni-en.html" class="active">EN</a>
-    </div>
-    <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Apri il menu" aria-expanded="false" aria-controls="mobileMenu">
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
+<header class="casa-testa">
+<a href="./index-en.html" class="logo"><img src="./assets/images/tlon-logo.png" alt="Tlon" width="112" height="28"></a>
+<nav><a href="./il-progetto-en.html">The Project</a><a href="./andrea-colamedici/en.html">Colamedici</a><a href="./maura-gancitano/en.html">Gancitano</a><a href="./edizioni-en.html" aria-current="page">Publishing</a><a href="./formazione-en.html">Education</a><a href="./eventi-festival-en.html">Events</a><a href="./contatti/en.html">Contact</a></nav>
+<div class="lang-switch"><a href="./edizioni.html">IT</a><a href="./edizioni-en.html" class="active">EN</a></div>
+<a class="nav-shop" href="https://shop.tlon.it/">Shop</a>
+<div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></div>
 </header>
 
-<div class="mobile-menu" id="mobileMenu">
-    <a href="./il-progetto-en.html">The Project</a>
-    <a href="./andrea-colamedici/en.html">Colamedici</a>
-    <a href="./maura-gancitano/en.html">Gancitano</a>
-    <a href="./edizioni-en.html">Publishing</a>
-    <a href="./formazione-en.html">Education</a>
-    <a href="./eventi-festival-en.html">Events</a>
-    <a href="./contatti/en.html">Contact</a>
-</div>
+<div class="mobile-menu" id="mobileMenu"><a href="./il-progetto-en.html">The Project</a><a href="./andrea-colamedici/en.html">Colamedici</a><a href="./maura-gancitano/en.html">Gancitano</a><a href="./edizioni-en.html" aria-current="page">Publishing</a><a href="./formazione-en.html">Education</a><a href="./eventi-festival-en.html">Events</a><a href="./contatti/en.html">Contact</a><a class="nav-shop" href="https://shop.tlon.it/">Shop</a><div class="mobile-menu-lang"><a href="./edizioni.html">IT</a><a href="./edizioni-en.html" class="active">EN</a></div></div>
 
 <main id="contenuto">
 
@@ -680,16 +545,15 @@
             </div>
         </div>
     </section>
-<footer>
-    <div class="footer-content">
-        <a href="./en.html" class="footer-back">← Home</a>
-        <div class="footer-links">
-            <a href="./il-progetto-en.html">The project</a>
-            <a href="./formazione-en.html">Education</a>
-            <a href="./eventi-festival-en.html">Events</a>
-            <a href="./privacy.html">Privacy</a>
-        </div>
-    </div>
+<footer class="casa-piede">
+<div class="footer-grid">
+<div><div class="footer-brand">TLON</div><p class="footer-tagline">An imaginary planet. That exists.</p></div>
+<div class="footer-links"><div class="footer-col"><h3>Project</h3><a href="./il-progetto-en.html">About</a><a href="./librerie-en.html">Bookshops</a><a href="./contatti/en.html">Contact</a><a href="./privacy.html">Privacy</a></div><div class="footer-col"><h3>Think</h3><a href="./eventi-festival-en.html">Events</a><a href="./podcast-en.html">Podcasts</a><a href="./press-en.html">Press</a><a href="https://www.tlonletter.it">Tlonletter</a></div><div class="footer-col"><h3>Read</h3><a href="./edizioni-en.html">Edizioni Tlon</a><a href="https://shop.tlon.it/catalogo/casa-editrice/">Catalogue</a><a href="https://shop.tlon.it/autori/">Authors</a><a href="https://shop.tlon.it/">Shop</a></div></div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 Tlon Srl | Registered office: Via Federico Nansen, 14 — 00154 Roma | P.IVA: 13583341006</p>
+<div class="footer-social"><a href="https://www.instagram.com/tlon.it/">Instagram</a><a href="https://www.facebook.com/associazionetlon">Facebook</a><a href="https://www.youtube.com/c/AssociazioneTlon/videos">YouTube</a></div>
+</div>
 </footer>
 
 <script>

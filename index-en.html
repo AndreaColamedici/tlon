@@ -1091,6 +1091,13 @@
       ]
     }
     </script>
+<style>/* passaggio allo shop, come in assets/css/casa.css */
+@view-transition { navigation: auto; }
+header > .nav-shop { flex: none; padding: 13px 18px; background: var(--inchiostro); color: var(--fondo); font: 500 .75rem/1 var(--testo); letter-spacing: .1em; text-transform: uppercase; }
+header > .nav-shop:hover { background: var(--segnale); }
+.mobile-menu > .nav-shop { color: var(--segnale); }
+@media (max-width: 1240px) { nav, header .lang-switch { display: none; } .hamburger { display: flex; } header > .nav-shop { margin-left: auto; } }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#contenuto">Skip to content</a>
@@ -1112,6 +1119,7 @@
         <a href="./index-en.html" class="active">EN</a>
         <a href="./index-es.html">ES</a>
     </div>
+    <a class="nav-shop" href="https://shop.tlon.it/">Shop</a>
     <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Apri il menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span>
         <span></span>
@@ -1128,6 +1136,7 @@
         <a href="./eventi-festival-en.html">Events</a>
         <a href="./contatti/en.html">Contact</a>
         <a href="./index-en.html#tlonletter" class="tl-nav">Tlonletter</a>
+        <a class="nav-shop" href="https://shop.tlon.it/">Shop</a>
         <div class="mobile-menu-lang"><a href="./">IT</a><a href="./index-en.html" class="active">EN</a><a href="./index-es.html">ES</a></div>
     </div>
 
@@ -1194,18 +1203,18 @@
             <div class="news-container">
                 <div class="news-header">
                     <div class="news-title-block reveal">
-                        <p class="news-label">Autumn — Winter 2026–27</p>
+                        <p class="news-label">Winter — Spring 2026–27</p>
                         <h2 class="news-main-title"><em>News</em></h2>
                     </div>
                     <div class="news-stats reveal">
-                        <span class="news-stat-number">41</span>
+                        <span class="news-stat-number">10</span>
                         <span class="news-stat-label">upcoming events</span>
                     </div>
                 </div>
                 
                 <div class="news-content">
                     <div class="news-gruppo-col">
-                        <p class="news-gruppo">Upcoming <a class="news-gruppo-link" href="./news.html">see all 41</a></p>
+                        <p class="news-gruppo">Upcoming <a class="news-gruppo-link" href="./news.html">see all 10</a></p>
                         <div class="prossimo" id="prossimoBox" data-mesi="January,February,March,April,May,June,July,August,September,October,November,December" data-tra="in %d days" data-domani="tomorrow" data-oggi="today" data-incorso="under way">
                             <span class="prossimo-label">Next up</span>
                             <div class="prossimo-data"><span class="prossimo-giorno"></span><span class="prossimo-mese"></span></div>
@@ -1214,37 +1223,37 @@
                         </div>
                         <div class="lt" id="lineaTempo" aria-label="The coming months"><span class="lt-titolo">The coming months</span></div>
                     </div>
-                    <div class="news-preview" id="news-prossimi" data-totale="41">
-                        <div class="news-item reveal" data-fine="2026-11-04">
-                            <span class="news-item-tag">Presentazione</span>
-                            <span class="news-item-date">November 4</span>
-                            <h3 class="news-item-title">La fabbrica della bellezza · Milano</h3>
-                            <p class="news-item-meta">Maura Gancitano presents “La fabbrica della bellezza” (Rizzoli) in Milan.</p>
-                        </div>
-                        <a class="news-item reveal" data-fine="2026-11-14" href="https://philosophietage.ch/fr/home" target="_blank" rel="noopener">
+                    <div class="news-preview" id="news-prossimi" data-totale="10">
+                        <div class="news-item reveal" data-fine="2027-01-13">
                             <span class="news-item-tag">Conferenza</span>
-                            <span class="news-item-date">November 14</span>
-                            <h3 class="news-item-title">13es Journées philosophiques de Bienne</h3>
-                            <p class="news-item-meta">Maura Gancitano and Andrea Colamedici at the Biel/Bienne philosophy days (theme: Le…</p>
-                        </a>
-                        <div class="news-item reveal" data-fine="2026-11-25">
-                            <span class="news-item-tag">Conferenza</span>
-                            <span class="news-item-date">November 25</span>
-                            <h3 class="news-item-title">INSIDE · Gallerie d&#x27;Italia, Torino</h3>
-                            <p class="news-item-meta">Lecture by Maura Gancitano and Andrea Colamedici on Europe at Gallerie d&#x27;Italia, Turin,…</p>
+                            <span class="news-item-date">13 gennaio 2027 · da confermare</span>
+                            <h3 class="news-item-title">Día VINCI · Valparaíso</h3>
+                            <p class="news-item-meta">Andrea Colamedici invitato alla quinta edizione del Día VINCI a Valparaíso, Cile, nei…</p>
                         </div>
-                        <a class="news-item reveal" data-fine="2026-12-08" href="https://plpl.it/" target="_blank" rel="noopener">
-                            <span class="news-item-tag">Festival</span>
-                            <span class="news-item-date">December 4–8</span>
-                            <h3 class="news-item-title">Più Libri Più Liberi · Roma</h3>
-                            <p class="news-item-meta">Tlon at Rome&#x27;s independent publishing fair, La Nuvola: five talks with Maura Gancitano,…</p>
-                        </a>
                         <a class="news-item reveal" data-fine="2027-01-18" href="https://congresofuturo.cl/" target="_blank" rel="noopener">
                             <span class="news-item-tag">Conferenza</span>
                             <span class="news-item-date">January 11–18 2027</span>
                             <h3 class="news-item-title">Congreso Futuro · Cile</h3>
                             <p class="news-item-meta">Maura Gancitano and Andrea Colamedici return to Congreso Futuro, Chile&#x27;s congress on…</p>
                         </a>
+                        <div class="news-item reveal" data-fine="2027-02-10">
+                            <span class="news-item-tag">Conferenza</span>
+                            <span class="news-item-date">February 10 2027</span>
+                            <h3 class="news-item-title">BIT · Milano</h3>
+                            <p class="news-item-meta">Maura Gancitano at BIT, the international tourism exchange. Time to be confirmed.</p>
+                        </div>
+                        <div class="news-item reveal" data-fine="2027-02-14">
+                            <span class="news-item-tag">Festival</span>
+                            <span class="news-item-date">February 11–14 2027</span>
+                            <h3 class="news-item-title">Peripheral Constellation · Belgrado</h3>
+                            <p class="news-item-meta">Maura Gancitano and Andrea Colamedici at the new chapter of Peripheral Constellation, in…</p>
+                        </div>
+                        <div class="news-item reveal" data-fine="2027-02-25">
+                            <span class="news-item-tag">Festival</span>
+                            <span class="news-item-date">February 25 2027</span>
+                            <h3 class="news-item-title">Incorporea · Nardò</h3>
+                            <p class="news-item-meta">Maura Gancitano at the Incorporea series. Time to be confirmed.</p>
+                        </div>
                         <a class="news-item reveal" data-fine="2027-09-27" href="https://www.pensarecontemporaneo.it/" target="_blank" rel="noopener">
                             <span class="news-item-tag">Festival</span>
                             <span class="news-item-date">September 23–27 2027</span>
@@ -1261,6 +1270,30 @@
                         </figure>
                     </div>
                     <div class="news-preview" id="news-recenti">
+                        <a class="news-item reveal" data-fine="2026-12-08" href="https://plpl.it/" target="_blank" rel="noopener">
+                            <span class="news-item-tag">Festival</span>
+                            <span class="news-item-date">December 4–8</span>
+                            <h3 class="news-item-title">Più Libri Più Liberi · Roma</h3>
+                            <p class="news-item-meta">Tlon at Rome&#x27;s independent publishing fair, La Nuvola: five talks with Maura Gancitano,…</p>
+                        </a>
+                        <div class="news-item reveal" data-fine="2026-11-25">
+                            <span class="news-item-tag">Conferenza</span>
+                            <span class="news-item-date">November 25</span>
+                            <h3 class="news-item-title">INSIDE · Gallerie d&#x27;Italia, Torino</h3>
+                            <p class="news-item-meta">Lecture by Maura Gancitano and Andrea Colamedici on Europe at Gallerie d&#x27;Italia, Turin,…</p>
+                        </div>
+                        <a class="news-item reveal" data-fine="2026-11-14" href="https://philosophietage.ch/fr/home" target="_blank" rel="noopener">
+                            <span class="news-item-tag">Conferenza</span>
+                            <span class="news-item-date">November 14</span>
+                            <h3 class="news-item-title">13es Journées philosophiques de Bienne</h3>
+                            <p class="news-item-meta">Maura Gancitano and Andrea Colamedici at the Biel/Bienne philosophy days (theme: Le…</p>
+                        </a>
+                        <div class="news-item reveal" data-fine="2026-11-04">
+                            <span class="news-item-tag">Presentazione</span>
+                            <span class="news-item-date">November 4</span>
+                            <h3 class="news-item-title">La fabbrica della bellezza · Milano</h3>
+                            <p class="news-item-meta">Maura Gancitano presents “La fabbrica della bellezza” (Rizzoli) in Milan.</p>
+                        </div>
                         <a class="news-item reveal" data-fine="2026-10-30" href="https://tedai-vienna.ted.com/program" target="_blank" rel="noopener">
                             <span class="news-item-tag">Conferenza</span>
                             <span class="news-item-date">October 28–30</span>
@@ -1284,30 +1317,6 @@
                             <span class="news-item-date">October 8</span>
                             <h3 class="news-item-title">Verona Capitale italiana del volontariato 2027</h3>
                             <p class="news-item-meta">Lecture by Maura Gancitano and Andrea Colamedici at Fucina Culturale Machiavelli, opening…</p>
-                        </div>
-                        <a class="news-item reveal" data-fine="2026-09-30" href="https://www.unam.mx/" target="_blank" rel="noopener">
-                            <span class="news-item-tag">Conferenza</span>
-                            <span class="news-item-date">September 30</span>
-                            <h3 class="news-item-title">Universidad Nacional Autónoma de México</h3>
-                            <p class="news-item-meta">“Aprender a pensar en la época de la pregunta”: online lecture by Andrea Colamedici for…</p>
-                        </a>
-                        <a class="news-item reveal" data-fine="2026-09-27" href="https://www.pensarecontemporaneo.it/" target="_blank" rel="noopener">
-                            <span class="news-item-tag">Festival</span>
-                            <span class="news-item-date">September 24–27</span>
-                            <h3 class="news-item-title">Attraversamenti · Festival del Pensare Contemporaneo</h3>
-                            <p class="news-item-meta">Fourth edition of the festival under Andrea Colamedici&#x27;s philosophical direction, in…</p>
-                        </a>
-                        <a class="news-item reveal" data-fine="2026-09-23" href="https://ilpod.it/" target="_blank" rel="noopener">
-                            <span class="news-item-tag">Festival</span>
-                            <span class="news-item-date">September 23</span>
-                            <h3 class="news-item-title">IlPod · Italian Podcast Awards</h3>
-                            <p class="news-item-meta">Fifth edition of the national podcast award created by Maura Gancitano and Andrea…</p>
-                        </a>
-                        <div class="news-item reveal" data-fine="2026-09-20">
-                            <span class="news-item-tag">Festival</span>
-                            <span class="news-item-date">September 20</span>
-                            <h3 class="news-item-title">2084 · Festival di Belleville</h3>
-                            <p class="news-item-meta">Maura Gancitano at the 2084 festival of Belleville, Milan.</p>
                         </div>
                     </div>
                     
