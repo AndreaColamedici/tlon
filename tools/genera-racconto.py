@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Il Progetto ed Eventi, in italiano e in inglese: le pagine raccontate per fotografie.
+"""Il Progetto ed Eventi, in italiano e in inglese: le pagine raccontate per fotografie. Nelle tre home, il volo.
 
 Riscrive il <main> delle quattro pagine (testata, Tlonletter e piede restano quelli di tema_interno.py).
 Stile in assets/css/racconto.css, movimento in assets/js/racconto.js, fotografie in assets/images/racconto/
@@ -257,3 +257,37 @@ def scrivi(f, corpo, og, descr=None):
 for l, suf in (('it', ''), ('en', '-en')):
     scrivi('il-progetto%s.html' % suf, progetto(l), 'og-progetto', L('Tlon è un progetto di ricerca e divulgazione filosofica di Maura Gancitano e Andrea Colamedici: una scuola, una casa editrice, librerie, festival. Un pianeta immaginario che esiste.', 'Tlon is a philosophical research and outreach project by Maura Gancitano and Andrea Colamedici: a school, a publishing house, bookshops, festivals. An imaginary planet that exists.')[l])
     scrivi('eventi-festival%s.html' % suf, eventi(l), 'og-eventi')
+
+# ------------------------------------------------------------------ home: il volo tra le fotografie, dopo l'apertura
+# foto, nome, testo it/en/es, posizione nello spazio (frazioni di schermo) e taglio; l'ultima riempie lo schermo
+VOLO = [
+    ('ted-lettere', ('Vienna', 'Vienna', 'Viena'), ('TEDAI Vienna, 2026',) * 3, -.40, -.20),
+    ('santiago', ('Santiago', 'Santiago', 'Santiago'), ('Congreso Futuro, 2026',) * 3, .47, .16),
+    ('dargen', ('Dargen D’Amico',) * 3, ('Piacenza, 2024',) * 3, -.42, .42),
+    ('ny-sala', ('New York', 'New York', 'Nueva York'), ('The Botany of Wonder, 2026',) * 3, .46, -.42),
+    ('hinton', ('Geoffrey Hinton',) * 3, ('Vienna, 2026', 'Vienna, 2026', 'Viena, 2026'), -.44, -.42),
+    ('ada-palco', ('Villa Ada',) * 3, ('Tlon Fest, Roma', 'Tlon Fest, Rome', 'Tlon Fest, Roma'), .46, .36),
+    ('fabi-podcast', ('Niccolò Fabi',) * 3, ('Meno per Meno',) * 3, -.45, .08),
+]
+VOLO_FINE = (('Un mondo <em>intero</em>', 'A whole <em>world</em>', 'Un mundo <em>entero</em>'),
+             ('Dove siamo stati', 'Where we have been', 'Dónde hemos estado'), ('Il progetto', 'The project', 'El proyecto'),
+             ('Piazza Cavalli a Piacenza piena di pubblico, la sera', 'Piazza Cavalli in Piacenza full of people in the evening', 'La piazza Cavalli de Piacenza llena de público, al anochecer'))
+
+for i, (f, suf) in enumerate((('index.html', ''), ('index-en.html', '-en'), ('index-es.html', '-en'))):
+    fig = '\n'.join('<figure class="volo" data-x="%s" data-y="%s">%s<figcaption><b>%s</b>%s</figcaption></figure>' % (
+        x, y, foto(n, '', '(max-width: 800px) 90vw, 60vw'), e(nome[i]), e(tx[i])) for n, nome, tx, x, y in VOLO)
+    titolo, ev, pr, alt = (v[i] for v in VOLO_FINE)
+    blocco = """<!-- volo:inizio -->
+<section class="mondo" aria-labelledby="mondoTitolo"><div class="mondo-scena">
+%s
+<div class="mondo-fine">%s</div>
+<div class="mondo-dice"><h2 id="mondoTitolo">%s</h2><p><a href="./eventi-festival%s.html">%s</a><a href="./il-progetto%s.html">%s</a></p></div>
+</div></section>
+<!-- volo:fine -->""" % (fig, foto('cavalli', alt), titolo, suf, ev, suf, pr)
+    p = os.path.join(SITE, f); s = open(p).read()
+    if '<!-- volo:inizio -->' in s:
+        s = re.sub(r'<!-- volo:inizio -->.*?<!-- volo:fine -->', lambda m: blocco, s, flags=re.S)
+    else:
+        s = s.replace('    <!-- I LIBRI DI ANDREA E MAURA -->', blocco + '\n\n    <!-- I LIBRI DI ANDREA E MAURA -->', 1)
+    assert blocco in s, f
+    open(p, 'w').write(s); print(f, 'volo')

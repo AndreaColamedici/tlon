@@ -48,3 +48,33 @@
     document.startViewTransition(riordina).finished.finally(() => voci.forEach(v => v.style.viewTransitionName = ''));
   }));
 })();
+
+// Il volo: scorrendo si attraversano le fotografie, fino alla piazza che riempie lo schermo.
+(() => {
+  const m = document.querySelector('.mondo');
+  if (!m || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  m.classList.add('vola');
+  const scena = m.querySelector('.mondo-scena'), fine = m.querySelector('.mondo-fine'), foto = [...m.querySelectorAll('.volo')].map(e => ({e, t: e.querySelector('figcaption'), x: +e.dataset.x, y: +e.dataset.y}));
+  const lim = x => Math.max(0, Math.min(1, x)), PRIMA = 1.6, PASSO = .72, FONDO = PRIMA + foto.length * PASSO + .35;
+  let W, H, chiesto = false, px = 0, py = 0;
+  new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { m.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }); o.disconnect(); } }, {rootMargin: '1200px 0px'}).observe(m);
+  function misura() { W = scena.clientWidth; H = scena.clientHeight; foto.forEach(f => { f.w = f.e.offsetWidth; f.h = f.e.offsetHeight; }); disegna(); }
+  function disegna() {
+    chiesto = false;
+    const r = m.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return;
+    const p = lim((72 - r.top) / (r.height - H)), camera = lim(p / .84) * (FONDO - 1), stretto = W < H;
+    foto.forEach((f, i) => {
+      const d = PRIMA + i * PASSO - camera, s = 1 / d, vede = d > .3 && d < 6.2;
+      f.e.style.visibility = vede ? 'visible' : 'hidden'; if (!vede) return;
+      f.t.style.opacity = lim((1.9 - d) / .35);
+      f.e.style.zIndex = 40 - i; f.e.style.opacity = Math.min(lim((d - .3) / .16), lim((6.2 - d) / 2.2));
+      f.e.style.transform = `translate(${(f.x * W * (stretto ? .95 : 1) - f.w / 2 + px * W * .03) * s}px,${(f.y * H * (stretto ? 1 : .8) - f.h / 2 + py * H * .03) * s}px) scale(${s})`;
+    });
+    const s = 1 / (FONDO - camera); fine.style.transform = `scale(${s})`; fine.style.opacity = lim(p * 8);
+    m.style.setProperty('--fine', lim((p - .84) / .09)); m.classList.toggle('arrivato', p > .85);
+  }
+  const chiedi = () => { if (!chiesto) { chiesto = true; requestAnimationFrame(disegna); } };
+  addEventListener('scroll', chiedi, {passive: true}); addEventListener('resize', misura); addEventListener('load', misura);
+  if (matchMedia('(hover: hover)').matches) scena.addEventListener('pointermove', e => { px = .5 - e.clientX / W; py = .5 - e.clientY / H; chiedi(); });
+  misura();
+})();
