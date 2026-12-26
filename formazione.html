@@ -21,305 +21,38 @@
     <meta property="og:title" content="Formazione — Tlon">
     <meta property="og:description" content="Percorsi formativi che trasformano il pensiero critico in competenza organizzativa. Per chi vuole andare oltre le soluzioni preconfezionate, costruendo le proprie domande. E le proprie risposte.">
     <meta property="og:url" content="https://www.tlon.it/formazione.html">
-    <meta property="og:image" content="https://www.tlon.it/assets/images/og-tlon.png">
+    <meta property="og:image" content="https://www.tlon.it/assets/images/racconto/og-progetto.jpg">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Formazione — Tlon">
     <meta name="twitter:description" content="Percorsi formativi che trasformano il pensiero critico in competenza organizzativa. Per chi vuole andare oltre le soluzioni preconfezionate, costruendo le proprie domande. E le proprie risposte.">
-    <meta name="twitter:image" content="https://www.tlon.it/assets/images/og-tlon.png">
+    <meta name="twitter:image" content="https://www.tlon.it/assets/images/racconto/og-progetto.jpg">
     <link rel="stylesheet" href="/assets/fonts/fonts.css">
-    <style>
-.hero { min-height: 100vh; display: flex; align-items: center; padding: 10rem 3rem 6rem; background: var(--fondo); color: var(--inchiostro); position: relative; overflow: hidden; }
-.hero-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; }
-.hero-bg-gradient { position: absolute; width: 800px; height: 800px; border-radius: 50%; background: none; animation: heroFloat 15s ease-in-out infinite; }
-.hero-bg-gradient:nth-child(1) { top: -200px; right: -200px; }
-.hero-bg-gradient:nth-child(2) { bottom: -300px; left: -200px; animation-delay: -5s; }
-@keyframes heroFloat {0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -30px) scale(1.1); }}
-.hero-content { max-width: 900px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
-.hero-label { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); margin-bottom: 2rem; display: flex; align-items: center; justify-content: center; gap: 1rem; opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s ease forwards; animation-delay: 0.2s; }
-.hero-label::before, .hero-label::after { content: ''; width: 50px; height: 1px; background: var(--segnale); }
-.hero-title { font-family: var(--display); font-size: clamp(3.5rem, 8vw, 6rem); font-weight: 400; line-height: 1; letter-spacing: -0.03em; margin-bottom: 2rem; opacity: 0; transform: translateY(30px); animation: fadeUp 1s ease forwards; animation-delay: 0.4s; }
-.hero-title em { font-style: normal; color: var(--segnale); }
-.hero-desc { font-size: 1.2rem; line-height: 1.8; opacity: 0.7; max-width: 700px; margin: 0 auto; opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s ease forwards; animation-delay: 0.6s; }
-@keyframes fadeUp {to { opacity: 1; transform: translateY(0); }}
-.intro { padding: 10rem 3rem; background: var(--foglio); }
-.intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; max-width: 1400px; margin: 0 auto; align-items: center; }
-.intro-content { max-width: 550px; }
-.intro-title { font-family: var(--display); font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 400; line-height: 1.1; margin-bottom: 2rem; }
-.intro-title em { font-style: normal; color: var(--segnale); }
-.intro-text { font-size: 1.1rem; line-height: 2; color: var(--grafite); margin-bottom: 1.5rem; }
-.intro-highlight { padding: 2rem; background: var(--fondo); border-left: 3px solid var(--segnale); margin-top: 2rem; }
-.intro-highlight p { font-family: var(--display); font-size: 1.25rem; font-style: normal; line-height: 1.6; color: var(--inchiostro); }
-.intro-visual { position: relative; height: 500px; display: flex; align-items: center; justify-content: center; }
-.intro-visual-circle { position: absolute; border: 1px solid var(--linea); border-radius: 50%; animation: circleFloat 8s ease-in-out infinite; }
-.intro-visual-circle:nth-child(1) { width: 300px; height: 300px; }
-.intro-visual-circle:nth-child(2) { width: 400px; height: 400px; animation-delay: -2s; }
-.intro-visual-circle:nth-child(3) { width: 500px; height: 500px; animation-delay: -4s; }
-@keyframes circleFloat {0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.05); opacity: 1; }}
-.intro-visual-text { font-family: var(--display); font-size: 8rem; font-style: normal; color: var(--segnale); opacity: 0.1; position: relative; z-index: 1; }
-.temi { padding: 10rem 3rem; background: var(--fondo); color: var(--inchiostro); position: relative; overflow: hidden; }
-.temi-bg { display: none; }
-.temi-header { max-width: 1400px; margin: 0 auto 6rem; position: relative; z-index: 1; }
-.temi-header h2 { font-family: var(--display); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; margin-bottom: 1rem; }
-.temi-header h2 em { font-style: normal; color: var(--segnale); }
-.temi-header p { color: var(--grafite); font-size: 1rem; max-width: 600px; }
-.temi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; max-width: 1400px; margin: 0 auto; position: relative; z-index: 1; }
-.tema-card { padding: 3rem; border: 1px solid var(--linea); border-bottom: none; position: relative; overflow: hidden; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
-.tema-card:nth-child(4), .tema-card:nth-child(5), .tema-card:nth-child(6) { border-bottom: 1px solid var(--linea); }
-.tema-card:nth-child(3n+1) { border-left: 1px solid var(--linea); }
-.tema-card::before { content: ''; position: absolute; top: 0; left: 0; width: 0; height: 100%; background: var(--foglio); transition: width 0.6s ease; z-index: 0; }
-.tema-card:hover::before { width: 100%; }
-.tema-card:hover { border-color: var(--linea); }
-.tema-content { position: relative; z-index: 1; }
-.tema-icon { font-family: var(--display); font-size: 4rem; font-style: normal; color: var(--segnale); opacity: 0.3; line-height: 1; margin-bottom: 1.5rem; transition: opacity 0.4s ease; }
-.tema-card:hover .tema-icon { opacity: 0.6; }
-.tema-title { font-family: var(--display); font-size: 1.75rem; margin-bottom: 1rem; }
-.tema-desc { font-size: 0.95rem; line-height: 1.8; opacity: 0.6; }
-.formati { padding: 10rem 3rem; background: var(--foglio); }
-.formati-header { max-width: 1400px; margin: 0 auto 6rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; }
-.formati-header h2 { font-family: var(--display); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; }
-.formati-header h2 em { font-style: normal; color: var(--segnale); }
-.formati-header p { font-size: 1rem; line-height: 1.8; color: var(--grafite); }
-.formati-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; max-width: 1400px; margin: 0 auto; }
-.formato { padding: 4rem 2rem; border: 1px solid var(--linea); border-right: none; text-align: center; position: relative; overflow: hidden; transition: all 0.5s ease; }
-.formato:last-child { border-right: 1px solid var(--linea); }
-.formato::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 0; background: var(--nero); transition: height 0.5s ease; z-index: 0; }
-.formato:hover::before { height: 100%; }
-.formato:hover { color: var(--inchiostro); border-color: var(--inchiostro); }
-.formato-content { position: relative; z-index: 1; }
-.formato-num { font-family: var(--display); font-size: 6rem; font-style: normal; line-height: 1; opacity: 0.08; margin-bottom: -1rem; transition: opacity 0.4s ease; }
-.formato:hover .formato-num { opacity: 0.2; color: var(--segnale); }
-.formato-title { font-family: var(--display); font-size: 1.75rem; margin-bottom: 0.75rem; }
-.formato-desc { font-size: 0.9rem; opacity: 0.6; line-height: 1.6; }
-.clienti { padding: 10rem 3rem; background: var(--fondo); }
-.clienti-header { text-align: center; max-width: 800px; margin: 0 auto 6rem; }
-.clienti-header h2 { font-family: var(--display); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; margin-bottom: 1rem; }
-.clienti-header h2 em { font-style: normal; color: var(--segnale); }
-.clienti-header p { font-size: 1rem; color: var(--grafite); }
-.clienti-container { max-width: 1400px; margin: 0 auto; }
-.clienti-section { margin-bottom: 4rem; }
-.clienti-section:last-child { margin-bottom: 0; }
-.clienti-section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--linea); }
-.clienti-section-title { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--segnale); }
-.clienti-grid { display: flex; flex-wrap: wrap; gap: 1rem; }
-.cliente { padding: 1rem 1.5rem; border: 1px solid var(--linea); background: var(--foglio); font-size: 0.9rem; transition: all 0.3s ease; position: relative; overflow: hidden; }
-.cliente::before { content: ''; position: absolute; left: 0; top: 0; width: 3px; height: 0; background: var(--segnale); transition: height 0.3s ease; }
-.cliente:hover::before { height: 100%; }
-.cliente:hover { border-color: var(--segnale); transform: translateY(-3px); }
-.universita { padding: 10rem 3rem; background: var(--fondo); color: var(--inchiostro); }
-.universita-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 6rem; max-width: 1400px; margin: 0 auto; align-items: start; }
-.universita-intro h2 { font-family: var(--display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; margin-bottom: 1.5rem; }
-.universita-intro h2 em { font-style: normal; color: var(--segnale); }
-.universita-intro p { font-size: 1rem; line-height: 1.9; opacity: 0.7; margin-bottom: 1rem; }
-.universita-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-.uni-item { padding: 1rem 0; border-bottom: 1px solid var(--linea); transition: all 0.3s ease; }
-.uni-item:hover { padding-left: 1rem; border-color: var(--segnale); }
-.uni-name { font-size: 1rem; }
-.cta { padding: 12rem 3rem; background: none; text-align: center; position: relative; overflow: hidden; }
-.cta-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: none; }
-.cta-content { position: relative; z-index: 1; }
-.cta-title { font-family: var(--display); font-size: clamp(3rem, 7vw, 5rem); font-weight: 400; color: var(--inchiostro); margin-bottom: 1.5rem; }
-.cta-title em { font-style: normal; color: var(--segnale); }
-.cta-subtitle { font-size: 1.1rem; color: var(--grafite); margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto; }
-.cta-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
-.cta-btn { padding: 1.25rem 3rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--linea); color: var(--inchiostro); transition: all 0.4s ease; position: relative; overflow: hidden; }
-.cta-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--segnale); transition: left 0.4s ease; z-index: -1; }
-.cta-btn:hover::before { left: 0; }
-.cta-btn:hover { border-color: var(--segnale); }
-.cta-btn.primary { background: var(--segnale); border-color: var(--segnale); }
-.cta-btn.primary::before { background: var(--foglio); }
-.cta-btn.primary:hover { color: var(--inchiostro); }
-.cta-contact { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--linea); }
-.cta-contact-label { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--nebbia); margin-bottom: 1rem; }
-.cta-contact-email { font-family: var(--display); font-size: 1.5rem; font-style: normal; color: var(--segnale); }
-.reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-@media (max-width: 1200px) {
-.temi-grid { grid-template-columns: repeat(2, 1fr); }
-.tema-card:nth-child(2n) { border-right: 1px solid var(--linea); }
-.formati-grid { grid-template-columns: repeat(2, 1fr); }
-.formato:nth-child(2) { border-right: 1px solid var(--linea); }
-}
-@media (max-width: 900px) {
-.intro-grid { grid-template-columns: 1fr; gap: 4rem; }
-.intro-visual { display: none; }
-.formati-header { grid-template-columns: 1fr; gap: 2rem; }
-.universita-grid { grid-template-columns: 1fr; gap: 4rem; }
-.universita-list { grid-template-columns: 1fr; }
-}
-@media (max-width: 600px) {
-.temi-grid { grid-template-columns: 1fr; }
-.tema-card { border-right: 1px solid var(--linea) !important; }
-.formati-grid { grid-template-columns: 1fr; }
-.formato { border-right: 1px solid var(--linea) !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-*::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
-.reveal { opacity: 1 !important; transform: none !important; }
-}
-</style>
-    <noscript><style>
-.reveal { opacity: 1 !important; transform: none !important; }
-</style></noscript>
+    <noscript></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://www.tlon.it/formazione.html", "url": "https://www.tlon.it/formazione.html", "name": "Formazione — Tlon", "inLanguage": "it", "isPartOf": {"@id": "https://www.tlon.it/#website"}, "publisher": {"@id": "https://www.tlon.it/#organization"}, "about": {"@id": "https://www.tlon.it/#organization"}, "description": "Percorsi formativi che trasformano il pensiero critico in competenza organizzativa. Per chi vuole andare oltre le soluzioni preconfezionate, costruendo le proprie domande. E le proprie risposte."}</script>
 <link rel="stylesheet" href="/assets/css/casa.css">
+<link rel="stylesheet" href="/assets/css/racconto.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body data-campo="" style="--campo:#C9A6FF">
+<body>
 <a class="skip-link" href="#contenuto">Vai al contenuto</a>
-    <div class="cursor" id="cursor"></div>
     <header class="casa-testa">
 <a href="./" class="logo"><img src="./assets/images/tlon-logo.png" alt="Tlon" width="112" height="28"></a>
-<nav><a href="./il-progetto.html">Il Progetto</a><a href="./andrea-colamedici/">Colamedici</a><a href="./maura-gancitano/">Gancitano</a><a href="./edizioni.html">Edizioni</a><a href="./formazione.html" aria-current="page">Formazione</a><a href="./eventi-festival.html">Eventi</a><a href="./contatti/">Contatti</a></nav>
+<nav><a href="./il-progetto.html">Il Progetto</a><a href="./andrea-colamedici/">Colamedici</a><a href="./maura-gancitano/">Gancitano</a><a href="./edizioni.html">Edizioni</a><a href="./formazione.html" aria-current="page">Formazione</a><a href="./eventi-festival.html">Eventi</a><a href="./librerie.html">Librerie</a><a href="./contatti/">Contatti</a></nav>
 <div class="lang-switch"><a href="./formazione.html" class="active">IT</a><a href="./formazione-en.html">EN</a></div>
 <a class="casa-passaggio" href="https://shop.tlon.it/"><span>Vai allo </span>shop</a>
 <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Apri il menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></div>
 </header>
-    <div class="mobile-menu" id="mobileMenu"><a href="./il-progetto.html">Il Progetto</a><a href="./andrea-colamedici/">Colamedici</a><a href="./maura-gancitano/">Gancitano</a><a href="./edizioni.html">Edizioni</a><a href="./formazione.html" aria-current="page">Formazione</a><a href="./eventi-festival.html">Eventi</a><a href="./contatti/">Contatti</a><a class="nav-shop" href="https://shop.tlon.it/">Shop</a><div class="mobile-menu-lang"><a href="./formazione.html" class="active">IT</a><a href="./formazione-en.html">EN</a></div></div>
-    <main id="contenuto">
-        <section class="hero">
-            <div class="hero-bg"><div class="hero-bg-gradient"></div><div class="hero-bg-gradient"></div></div>
-            <div class="hero-content">
-                <span class="hero-label">Per aziende, istituzioni, università</span>
-                <h1 class="hero-title">La filosofia come <em>strumento</em></h1>
-                <p class="hero-desc">Percorsi formativi che trasformano il pensiero critico in competenza organizzativa. Per chi vuole andare oltre le soluzioni preconfezionate, costruendo le proprie domande. E le proprie risposte.</p>
-            </div>
-        </section>
-
-        <section class="intro">
-            <div class="intro-grid">
-                <div class="intro-content reveal">
-                    <h2 class="intro-title">Pensare insieme, <em>trasformare</em> insieme</h2>
-                    <p class="intro-text">La formazione Tlon nasce dall'idea che la filosofia non sia un sapere astratto ma uno strumento concreto per orientarsi nella complessità. Lavoriamo con aziende, istituzioni e università per costruire percorsi su misura che affrontano le grandi questioni del nostro tempo: il senso del lavoro, la trasformazione digitale, la leadership consapevole, l'inclusione.</p>
-                    <p class="intro-text">Sviluppiamo metodi per costruire le proprie domande. Il nostro approccio mescola registri diversi, creando esperienze formative che restano.</p>
-                    <div class="intro-highlight">
-                        <p>«La filosofia è la chiave per salvare il meglio del sapere che abbiamo alle spalle e portare alla luce limiti e slanci del futuro che già ci circonda.»</p>
-                    </div>
-                </div>
-                <div class="intro-visual reveal">
-                    <div class="intro-visual-circle"></div>
-                    <div class="intro-visual-circle"></div>
-                    <div class="intro-visual-circle"></div>
-                    <span class="intro-visual-text">φ</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="temi">
-            <div class="temi-bg">Filosofia</div>
-            <div class="temi-header reveal">
-                <h2>I temi che <em>affrontiamo</em></h2>
-                <p>Ogni percorso è costruito su misura, ma questi sono i territori che esploriamo più spesso.</p>
-            </div>
-            <div class="temi-grid">
-                <div class="tema-card reveal"><div class="tema-content"><div class="tema-icon">α</div><h3 class="tema-title">AI e trasformazione digitale</h3><p class="tema-desc">Comprendere l'intelligenza artificiale oltre la tecnologia. Prompt thinking, etica dell'AI, impatto sociale e organizzativo. Da Ipnocrazia ai laboratori di innovazione.</p></div></div>
-                <div class="tema-card reveal"><div class="tema-content"><div class="tema-icon">β</div><h3 class="tema-title">Filosofia e pensiero critico</h3><p class="tema-desc">Strumenti per navigare la complessità, porre le domande giuste, costruire visione. Dal metodo socratico alla filosofia contemporanea. Il cuore dell'identità Tlon.</p></div></div>
-                <div class="tema-card reveal"><div class="tema-content"><div class="tema-icon">γ</div><h3 class="tema-title">Educazione e formazione</h3><p class="tema-desc">Pedagogia, didattica, formazione dei formatori. Come si trasmette il sapere, come si costruisce pensiero critico nelle nuove generazioni.</p></div></div>
-                <div class="tema-card reveal"><div class="tema-content"><div class="tema-icon">δ</div><h3 class="tema-title">Diversity & Inclusion</h3><p class="tema-desc">Percorsi su genere, inclusione, linguaggio. Una formazione che parte dalla filosofia per arrivare alla pratica quotidiana.</p></div></div>
-                <div class="tema-card reveal"><div class="tema-content"><div class="tema-icon">ε</div><h3 class="tema-title">Senso del lavoro</h3><p class="tema-desc">Perché lavoriamo? Come lavoriamo? Percorsi per ripensare cultura aziendale, motivazione, purpose. Dal libro "Ma chi me lo fa fare?" alla pratica quotidiana.</p></div></div>
-                <div class="tema-card reveal"><div class="tema-content"><div class="tema-icon">ζ</div><h3 class="tema-title">Comunicazione e media</h3><p class="tema-desc">Narrazione, social media, divulgazione. Come raccontare idee complesse in modo accessibile senza banalizzarle.</p></div></div>
-            </div>
-        </section>
-
-        <section class="formati">
-            <div class="formati-header reveal">
-                <div><h2>I <em>formati</em></h2></div>
-                <p>Ogni formato risponde a esigenze diverse. Dallo speech singolo al percorso strutturato, dalla lezione frontale al workshop interattivo.</p>
-            </div>
-            <div class="formati-grid">
-                <div class="formato reveal"><div class="formato-content"><div class="formato-num">01</div><h3 class="formato-title">Speech</h3><p class="formato-desc">Interventi singoli per eventi, convention, kick-off. Ispirazione e visione.</p></div></div>
-                <div class="formato reveal"><div class="formato-content"><div class="formato-num">02</div><h3 class="formato-title">Workshop</h3><p class="formato-desc">Sessioni interattive per piccoli gruppi. Pratica e confronto.</p></div></div>
-                <div class="formato reveal"><div class="formato-content"><div class="formato-num">03</div><h3 class="formato-title">Percorsi</h3><p class="formato-desc">Programmi strutturati su più incontri. Trasformazione profonda.</p></div></div>
-                <div class="formato reveal"><div class="formato-content"><div class="formato-num">04</div><h3 class="formato-title">Docenza</h3><p class="formato-desc">Collaborazioni accademiche continuative. Corsi universitari, master, academy.</p></div></div>
-            </div>
-        </section>
-
-        <section class="clienti">
-            <div class="clienti-header reveal">
-                <h2>Chi ha scelto <em>Tlon</em></h2>
-                <p>Alcune delle realtà con cui abbiamo lavorato.</p>
-            </div>
-            <div class="clienti-container">
-                <div class="clienti-section reveal">
-                    <div class="clienti-section-header"><h3 class="clienti-section-title">Corporate e consulting</h3></div>
-                    <div class="clienti-grid">
-                        <div class="cliente">Ambrosetti/TEHA</div><div class="cliente">Google</div><div class="cliente">Amazon / Audible</div><div class="cliente">Ferrero</div><div class="cliente">Sanofi</div><div class="cliente">WINDTRE</div><div class="cliente">Veralab</div><div class="cliente">Lamborghini</div><div class="cliente">Ducati</div><div class="cliente">Mercedes</div><div class="cliente">Bloom</div><div class="cliente">Angelini</div><div class="cliente">Clivet</div><div class="cliente">Dassault</div><div class="cliente">eFM</div><div class="cliente">Atlantis Company</div><div class="cliente">National Geographic</div><div class="cliente">Depro</div>
-                    </div>
-                </div>
-                <div class="clienti-section reveal">
-                    <div class="clienti-section-header"><h3 class="clienti-section-title">Istituzioni e terzo settore</h3></div>
-                    <div class="clienti-grid">
-                        <div class="cliente">Camera dei Deputati</div><div class="cliente">Parlamento Europeo</div><div class="cliente">Save the Children</div><div class="cliente">Oxfam</div><div class="cliente">UNHCR</div><div class="cliente">WeWorld</div><div class="cliente">Valore D</div><div class="cliente">CGIL</div><div class="cliente">CISL</div><div class="cliente">Legacoop</div><div class="cliente">CNA</div><div class="cliente">Confindustria</div><div class="cliente">AVIS</div><div class="cliente">Fondazione Cassa di Risparmio di Cuneo</div><div class="cliente">Consorzio Dafne</div><div class="cliente">Unione Nazionale Consumatori</div><div class="cliente">Cresco</div>
-                    </div>
-                </div>
-                <div class="clienti-section reveal">
-                    <div class="clienti-section-header"><h3 class="clienti-section-title">Banche e assicurazioni</h3></div>
-                    <div class="clienti-grid">
-                        <div class="cliente">Generali</div><div class="cliente">UniCredit</div><div class="cliente">Intesa Sanpaolo</div><div class="cliente">Reale Mutua</div><div class="cliente">BPER</div><div class="cliente">BNL</div><div class="cliente">BNP Paribas</div><div class="cliente">Findomestic</div><div class="cliente">Banca Etica</div>
-                    </div>
-                </div>
-                <div class="clienti-section reveal">
-                    <div class="clienti-section-header"><h3 class="clienti-section-title">Formazione e scuole</h3></div>
-                    <div class="clienti-grid">
-                        <div class="cliente">Learning Institute</div><div class="cliente">IMUN</div><div class="cliente">AFAM</div><div class="cliente">Treccani Academy</div><div class="cliente">Complexity Institute</div><div class="cliente">Associazione Pedagogica Italiana</div><div class="cliente">Società Italiana Ricerca Didattica</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="universita">
-            <div class="universita-grid">
-                <div class="universita-intro reveal">
-                    <h2>Il mondo <em>accademico</em></h2>
-                    <p>Abbiamo collaborato con o tenuto lezioni e incontri presso:</p>
-                </div>
-                <div class="universita-list reveal">
-                    <div class="uni-item"><span class="uni-name">IED — Istituto Europeo di Design</span></div>
-                    <div class="uni-item"><span class="uni-name">IULM Milano</span></div>
-                    <div class="uni-item"><span class="uni-name">Sapienza Università di Roma</span></div>
-                    <div class="uni-item"><span class="uni-name">Università Vita-Salute San Raffaele</span></div>
-                    <div class="uni-item"><span class="uni-name">LUISS</span></div>
-                    <div class="uni-item"><span class="uni-name">Politecnico di Milano</span></div>
-                    <div class="uni-item"><span class="uni-name">Politecnico di Torino</span></div>
-                    <div class="uni-item"><span class="uni-name">Università Cattolica</span></div>
-                    <div class="uni-item"><span class="uni-name">Bicocca</span></div>
-                    <div class="uni-item"><span class="uni-name">Roma Tre</span></div>
-                    <div class="uni-item"><span class="uni-name">Università di Bologna</span></div>
-                    <div class="uni-item"><span class="uni-name">Università di Torino</span></div>
-                    <div class="uni-item"><span class="uni-name">Federico II Napoli</span></div>
-                    <div class="uni-item"><span class="uni-name">Università di Verona</span></div>
-                    <div class="uni-item"><span class="uni-name">Università di Trento</span></div>
-                    <div class="uni-item"><span class="uni-name">Università di Perugia</span></div>
-                    <div class="uni-item"><span class="uni-name">Università di Foggia</span></div>
-                    <div class="uni-item"><span class="uni-name">Università di Udine</span></div>
-                    <div class="uni-item"><span class="uni-name">Università di Messina</span></div>
-                    <div class="uni-item"><span class="uni-name">Università dell'Aquila</span></div>
-                    <div class="uni-item"><span class="uni-name">Università di Bari</span></div>
-                    <div class="uni-item"><span class="uni-name">Università di Oristano</span></div>
-                    <div class="uni-item"><span class="uni-name">Università Argentina (varie)</span></div>
-                    <div class="uni-item"><span class="uni-name">Master Giornalismo Bologna</span></div>
-                    <div class="uni-item"><span class="uni-name">Treccani Academy</span></div>
-                </div>
-            </div>
-        </section>
-
-        <section class="cta">
-            <div class="cta-bg"></div>
-            <div class="cta-content">
-                <h2 class="cta-title">Costruiamo qualcosa <em>insieme</em></h2>
-                <p class="cta-subtitle">Raccontaci il tuo progetto.</p>
-                <div class="cta-buttons">
-                    <a href="mailto:eventi@tlon.it" class="cta-btn primary">Scrivici</a>
-                    <a href="./il-progetto.html" class="cta-btn">Scopri Tlon</a>
-                    <a href="./contatti/" class="cta-btn">Contatti</a>
-                </div>
-                <div class="cta-contact">
-                    <p class="cta-contact-label">Per proposte di formazione</p>
-                    <a href="mailto:eventi@tlon.it" class="cta-contact-email">eventi@tlon.it</a>
-                </div>
-            </div>
-        </section>
-    </main>
+    <div class="mobile-menu" id="mobileMenu"><a href="./il-progetto.html">Il Progetto</a><a href="./andrea-colamedici/">Colamedici</a><a href="./maura-gancitano/">Gancitano</a><a href="./edizioni.html">Edizioni</a><a href="./formazione.html" aria-current="page">Formazione</a><a href="./eventi-festival.html">Eventi</a><a href="./librerie.html">Librerie</a><a href="./contatti/">Contatti</a><a class="nav-shop" href="https://shop.tlon.it/">Shop</a><div class="mobile-menu-lang"><a href="./formazione.html" class="active">IT</a><a href="./formazione-en.html">EN</a></div></div>
+    <main id="contenuto" class="r">
+<section class="aula"><div class="aula-scena"><div class="aula-dice"><h1>La filosofia come <b>strumento</b></h1><p>Percorsi per aziende, istituzioni e università che trasformano il pensiero critico in competenza organizzativa. Per chi vuole andare oltre le soluzioni preconfezionate, costruendo le proprie domande. E le proprie risposte.</p></div><noscript><img class="aula-ferma" src="./assets/images/racconto/aula.webp" alt="" width="620" height="890"></noscript><canvas aria-hidden="true"></canvas><div class="aula-dice"><h2>Speech</h2><p>Interventi singoli per eventi, convention, kick‑off. Ispirazione e visione.</p></div><div class="aula-dice"><h2>Workshop</h2><p>Sessioni interattive per piccoli gruppi. Pratica e confronto.</p></div><div class="aula-dice"><h2>Percorsi</h2><p>Programmi strutturati su più incontri. Trasformazione profonda.</p></div><div class="aula-dice"><h2>Docenza</h2><p>Collaborazioni accademiche continuative. Corsi universitari, master, academy.</p></div></div></section>
+<section class="soglia"><p class="accende">La filosofia è la chiave per salvare il meglio del sapere che abbiamo alle spalle e portare alla luce limiti e slanci del futuro che già ci circonda.</p><div class="entra"><p>La formazione Tlon nasce dall’idea che la filosofia sia uno strumento concreto per orientarsi nella complessità. Lavoriamo con aziende, istituzioni e università per costruire percorsi su misura che affrontano le grandi questioni del nostro tempo: il senso del lavoro, la trasformazione digitale, la leadership consapevole, l’inclusione.</p><p style="margin-top:1em">Sviluppiamo metodi per costruire le proprie domande. Il nostro approccio mescola registri diversi, creando esperienze formative che restano.</p></div></section>
+<section class="temi"><div class="testa"><h2 class="entra">I temi che <b>affrontiamo</b></h2><p>Ogni percorso è costruito su misura, ma questi sono i territori che esploriamo più spesso.</p></div><div class="lastre"><article class="tema"><img src="./assets/images/racconto/ted-palco-1800.webp" srcset="./assets/images/racconto/ted-palco-900.webp 900w, ./assets/images/racconto/ted-palco-1800.webp 1200w" sizes="(max-width: 900px) 100vw, 60vw" width="1200" height="1199" alt="Andrea Colamedici sul palco del TEDAI Vienna" decoding="async" loading="lazy"><div><h3><button type="button">AI e trasformazione digitale</button></h3><p>Comprendere l’intelligenza artificiale oltre la tecnologia. Prompt thinking, etica dell’AI, impatto sociale e organizzativo. Da Ipnocrazia ai laboratori di innovazione.</p></div></article><article class="tema"><img src="./assets/images/racconto/cumbre-1800.webp" srcset="./assets/images/racconto/cumbre-900.webp 900w, ./assets/images/racconto/cumbre-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 60vw" width="1800" height="1016" alt="Il palco della II Cumbre de Filosofía, a Santiago del Cile" decoding="async" loading="lazy"><div><h3><button type="button">Filosofia e pensiero critico</button></h3><p>Strumenti per navigare la complessità, porre le domande giuste, costruire visione. Dal metodo socratico alla filosofia contemporanea. Il cuore dell’identità Tlon.</p></div></article><article class="tema"><img src="./assets/images/racconto/ny-pubblico-1800.webp" srcset="./assets/images/racconto/ny-pubblico-900.webp 900w, ./assets/images/racconto/ny-pubblico-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 60vw" width="1800" height="1200" alt="Il pubblico in ascolto al Salotto di New York" decoding="async" loading="lazy"><div><h3><button type="button">Educazione e formazione</button></h3><p>Pedagogia, didattica, formazione dei formatori. Come si trasmette il sapere, come si costruisce pensiero critico nelle nuove generazioni.</p></div></article><article class="tema"><img src="./assets/images/racconto/maura-1800.webp" srcset="./assets/images/racconto/maura-900.webp 900w, ./assets/images/racconto/maura-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 60vw" width="1800" height="1200" alt="Maura Gancitano al microfono" decoding="async" loading="lazy"><div><h3><button type="button">Diversity &amp; Inclusion</button></h3><p>Percorsi su genere, inclusione, linguaggio. Una formazione che parte dalla filosofia per arrivare alla pratica quotidiana.</p></div></article><article class="tema"><img src="./assets/images/racconto/intervento-1800.webp" srcset="./assets/images/racconto/intervento-900.webp 900w, ./assets/images/racconto/intervento-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 60vw" width="1800" height="1200" alt="Andrea Colamedici durante un intervento" decoding="async" loading="lazy"><div><h3><button type="button">Senso del lavoro</button></h3><p>Perché lavoriamo? Come lavoriamo? Percorsi per ripensare cultura aziendale, motivazione, purpose. Dal libro «Ma chi me lo fa fare?» alla pratica quotidiana.</p></div></article><article class="tema"><img src="./assets/images/racconto/fabi-podcast-1800.webp" srcset="./assets/images/racconto/fabi-podcast-900.webp 900w, ./assets/images/racconto/fabi-podcast-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 60vw" width="1800" height="1199" alt="Maura Gancitano, Andrea Colamedici e Niccolò Fabi registrano un podcast" decoding="async" loading="lazy"><div><h3><button type="button">Comunicazione e media</button></h3><p>Narrazione, social media, divulgazione. Come raccontare idee complesse in modo accessibile senza banalizzarle.</p></div></article></div></section>
+<section class="nomi conchi"><div class="testa"><h2 class="entra">Chi ha scelto <b>Tlon</b></h2></div><h3>Aziende e consulenza</h3><div class="nastro" data-verso="1"><div class="rotaia"><span>Ambrosetti/TEHA</span><span>Google</span><span>Amazon / Audible</span><span>Ferrero</span><span>Sanofi</span><span>WINDTRE</span><span>Veralab</span><span>Lamborghini</span><span>Ducati</span><span>Mercedes</span><span>Bloom</span><span>Angelini</span><span>Clivet</span><span>Dassault</span><span>eFM</span><span>Atlantis Company</span><span>National Geographic</span><span>Depro</span></div></div><h3>Istituzioni e terzo settore</h3><div class="nastro" data-verso="-1"><div class="rotaia"><span>Camera dei Deputati</span><span>Parlamento Europeo</span><span>Save the Children</span><span>Oxfam</span><span>UNHCR</span><span>WeWorld</span><span>Valore D</span><span>CGIL</span><span>CISL</span><span>Legacoop</span><span>CNA</span><span>Confindustria</span><span>AVIS</span><span>Fondazione Cassa di Risparmio di Cuneo</span><span>Consorzio Dafne</span><span>Unione Nazionale Consumatori</span><span>Cresco</span></div></div><h3>Banche e assicurazioni</h3><div class="nastro" data-verso="1"><div class="rotaia"><span>Generali</span><span>UniCredit</span><span>Intesa Sanpaolo</span><span>Reale Mutua</span><span>BPER</span><span>BNL</span><span>BNP Paribas</span><span>Findomestic</span><span>Banca Etica</span></div></div><h3>Formazione e scuole</h3><div class="nastro" data-verso="-1"><div class="rotaia"><span>Learning Institute</span><span>IMUN</span><span>AFAM</span><span>Treccani Academy</span><span>Complexity Institute</span><span>Associazione Pedagogica Italiana</span><span>Società Italiana Ricerca Didattica</span></div></div></section>
+<section class="nomi insegna"><div class="testa"><h2 class="entra">Il mondo <b>accademico</b></h2><p>Abbiamo collaborato con o tenuto lezioni e incontri presso:</p></div><div class="nastro" data-verso="1"><div class="rotaia"><span>IED, Istituto Europeo di Design</span><span>IULM Milano</span><span>Sapienza Università di Roma</span><span>Università Vita-Salute San Raffaele</span><span>LUISS</span><span>Politecnico di Milano</span><span>Politecnico di Torino</span><span>Università Cattolica</span><span>Bicocca</span></div></div><div class="nastro" data-verso="-1"><div class="rotaia"><span>Roma Tre</span><span>Università di Bologna</span><span>Università di Torino</span><span>Federico II Napoli</span><span>Università di Verona</span><span>Università di Trento</span><span>Università di Perugia</span><span>Università di Foggia</span></div></div><div class="nastro" data-verso="1"><div class="rotaia"><span>Università di Udine</span><span>Università di Messina</span><span>Università dell’Aquila</span><span>Università di Bari</span><span>Università di Oristano</span><span>Università Argentina (varie)</span><span>Master Giornalismo Bologna</span><span>Treccani Academy</span></div></div></section>
+<section class="insieme"><img src="./assets/images/racconto/carcano-1800.webp" srcset="./assets/images/racconto/carcano-900.webp 571w" sizes="100vw" width="571" height="381" alt="La platea piena del Teatro Carcano di Milano" decoding="async" loading="lazy"><div><h2 class="entra">Costruiamo qualcosa <b>insieme</b></h2><p>Raccontaci il tuo progetto.</p><nav aria-label="Contatti"><a class="vai" href="mailto:eventi@tlon.it">eventi@tlon.it</a><a class="vai" href="./il-progetto.html">Scopri Tlon</a><a class="vai" href="./contatti/">Contatti</a></nav></div></section>
+</main>
 
     <!-- TLONLETTER — richiamo -->
     <section class="tl-banda" aria-labelledby="tl-banda-titolo">
@@ -348,16 +81,7 @@
 <div class="footer-social"><a href="https://www.instagram.com/tlon.it/">Instagram</a><a href="https://www.facebook.com/associazionetlon">Facebook</a><a href="https://www.youtube.com/c/AssociazioneTlon/videos">YouTube</a></div>
 </div>
 </footer>
-    <script>
-        const hamburger=document.getElementById('hamburger'),mobileMenu=document.getElementById('mobileMenu'),header=document.querySelector('header');
-        hamburger.addEventListener('click',()=>{hamburger.classList.toggle('active');mobileMenu.classList.toggle('active');header.classList.toggle('menu-open');document.body.style.overflow=mobileMenu.classList.contains('active')?'hidden':'';});
-        mobileMenu.querySelectorAll('a').forEach(link=>{link.addEventListener('click',()=>{hamburger.classList.remove('active');mobileMenu.classList.remove('active');header.classList.remove('menu-open');document.body.style.overflow='';});});
-        const cursor=document.getElementById('cursor');let mouseX=0,mouseY=0,cursorX=0,cursorY=0;
-        document.addEventListener('mousemove',(e)=>{mouseX=e.clientX;mouseY=e.clientY;});
-        function animateCursor(){cursorX+=(mouseX-cursorX)*0.15;cursorY+=(mouseY-cursorY)*0.15;cursor.style.left=cursorX-6+'px';cursor.style.top=cursorY-6+'px';requestAnimationFrame(animateCursor);}animateCursor();
-        document.querySelectorAll('a,button,.cliente,.formato,.tema-card').forEach(el=>{el.addEventListener('mouseenter',()=>cursor.classList.add('hover'));el.addEventListener('mouseleave',()=>cursor.classList.remove('hover'));});
-        const reveals=document.querySelectorAll('.reveal');const revealObserver=new IntersectionObserver((entries)=>{entries.forEach((entry,index)=>{if(entry.isIntersecting){setTimeout(()=>{entry.target.classList.add('visible');},index*50);}});},{threshold:0.15,rootMargin:'-50px'});reveals.forEach(el=>revealObserver.observe(el));
-        window.addEventListener('scroll',()=>{const scrolled=window.pageYOffset;const hero=document.querySelector('.hero');if(hero&&scrolled<window.innerHeight){const gradients=hero.querySelectorAll('.hero-bg-gradient');gradients.forEach((g,i)=>{g.style.transform=`translate(${scrolled*0.1*(i+1)}px,${scrolled*0.2}px)`;});}});
-    </script>
+<script src="/assets/js/racconto.js" defer></script>
+<script src="/assets/js/aula.js" defer></script>
 </body>
 </html>

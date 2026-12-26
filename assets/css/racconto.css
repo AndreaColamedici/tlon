@@ -277,3 +277,33 @@
   .js .porta .vano::before, .js .porta .vano::after { display: none; } .js .stanza, .js .stanza-scena { height: auto; position: relative; } .js .stanza-foto figure, .js .stanza-foto figure + figure { position: relative; inset: auto; clip-path: none; } .js .stanza-foto figure + figure img { transform: none; }
   @media (min-width: 901px) { .js .stanza-foto figure { height: 70svh; } }
 }
+
+/* formazione: le sedie (assets/js/aula.js) */
+.aula { background: #2FD58A; padding-top: 72px; } .aula-scena { position: relative; } .aula canvas { display: none; }
+.aula-dice { padding: clamp(1.6rem,3vw,2.8rem) var(--pad); max-width: 60rem; } .aula h1, .aula h2 { font-size: clamp(3.2rem,min(7.4vw,14svh),8.4rem); line-height: .88; } .aula h2 { font-weight: 750; font-stretch: 88%; font-size: clamp(3.4rem,min(9vw,17svh),10rem); }
+.aula-dice p { max-width: 36ch; margin-top: 22px; font-size: clamp(1.1rem,1.45vw,1.4rem); line-height: 1.42; }
+.aula-ferma { width: auto !important; height: auto !important; max-height: 80svh; max-width: 100%; object-fit: contain !important; margin: 0 auto; } .viva .aula-dice ~ .aula-dice p { max-width: 27ch; }
+.js .aula canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.aula.viva { height: 560svh; } .viva .aula-scena { position: sticky; top: 72px; height: calc(100svh - 72px); overflow: hidden; } .viva .aula-dice { position: absolute; z-index: 2; left: 0; top: 0; width: 50%; pointer-events: none; }
+@media (min-width: 901px) { .viva .aula-dice { bottom: 0; display: flex; flex-direction: column; justify-content: space-between; } }
+@media (max-width: 900px) { .viva .aula-dice { width: 100%; } .aula-dice p { margin-top: 14px; } }
+@media (prefers-reduced-motion: reduce) { .js .aula canvas { position: absolute; } .aula-dice:first-of-type { min-height: calc(100svh - 72px); } }
+
+/* formazione: i temi, sei lastre che si aprono */
+.temi { background: var(--inchiostro); color: #FFF; } .temi .testa { padding-bottom: clamp(2rem,4vw,3.4rem); }
+.lastre { display: grid; } .tema { position: relative; overflow: hidden; min-height: 62vw; display: flex; align-items: flex-end; } .tema > img { position: absolute; inset: 0; transition: transform 900ms var(--ease-out); }
+.tema::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(14,17,22,.12) 30%,rgba(14,17,22,.86)); } .tema > div { position: relative; z-index: 1; padding: 24px var(--pad); }
+.tema h3 { font-size: clamp(2rem,3.4vw,3.8rem); font-weight: 750; font-stretch: 88%; } .tema button { all: unset; cursor: pointer; } .tema button:focus-visible { outline: 3px solid #FFF; outline-offset: 6px; } .tema p { max-width: 44ch; margin-top: 14px; }
+@media (min-width: 901px) {
+  .attivi .lastre { display: flex; height: min(82svh,860px); } .attivi .tema { flex: 1 1 0; min-width: 0; min-height: 0; cursor: pointer; transition: flex-grow 700ms cubic-bezier(.5,0,.1,1); } .attivi .tema.aperto { flex-grow: 6.5; cursor: default; }
+  .attivi .tema > div { position: absolute; left: 0; bottom: 0; padding: 28px; width: min(46vw,680px); } .attivi .tema p { opacity: 0; transition: opacity 160ms linear; } .attivi .tema.aperto p { opacity: 1; transition: opacity 420ms linear 320ms; }
+  .attivi .tema:not(.aperto) > div { width: 100%; top: 0; padding: 24px 0; display: flex; align-items: flex-end; justify-content: center; } .attivi .tema:not(.aperto) p { display: none; }
+  .attivi .tema:not(.aperto) h3 { writing-mode: vertical-rl; transform: rotate(180deg); font-size: clamp(1.5rem,2.3vw,2.5rem); white-space: nowrap; line-height: 1; } .attivi .tema.aperto h3 { animation: compare 500ms 180ms linear both; }
+}
+@keyframes compare { from { opacity: 0; } }
+@media (max-width: 900px) { .attivi .tema { min-height: 150px; } .attivi .tema.aperto { min-height: 104vw; } .attivi .tema:not(.aperto) p { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tema, .tema h3, .tema > img { transition: none !important; animation: none !important; } }
+
+/* formazione: con chi */
+.conchi { background: var(--fondo); padding-bottom: clamp(4rem,8vw,7rem); } .conchi h3 { padding: 0 var(--pad); margin: clamp(2rem,3.6vw,3.2rem) 0 .3rem; font: 500 1.35rem/1.2 var(--display); letter-spacing: -.01em; }
+.insegna { background: #F5C400; }

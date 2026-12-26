@@ -39,10 +39,10 @@ def campo(s, percorso):
 VOCI = {
     'it': [('il-progetto.html', 'Il Progetto'), ('andrea-colamedici/', 'Colamedici'), ('maura-gancitano/', 'Gancitano'),
            ('edizioni.html', 'Edizioni'), ('formazione.html', 'Formazione'), ('eventi-festival.html', 'Eventi'),
-           ('contatti/', 'Contatti')],
+           ('librerie.html', 'Librerie'), ('contatti/', 'Contatti')],
     'en': [('il-progetto-en.html', 'The Project'), ('andrea-colamedici/en.html', 'Colamedici'),
            ('maura-gancitano/en.html', 'Gancitano'), ('edizioni-en.html', 'Publishing'),
-           ('formazione-en.html', 'Education'), ('eventi-festival-en.html', 'Events'), ('contatti/en.html', 'Contact')],
+           ('formazione-en.html', 'Education'), ('eventi-festival-en.html', 'Events'), ('librerie-en.html', 'Bookshops'), ('contatti/en.html', 'Contact')],
 }
 T = {
     'it': dict(menu='Apri il menu', motto='Un pianeta immaginario. Che esiste.', home='', col=[

@@ -52,7 +52,7 @@ h1, h2, h3, h4 { letter-spacing: -.02em; text-wrap: balance; }
 .mobile-menu > .nav-shop { color: var(--segnale) !important; }
 .mobile-menu-lang { display: flex; gap: 24px; margin-top: auto; padding-top: 24px; font-size: .85rem; font-weight: 500; }
 .mobile-menu-lang a { padding: 12px 0; }
-@media (max-width: 1100px) {
+@media (max-width: 1240px) {
   .casa-testa nav, .casa-testa .lang-switch { display: none; }
   .casa-testa .hamburger { display: flex; }
 }
@@ -102,7 +102,7 @@ h1, h2, h3, h4 { letter-spacing: -.02em; text-wrap: balance; }
 .casa-passaggio:hover::after { transform: translateX(3px); }
 @media (prefers-reduced-motion: reduce) { .casa-passaggio:hover::after { transform: none; } }
 @media (max-width: 1240px) { .casa-passaggio { margin-left: auto; } }
-@media (min-width: 1241px) and (max-width: 1330px) { header nav { gap: 1rem !important; } header nav a { letter-spacing: .05em !important; } }
+@media (min-width: 1241px) and (max-width: 1439px) { header nav { gap: 1rem !important; } header nav a { letter-spacing: .05em !important; } }
 @media (max-width: 360px) { .casa-passaggio span { display: none; } }
 
 /* testate interne: un campo pieno, con un colore del catalogo per ogni dimensione (tema_interno.py, CAMPI) */

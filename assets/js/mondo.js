@@ -9,12 +9,12 @@
   const VS = `attribute vec3 p,c;attribute vec3 t;attribute vec2 s;uniform mat3 rot;uniform float monta,D,tocca,alza;uniform vec2 f,o;varying vec2 uv;varying vec2 us;varying float z,k;
 void main(){k=clamp(monta*1.7-s.x*.7,0.,1.);k=1.-pow(1.-k,3.);vec3 q=c*(1.+(1.-k)*(1.2+2.6*s.x))+(p-c)*mix(.35,1.,k);if(abs(s.y-tocca)<.5)q+=c*.075*alza;
 float g=(1.-k)*(s.x-.5)*3.;q=vec3(q.x*cos(g)-q.z*sin(g),q.y-(1.-k)*(.9+fract(s.x*7.)*1.4),q.x*sin(g)+q.z*cos(g));vec3 w=rot*q;z=D-w.z;uv=t.xy;us=vec2(t.z,0.);gl_Position=vec4(w.x*f.x+o.x*z,w.y*f.y+o.y*z,z*.5,z);}`;
-  const FS = `precision mediump float;uniform sampler2D foto;uniform vec3 campo;uniform float dietro,dentro,vela,soglia;varying vec2 uv,us;varying float z,k;
-void main(){vec2 u=uv;if(dietro>.5)u.x=us.x-u.x;vec3 c=texture2D(foto,u).rgb;float m=dietro*.6*(1.-dentro);vec3 n=c*(1.-m)+campo*m;float a=vela*smoothstep(.1,.42,z)*smoothstep(0.,.25,k)*mix(1.,smoothstep(.9,1.,k),step(soglia,gl_FragCoord.y));gl_FragColor=vec4(n*a,a);}`;
+  const FS = `precision mediump float;uniform sampler2D foto;uniform vec3 campo;uniform float dietro,dentro,soglia;varying vec2 uv,us;varying float z,k;
+void main(){vec2 u=uv;if(dietro>.5)u.x=us.x-u.x;vec3 c=texture2D(foto,u).rgb;float m=dietro*.6*(1.-dentro);vec3 n=c*(1.-m)+campo*m;float a=smoothstep(.1,.42,z)*smoothstep(0.,.25,k)*mix(1.,smoothstep(.9,1.,k),step(soglia,gl_FragCoord.y));gl_FragColor=vec4(n*a,a);}`;
   const prog = gl.createProgram();
   for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(h)); return; } gl.attachShader(prog, h); }
   gl.linkProgram(prog); gl.useProgram(prog);
-  const U = n => gl.getUniformLocation(prog, n), u = {}; ['rot', 'monta', 'D', 'tocca', 'alza', 'f', 'o', 'campo', 'dietro', 'dentro', 'vela', 'soglia'].forEach(n => u[n] = U(n));
+  const U = n => gl.getUniformLocation(prog, n), u = {}; ['rot', 'monta', 'D', 'tocca', 'alza', 'f', 'o', 'campo', 'dietro', 'dentro', 'soglia'].forEach(n => u[n] = U(n));
   gl.uniform3f(u.campo, ...getComputedStyle(sez).backgroundColor.match(/[\d.]+/g).slice(0, 3).map(v => v / 255));
   let T = [], quanti = 0, W, H, R, D, F, ox, oy, a = fermo ? 5.3 : 4.9, va = .055, tilt = .36, mx = 0, my = 0, tx = 0, ty = 0, nato = 0, visto = true, gira = false, prima = 0, presa = null, tocca = -1, alza = 0, rot = [];
 
@@ -50,12 +50,12 @@ void main(){vec2 u=uv;if(dietro>.5)u.x=us.x-u.x;vec3 c=texture2D(foto,u).rgb;flo
   function disegna() {
     if (!quanti || !W) return;
     const r = sez.getBoundingClientRect(), p = fermo ? 0 : lim(-r.top / Math.max(1, r.height - scena.offsetHeight - 72));
-    const e = Math.pow(lim(p / .9), 1.25); D = mix(3.2, -.25, e); const D0 = 3.2, f0 = R * Math.sqrt(D0 * D0 - 1), f = mix(f0, Math.max(W, H) * .62, dolce(lim(p * 1.1))); F = f;
+    const e = Math.pow(p, 1.25); D = mix(3.2, .08, e); const D0 = 3.2, f0 = R * Math.sqrt(D0 * D0 - 1), f = mix(f0, Math.max(W, H) * .62, dolce(lim(p * 1.1))); F = f;
     const k = dolce(lim(p / .42)); ox = mix(cx / W * 2 - 1, 0, k); oy = mix(1 - (cima + R) / H * 2, 0, k);
     const X = mix(tilt + my * .1, 0, k), Y = a + mx * .16, cX = Math.cos(X), sX = Math.sin(X), cY = Math.cos(Y), sY = Math.sin(Y);
     rot = [cY, sX * sY, -cX * sY, 0, cX, sX, sY, -sX * cY, cX * cY];
     gl.uniformMatrix3fv(u.rot, false, rot); gl.uniform1f(u.monta, fermo ? 1 : nato); gl.uniform1f(u.D, D); gl.uniform1f(u.tocca, tocca); gl.uniform1f(u.alza, alza);
-    gl.uniform2f(u.f, f * 2 / W, f * 2 / H); gl.uniform2f(u.o, ox, oy); gl.uniform1f(u.dentro, lim((1.5 - D) / .6)); gl.uniform1f(u.soglia, (1 - cima / H) * tela.height); gl.uniform1f(u.vela, 1 - lim((p - .8) / .14));
+    gl.uniform2f(u.f, f * 2 / W, f * 2 / H); gl.uniform2f(u.o, ox, oy); gl.uniform1f(u.dentro, lim((1.5 - D) / .6)); gl.uniform1f(u.soglia, (1 - cima / H) * tela.height);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(u.dietro, 1); gl.cullFace(gl.FRONT); gl.drawElements(gl.TRIANGLES, quanti, gl.UNSIGNED_SHORT, 0);
     gl.uniform1f(u.dietro, 0); gl.cullFace(gl.BACK); gl.drawElements(gl.TRIANGLES, quanti, gl.UNSIGNED_SHORT, 0);

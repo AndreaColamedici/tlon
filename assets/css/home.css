@@ -4,7 +4,7 @@
 
 /* ---- apertura: un pianeta di fotografie e libri, assets/js/mondo.js */
 .cielo { position: relative; padding-top: 72px; background: var(--campo); color: var(--su-campo); }
-.cielo.vivo { height: 300svh; }
+.cielo.vivo { height: 250svh; }
 .cielo-scena { position: sticky; top: 72px; height: calc(100svh - 72px); min-height: 520px; overflow: hidden; }
 .cielo canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; } .cielo canvas:active { cursor: grabbing; }
 .cielo-ferma { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 100%; }
@@ -12,8 +12,6 @@
 .cielo h1 { max-width: 15.5em; font: 300 clamp(2.9rem,min(6.6vw,12.4svh),8.6rem)/.9 var(--display); letter-spacing: -.05em; text-wrap: balance; } .cielo h1 em { font-style: normal; font-variation-settings: 'opsz' 96, 'wdth' 88, 'wght' 750; white-space: nowrap; }
 .cielo-dice { position: absolute; left: var(--pad); top: 100%; width: min(25vw,24rem); font-size: 1.02rem; line-height: 1.45; }
 .cielo-voce { position: absolute; z-index: 3; left: 0; top: 0; padding: 12px 16px 13px; background: var(--su-campo); color: #FFF; text-decoration: none; pointer-events: none; } .cielo-voce b { display: block; font: 700 1.35rem/1 var(--display); letter-spacing: -.025em; } .cielo-voce span { display: block; margin-top: 5px; font-size: .95rem; } .cielo-voce span:empty { display: none; } .cielo-voce[hidden] { display: none; }
-/* la fine del pianeta e l'inizio del volo si sovrappongono: dentro il mondo appaiono i luoghi */
-.cielo.vivo + .mondo.vola { margin-top: calc(72px - 100svh); background: linear-gradient(transparent calc(100svh - 72px),var(--campo) 0); pointer-events: none; } .mondo.vola .mondo-dice { pointer-events: auto; }
 @media (hover: none) { .cielo-voce { pointer-events: auto; } }
 @media (max-width: 1180px) { .cielo-dice { position: static; width: auto; max-width: 46em; margin-top: 14px; font-size: 1rem; } }
 @media (max-width: 800px) { .cielo h1 { font-size: clamp(2.5rem,13.4vw,5.4rem); } }
@@ -72,23 +70,6 @@
 .pianeta.vivo .pianeta-cartiglio { display: block; position: absolute; left: 0; top: 0; width: 290px; padding: 16px 18px; background: var(--su-campo); color: var(--campo); font: 500 1.06rem/1.35 var(--testo); pointer-events: none; }
 @media (min-width: 801px) { .pianeta.vivo .pianeta-nomi p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; } }
 
-/* ---- il volo: dal titolo dell'apertura al mondo vero. Senza script o con movimento ridotto è una parete di fotografie */
-.mondo { position: relative; background: var(--campo); color: var(--su-campo); transition: --campo var(--t-rivela) var(--ease-out); }
-.mondo img { display: block; width: 100%; height: auto; }
-.mondo figure { margin: 0; } .mondo figcaption { margin-top: 10px; line-height: 1.3; } .mondo figcaption b { display: block; font: 750 clamp(1.7rem,3vw,3rem)/.95 var(--display); font-stretch: 88%; letter-spacing: -.04em; margin-bottom: 4px; }
-.mondo-scena { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px 24px; padding: 24px var(--pad) 0; }
-.mondo-fine { overflow: hidden; grid-column: 1/-1; margin: 24px calc(var(--pad)*-1) 0; } /* la foto ha un filo bianco in alto */ .mondo-fine img { height: 80svh; margin-top: -10px; object-fit: cover; }
-.mondo-dice { grid-column: 1/-1; padding: 0 0 48px; }
-.mondo h2 { font: 300 clamp(3.4rem,11vw,12rem)/.88 var(--display); letter-spacing: -.05em; } .mondo h2 em { font-style: normal; font-variation-settings: 'opsz' 96, 'wdth' 88, 'wght' 750; }
-.mondo-dice p { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 20px; } .mondo-dice a { padding: 10px 0; color: inherit; font: 500 1.15rem/1.2 var(--testo); text-decoration: none; }
-.mondo-dice a::after { content: '\2192'; display: inline-block; margin-left: .45em; transition: transform 140ms var(--ease-out); } .mondo-dice a:hover::after { transform: translateX(4px); } .mondo-dice a:hover { text-decoration: underline; text-underline-offset: 5px; }
-.mondo.vola { height: 560svh; }
-.vola .mondo-scena { position: sticky; top: 72px; display: block; height: calc(100svh - 72px); padding: 0; overflow: hidden; }
-.vola .volo { position: absolute; left: 50%; top: 50%; width: min(64vw,104svh); visibility: hidden; transform-origin: 0 0; }
-.vola .volo figcaption { margin-top: 1.1vw; font-size: clamp(1rem,1.5vw,1.6rem); } .vola .volo figcaption b { font-size: clamp(2.6rem,6vw,6.4rem); }
-.vola .mondo-fine { position: absolute; inset: 0; margin: 0; } .vola .mondo-fine img { height: calc(100% + 10px); object-fit: cover; }
-.vola .mondo-dice { position: absolute; z-index: 60; inset: auto 0 0; padding: 22svh var(--pad) clamp(20px,3vw,44px); color: #FFF; background: linear-gradient(transparent,rgba(14,17,22,.82)); opacity: var(--fine,0); visibility: hidden; }
-.vola.arrivato .mondo-dice { visibility: visible; } .vola .mondo-dice h2 { transform: translateY(calc((1 - var(--fine,0))*60px)); }
 
 /* ---- i libri di Andrea e Maura: lo scaffale */
 .nostri { padding: clamp(40px,6vw,88px) 0; }
@@ -116,7 +97,6 @@ html .news-section { overflow-x: clip; }
 
 @media (max-width: 1100px) { .muro-griglia { grid-template-columns: repeat(11,minmax(0,1fr)); } .muro-griglia .muro-shop { grid-column: var(--resto11); } }
 @media (max-width: 800px) {
-  .mondo-scena { grid-template-columns: repeat(2,minmax(0,1fr)); } .mondo.vola { height: 480svh; } .vola .volo { width: 96vw; } .vola .volo figcaption b { font-size: 11vw; }
   /* sul telefono il muro si sfoglia di lato, come uno scaffale */
   .muro-testa { position: static; flex-direction: column; align-items: flex-start; gap: 10px; padding: 32px var(--pad) 16px; min-height: 0; }
   .muro-titolo { font-size: 2.4rem; } .muro-ordine { gap: 18px; }
@@ -142,5 +122,5 @@ html .news-section { overflow-x: clip; }
 .casa-passaggio:hover::after { transform: translateX(3px); }
 @media (prefers-reduced-motion: reduce) { .casa-passaggio:hover::after { transform: none; } }
 @media (max-width: 1240px) { .casa-passaggio { margin-left: auto; } }
-@media (min-width: 1241px) and (max-width: 1330px) { header nav { gap: 1rem !important; } header nav a { letter-spacing: .05em !important; } }
+@media (min-width: 1241px) and (max-width: 1439px) { header nav { gap: 1rem !important; } header nav a { letter-spacing: .05em !important; } }
 @media (max-width: 360px) { .casa-passaggio span { display: none; } }
