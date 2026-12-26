@@ -1,4 +1,4 @@
-/* Il Progetto, Eventi (tools/genera-racconto.py) e le pagine di Andrea e Maura (tools/genera-ritratti.py): pagine raccontate per fotografie.
+/* Il Progetto, Eventi (tools/genera-racconto.py), le pagine di Andrea e Maura (tools/genera-ritratti.py) e Librerie (tools/genera-librerie.py): pagine raccontate per fotografie.
    Token da casa.css. Senza script, o con il movimento ridotto, tutto resta leggibile e fermo. */
 .r { background: var(--fondo); }
 :where(.r section) { position: relative; }
@@ -238,4 +238,42 @@
 @media (prefers-reduced-motion: reduce) {
   .js .occhio { height: auto; --a: 1; --b: 1; } .js .occhio h1 { color: #FFF; } .occhio canvas { display: none; } .js .accende i { opacity: 1; transition: none; } .caso .onde { transform: none; }
   .js .sfoglia, .js .sfoglia-scena { height: auto; position: relative; overflow: visible; } .js .pagina, .js .pagina + .pagina { position: relative; inset: auto; clip-path: none; } .js .pagina + .pagina > * { transform: none; }
+}
+
+/* librerie: tre porte che si aprono */
+.porte { background: #F5C400; padding: calc(72px + clamp(1.4rem,3svh,2.6rem)) var(--pad) 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(1.4rem,3svh,2.6rem); overflow: hidden; }
+.porte .capo { display: grid; grid-template-columns: 7fr 5fr; gap: 16px 24px; align-items: end; } .porte h1 { font-size: clamp(4.2rem,min(17vw,30svh),17rem); font-weight: 750; font-stretch: 88%; line-height: .78; margin-left: -.04em; } :lang(en) .porte h1 { font-size: clamp(3.6rem,min(12.4vw,30svh),17rem); } .porte .capo p { max-width: 32ch; font: 400 clamp(1.15rem,1.7vw,1.7rem)/1.2 var(--display); letter-spacing: -.015em; }
+.porte .tre { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(20px,5vw,80px); align-items: end; }
+.porta { display: flex; flex-direction: column; color: inherit; text-decoration: none; } .porta .nome { margin-bottom: 14px; } .porta b { display: block; font: 700 clamp(1.5rem,2.5vw,2.6rem)/.95 var(--display); font-stretch: 88%; letter-spacing: -.035em; }
+.porta .vano { display: block; position: relative; height: clamp(300px,54svh,640px); overflow: hidden; perspective: 1100px; background: var(--inchiostro); } .porta:nth-child(2) .vano { border-radius: 50vw 50vw 0 0; } .porta:nth-child(3) .vano { border-radius: 50% 50% 0 0 / 26% 26% 0 0; }
+.porta .vano img { transition: transform 900ms var(--ease-out); } .porta:hover img { transform: scale(1.05); }
+.js .porta .vano::before, .js .porta .vano::after { content: ''; position: absolute; z-index: 1; top: 0; bottom: 0; width: 50.2%; background: var(--c); transform-origin: 0 50%; animation: apre-s 1500ms cubic-bezier(.6,0,.15,1) both; animation-delay: calc(350ms + var(--n,0)*220ms); } .js .porta .vano::before { left: 0; } .js .porta .vano::after { right: 0; transform-origin: 100% 50%; animation-name: apre-d; }
+@keyframes apre-s { to { transform: rotateY(-100deg); } } @keyframes apre-d { to { transform: rotateY(100deg); } }
+.soglia { padding: clamp(6rem,12vw,12rem) var(--pad); background: var(--foglio); display: grid; grid-template-columns: 9fr 4fr; gap: clamp(2.4rem,5vw,5rem); align-items: end; } .soglia .accende { font: 300 clamp(2rem,5.4vw,5.8rem)/1.02 var(--display); letter-spacing: -.04em; text-wrap: balance; }
+
+/* librerie: le stanze */
+.stanza { background: var(--c); color: var(--su); scroll-margin-top: 0; } .stanza-scena { display: grid; grid-template-columns: 1fr 1fr; }
+.stanza-dice { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: calc(72px + clamp(1.6rem,3vw,2.8rem)) clamp(24px,4vw,64px) clamp(1.6rem,3vw,2.8rem) var(--pad); } .stanza h2 { font-size: clamp(3rem,min(6.9vw,13svh),8rem); font-weight: 750; font-stretch: 88%; line-height: .86; } .stanza-dice .dove { margin-bottom: 12px; font: 500 1.35rem/1.2 var(--display); } .stanza-dice > div > p { max-width: 50ch; }
+.stanza dl { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; margin-top: 24px; } .stanza dt { font-weight: 600; } .stanza dd { margin: 0; line-height: 1.45; } .stanza dd a { color: inherit; text-underline-offset: 4px; } .stanza .vai { color: inherit; margin-top: 6px; }
+.stanza-foto figure { position: relative; overflow: hidden; } .stanza figcaption { position: absolute; left: 0; bottom: 0; padding: 9px 14px; background: var(--c); }
+@media (min-width: 901px) {
+  .stanza-foto { display: grid; } .stanza-foto figure { height: 70svh; }
+}
+@media (min-width: 901px) and (max-height: 800px) { .stanza-dice { padding-block: calc(72px + 1.4rem) 1.4rem; gap: 20px; } .stanza h2 { font-size: clamp(2.8rem,min(5.8vw,11svh),6rem); } .stanza dl { margin-top: 16px; gap: 12px 24px; } .stanza-dice > div > p { max-width: 60ch; line-height: 1.45; } }
+@media (min-width: 901px) and (min-height: 660px) {
+  .js .stanza { height: calc(100svh + (var(--n) - 1)*85svh); } .js .stanza-scena { position: sticky; top: 0; height: 100svh; min-height: 0; } .js .stanza-foto { position: relative; display: block; margin-top: 72px; }
+  .js .stanza-foto figure { position: absolute; inset: 0; height: auto; } .js .stanza-foto figure + figure { clip-path: inset(0 calc((1 - var(--x,0))*50%)); } .js .stanza-foto figure + figure img { transform: scale(calc(1.18 - .18*var(--x,0))); }
+}
+.venite { display: grid; grid-template-columns: 1fr 1fr; background: #F2639B; } .venite .dice { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: clamp(3rem,6vw,6rem) var(--pad); } .venite h2 { font-size: clamp(3.4rem,9vw,9.6rem); } .venite nav { display: flex; flex-wrap: wrap; gap: 4px 36px; margin-top: 16px; } .venite .foto { min-height: 60svh; overflow: hidden; }
+@media (max-width: 900px) {
+  .porte { padding-inline: 0; min-height: 0; } .porte .capo { grid-template-columns: 1fr; padding-inline: var(--pad); } .porte h1 { font-size: 23vw; } :lang(en) .porte h1 { font-size: 18.6vw; }
+  .porte .tre { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding-inline: var(--pad); scroll-padding-inline: var(--pad); } .porta { flex: 0 0 66vw; scroll-snap-align: start; } .porta b { font-size: 1.7rem; } .porta .vano { height: 50svh; }
+  .soglia, .stanza-scena, .venite { grid-template-columns: minmax(0,1fr); }
+  .stanza-dice { padding: clamp(3rem,10vw,4.5rem) var(--pad) 24px; } .stanza h2 { font-size: clamp(2.8rem,15vw,6rem); }
+  .stanza-foto { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 var(--pad) clamp(3rem,10vw,4.5rem); scroll-padding-inline: var(--pad); } .stanza-foto figure { flex: 0 0 82%; aspect-ratio: 4/5; scroll-snap-align: start; }
+}
+@media (max-width: 420px) { .stanza dl { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .porta .vano::before, .js .porta .vano::after { display: none; } .js .stanza, .js .stanza-scena { height: auto; position: relative; } .js .stanza-foto figure, .js .stanza-foto figure + figure { position: relative; inset: auto; clip-path: none; } .js .stanza-foto figure + figure img { transform: none; }
+  @media (min-width: 901px) { .js .stanza-foto figure { height: 70svh; } }
 }

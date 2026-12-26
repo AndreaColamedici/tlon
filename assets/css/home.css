@@ -1,27 +1,26 @@
-/* La home dal 26 dicembre 2026: i libri di Andrea e Maura danno il colore al sito.
+/* La home dal 26 dicembre 2026: un pianeta di fotografie, i libri di Andrea e Maura, il muro.
    Si carica dopo il foglio interno delle tre home. Blocchi dati: tools/genera-catalogo-home.py */
 @property --campo { syntax: '<color>'; inherits: true; initial-value: #0E1116; }
 
-/* ---- apertura: il campo prende il colore del libro */
-.hero { display: grid; --alta: clamp(620px,min(100svh,78vw),1100px); grid-template-columns: minmax(0,1fr) auto; min-height: var(--alta); padding: 72px 0 0;
-  background: var(--campo); color: var(--su-campo); --segnale: var(--su-campo); transition: --campo var(--t-rivela) var(--ease-out), color var(--t-rivela) var(--ease-out); }
-.hero-main { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: clamp(1.25rem,3vw,2.75rem) var(--pad); min-width: 0; }
-.hero-title { font-size: clamp(3rem,min(7.9vw,14.4svh),10rem); line-height: .9; letter-spacing: -.04em; max-width: none; margin: 0; }
-.hero-title em { color: inherit; font-variation-settings: 'opsz' 96, 'wdth' 88, 'wght' 750; }
-.hero-piede { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 32px; align-items: end; }
-.hero-desc { color: inherit; font-size: 1.02rem; line-height: 1.5; max-width: 44ch; }
-.libro-foto { display: block; grid-column: 2; grid-row: 1; }
-.libro-foto img { display: block; width: auto; height: calc(var(--alta) - 72px); max-width: 48vw; object-fit: cover; }
-.libro-titolo { font: 600 1.3rem/1.12 var(--display); letter-spacing: -.015em; text-wrap: balance; }
-.libro-autore { margin-top: 6px; }
+/* ---- apertura: un pianeta di fotografie e libri, assets/js/mondo.js */
+.cielo { position: relative; padding-top: 72px; background: var(--campo); color: var(--su-campo); }
+.cielo.vivo { height: 300svh; }
+.cielo-scena { position: sticky; top: 72px; height: calc(100svh - 72px); min-height: 520px; overflow: hidden; }
+.cielo canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; } .cielo canvas:active { cursor: grabbing; }
+.cielo-ferma { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 100%; }
+.cielo-testo { position: relative; z-index: 2; padding: clamp(1.4rem,3.2svh,2.6rem) var(--pad) clamp(.8rem,2svh,1.4rem); pointer-events: none; opacity: calc(1 - var(--via,0)); transform: translateY(calc(var(--via,0)*-60px)); }
+.cielo h1 { max-width: 15.5em; font: 300 clamp(2.9rem,min(6.6vw,12.4svh),8.6rem)/.9 var(--display); letter-spacing: -.05em; text-wrap: balance; } .cielo h1 em { font-style: normal; font-variation-settings: 'opsz' 96, 'wdth' 88, 'wght' 750; white-space: nowrap; }
+.cielo-dice { position: absolute; left: var(--pad); top: 100%; width: min(25vw,24rem); font-size: 1.02rem; line-height: 1.45; }
+.cielo-voce { position: absolute; z-index: 3; left: 0; top: 0; padding: 12px 16px 13px; background: var(--su-campo); color: #FFF; text-decoration: none; pointer-events: none; } .cielo-voce b { display: block; font: 700 1.35rem/1 var(--display); letter-spacing: -.025em; } .cielo-voce span { display: block; margin-top: 5px; font-size: .95rem; } .cielo-voce span:empty { display: none; } .cielo-voce[hidden] { display: none; }
+/* la fine del pianeta e l'inizio del volo si sovrappongono: dentro il mondo appaiono i luoghi */
+.cielo.vivo + .mondo.vola { margin-top: calc(72px - 100svh); background: linear-gradient(transparent calc(100svh - 72px),var(--campo) 0); pointer-events: none; } .mondo.vola .mondo-dice { pointer-events: auto; }
+@media (hover: none) { .cielo-voce { pointer-events: auto; } }
+@media (max-width: 1180px) { .cielo-dice { position: static; width: auto; max-width: 46em; margin-top: 14px; font-size: 1rem; } }
+@media (max-width: 800px) { .cielo h1 { font-size: clamp(2.5rem,13.4vw,5.4rem); } }
+@media (prefers-reduced-motion: reduce) { .cielo.vivo { height: auto; } }
+
 /* l’editore: stessa misura del nome, solo più scuro di peso */
-.libro-autore b, .nostri-fila b { display: block; margin-top: 5px; font: 600 1rem/1.35 var(--testo); }
-.libro-azioni { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-top: 16px; }
-.libro-compra { padding: 15px 18px; background: var(--su-campo); color: var(--campo); font: 500 1rem/1 var(--testo); }
-.libro-pagina { padding: 10px 0; color: inherit; font: 500 1rem/1 var(--testo); border-bottom: 1px solid currentColor; } .libro-pagina[hidden] { display: none; }
-.libro-altro { padding: 10px 0; border: 0; border-bottom: 1px solid currentColor; background: none; color: inherit; font: 500 1rem/1 var(--testo); cursor: pointer; }
-.libro-compra:hover, .libro-altro:hover, .libro-pagina:hover { text-decoration: underline; text-underline-offset: 4px; }
-.hero :focus-visible { outline-color: var(--su-campo); }
+.nostri-fila b { display: block; margin-top: 5px; font: 600 1rem/1.35 var(--testo); }
 
 /* ---- il muro */
 .muro { background: var(--inchiostro); color: var(--fondo); }
@@ -115,14 +114,9 @@ html .news-section { overflow-x: clip; }
 .footer-tagline { font: 300 clamp(1.4rem,2.5vw,2.3rem)/1.2 var(--display); color: var(--fondo); }
 .footer-bottom { max-width: none; }
 
-@media (max-width: 1100px) { .muro-griglia { grid-template-columns: repeat(11,minmax(0,1fr)); } .muro-griglia .muro-shop { grid-column: var(--resto11); } .hero-piede { grid-template-columns: minmax(0,1fr); } .hero-title { font-size: clamp(3rem,min(6.6vw,11svh),6rem); } }
+@media (max-width: 1100px) { .muro-griglia { grid-template-columns: repeat(11,minmax(0,1fr)); } .muro-griglia .muro-shop { grid-column: var(--resto11); } }
 @media (max-width: 800px) {
   .mondo-scena { grid-template-columns: repeat(2,minmax(0,1fr)); } .mondo.vola { height: 480svh; } .vola .volo { width: 96vw; } .vola .volo figcaption b { font-size: 11vw; }
-  .hero { display: flex; flex-direction: column; min-height: 0; }
-  .hero-main { display: contents; }
-  .hero-title { font-size: clamp(2.9rem,14.6vw,6rem); padding: 24px var(--pad) 22px; }
-  .libro-foto { order: 1; } .libro-foto img { width: 100%; height: auto; max-width: none; }
-  .hero-piede { order: 2; display: flex; flex-direction: column-reverse; align-items: stretch; gap: 32px; padding: 22px var(--pad) 40px; }
   /* sul telefono il muro si sfoglia di lato, come uno scaffale */
   .muro-testa { position: static; flex-direction: column; align-items: flex-start; gap: 10px; padding: 32px var(--pad) 16px; min-height: 0; }
   .muro-titolo { font-size: 2.4rem; } .muro-ordine { gap: 18px; }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it" style="--campo:#2B4A8C;--su-campo:#FFFFFF">
+<html lang="it" style="--campo:#8DB9F5;--su-campo:#0E1116">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -672,21 +672,13 @@
         <div class="mobile-menu-lang"><a href="./" class="active">IT</a><a href="./index-en.html">EN</a><a href="./index-es.html">ES</a></div>
     </div>
 
-    <section id="contenuto" class="hero">
-        <div class="hero-main">
-            <h1 class="hero-title">Le idee, pensate insieme, possono creare <em>un mondo intero</em></h1>
-            <div class="hero-piede">
-                <p class="hero-desc">Filosofia pubblica, editoria e media. Dal 2015 pubblichiamo libri, apriamo librerie, produciamo podcast, festival e percorsi di formazione: un'istituzione culturale indipendente, sostenuta da chi la legge, la ascolta e la attraversa.</p>
-<!-- info:inizio -->
-<div class="libro-info" aria-live="polite"><p class="libro-titolo">La fabbrica della bellezza</p><p class="libro-autore">Maura Gancitano<b>Rizzoli, 2026</b></p>
-<p class="libro-azioni"><a class="libro-compra" href="https://shop.tlon.it/prodotto/la-fabbrica-della-bellezza-linvenzione-del-corpo-perfetto-dalla-fotografia-allintelligenza-artificiale-maura-gancitano-autografato/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=apertura">Vai al libro nello shop</a><a class="libro-pagina" href="./fabbricabellezza/">La pagina del libro</a><button type="button" class="libro-altro" hidden>Un altro libro</button></p></div>
-<!-- info:fine -->
-            </div>
-        </div>
-<!-- libro:inizio -->
-<a class="libro-foto" href="https://shop.tlon.it/prodotto/la-fabbrica-della-bellezza-linvenzione-del-corpo-perfetto-dalla-fotografia-allintelligenza-artificiale-maura-gancitano-autografato/?utm_source=tlon.it&amp;utm_medium=home&amp;utm_campaign=apertura"><img src="./assets/images/nostri/108809.webp" alt="La fabbrica della bellezza" width="940" height="1400" fetchpriority="high"></a>
-<!-- libro:fine -->
-    </section>
+<!-- apertura:inizio -->
+<section id="contenuto" class="cielo" data-lingua="0"><div class="cielo-scena">
+<noscript><img class="cielo-ferma" src="/assets/images/home/mondo.webp" alt="" width="1440" height="828"></noscript><canvas aria-hidden="true"></canvas>
+<div class="cielo-testo"><h1>Le idee, pensate insieme, possono creare <em>un mondo intero</em></h1><p class="cielo-dice">Filosofia pubblica, editoria e media. Dal 2015 pubblichiamo libri, apriamo librerie, produciamo podcast, festival e percorsi di formazione: un'istituzione culturale indipendente, sostenuta da chi la legge, la ascolta e la attraversa.</p></div>
+<a class="cielo-voce" href="#" hidden><b></b><span></span></a>
+</div></section>
+<!-- apertura:fine -->
 
 <!-- volo:inizio -->
 <section class="mondo" aria-labelledby="mondoTitolo"><div class="mondo-scena">
@@ -1354,67 +1346,12 @@
         });
     })();
 
-    
-    // Campo gravitazionale del titolo: le lettere vicine al puntatore si fanno pesanti e strette,
-    // lungo una traiettoria (wght 300→800, wdth 100→w*) calcolata perché la riga non cambi larghezza.
-    (function () {
-        var h = document.querySelector('.hero-title');
-        var hero = document.querySelector('.hero');
-        if (!h || !hero || !('fonts' in document)) return;
-        var menoMoto = window.matchMedia('(prefers-reduced-motion: reduce)');
-        var lettere = [];
-        function spezza(nodo) {
-            [].slice.call(nodo.childNodes).forEach(function (n) {
-                if (n.nodeType === 3) {
-                    var frag = document.createDocumentFragment();
-                    n.textContent.split('').forEach(function (ch) {
-                        if (ch === ' ' || ch === '\n') { frag.appendChild(document.createTextNode(' ')); return; }
-                        var s = document.createElement('span'); s.className = 'lettera'; s.textContent = ch; frag.appendChild(s); lettere.push(s);
-                    });
-                    nodo.replaceChild(frag, n);
-                } else if (n.nodeType === 1) spezza(n);
-            });
-        }
-        spezza(h);
-        if (!lettere.length) return;
-        var WD = 100, R = 220, px = -1e4, py = -1e4, attivo = false, cur = lettere.map(function () { return 0; });
-        var sonda = document.createElement('span');
-        sonda.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:inherit;letter-spacing:inherit;pointer-events:none';
-        sonda.textContent = h.textContent;
-        function larghezza(wg, wd) { sonda.style.fontVariationSettings = '"opsz" 96,"wdth" ' + wd + ',"wght" ' + wg; return sonda.getBoundingClientRect().width; }
-        function calibra() {
-            h.appendChild(sonda);
-            var base = larghezza(300, 100), lo = 75, hi = 100;
-            for (var i = 0; i < 18; i++) { var m = (lo + hi) / 2; if (larghezza(800, m) > base) hi = m; else lo = m; }
-            WD = (lo + hi) / 2; sonda.remove();
-        }
-        document.fonts.ready.then(function () { return document.fonts.load('800 40px "Bricolage Grotesque"'); }).then(calibra, calibra);
-        window.addEventListener('resize', function () { if (!menoMoto.matches) calibra(); });
-        function frame() {
-            var vivo = false;
-            for (var i = 0; i < lettere.length; i++) {
-                var s = lettere[i], r = s.getBoundingClientRect();
-                var d = Math.hypot(r.left + r.width / 2 - px, r.top + r.height / 2 - py);
-                var t = d < R ? 1 - d / R : 0; t = t * t * (3 - 2 * t);
-                cur[i] += (t - cur[i]) * 0.12;
-                var v = cur[i];
-                if (v < 0.004) { if (s.style.fontVariationSettings) { s.style.fontVariationSettings = ''; s.style.color = ''; } continue; }
-                vivo = true;
-                s.style.fontVariationSettings = '"opsz" 96,"wdth" ' + (100 + (WD - 100) * v).toFixed(2) + ',"wght" ' + (300 + 500 * v).toFixed(0);
-                s.style.color = v > 0.55 ? 'var(--segnale)' : '';
-            }
-            if (vivo || px > -1e3) requestAnimationFrame(frame); else attivo = false;
-        }
-        function avvia() { if (!attivo) { attivo = true; requestAnimationFrame(frame); } }
-        hero.addEventListener('pointermove', function (e) { if (menoMoto.matches) return; px = e.clientX; py = e.clientY; avvia(); });
-        hero.addEventListener('pointerleave', function () { px = py = -1e4; avvia(); });
-        hero.addEventListener('pointerup', function () { px = py = -1e4; avvia(); });
-    })();
 
     
 
     </script>
 
+<script src="./assets/js/mondo.js" defer></script>
 <script src="./assets/js/home.js" defer></script>
 <script src="./assets/js/pianeta.js" defer></script>
 </body>

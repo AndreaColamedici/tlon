@@ -88,6 +88,9 @@
     q('.sfoglia-scena', sfoglia).scrollLeft = 0; scrollTo({ top: scrollY + sfoglia.getBoundingClientRect().top + (sfoglia.offsetHeight - innerHeight) * i / (pag.length - 1), behavior: 'instant' });
   });
 
+  /* le stanze: ogni fotografia si apre come una porta sulla precedente */
+  var stanze = qq('.stanza').map(function (e) { return { e: e, f: qq('.stanza-foto figure', e) }; });
+
   /* scorrimento */
   var viaggio = q('.viaggio'), vr = viaggio && q('.rotaia', viaggio), nastri = qq('.nastro'), anni = qq('.storia .anno, .mondi .nome'), scorre = qq('.scorre'), largo = matchMedia('(min-width: 901px)');
   function corsa() { if (viaggio) viaggio.style.setProperty('--corsa', Math.max(0, vr.scrollWidth - innerWidth) + 'px'); }
@@ -97,6 +100,7 @@
     if (varco && !fermo) { r = varco.getBoundingClientRect(); if (r.bottom > -50) { var p = lim(-r.top / (r.height - H)); disegna(lim(p / .74)); varco.style.setProperty('--a', lim(1 - p * 6)); varco.style.setProperty('--b', lim((p - .66) / .2)); } }
     if (occhio && !fermo) { r = occhio.getBoundingClientRect(); if (r.bottom > -50) { p = lim(-r.top / (r.height - H)); pOcchio = lim(p / .82); disegnaOcchio(pOcchio); occhio.style.setProperty('--a', lim(pOcchio / .3).toFixed(4)); var velo = lim((pOcchio - .26) / .2); occhio.style.setProperty('--b', velo.toFixed(3)); occhio.classList.toggle('dentro', velo > .45); } }
     if (sfoglia && !fermo && alta.matches) { r = sfoglia.getBoundingClientRect(); if (r.top < H && r.bottom > 0) { var av = lim(-r.top / (r.height - H)) * (pag.length - 1); pag.forEach(function (a, i) { if (!i) return; var x = lim((av - (i - 1) - .22) / .56); x = x * x * (3 - 2 * x); a.style.setProperty('--x', ((1 - x) * 100).toFixed(2)); }); } } else pag.forEach(function (a) { a.style.setProperty('--x', 0); });
+    if (!fermo && largo.matches && alta.matches) stanze.forEach(function (s) { r = s.e.getBoundingClientRect(); if (r.top > H || r.bottom < 0) return; var v = lim(-r.top / (r.height - H)) * (s.f.length - 1); s.f.forEach(function (f, i) { var x = i ? lim((v - (i - 1) - .2) / .6) : 1; x = x * x * (3 - 2 * x); f.style.setProperty('--x', x.toFixed(4)); f.classList.toggle('ora', x > .5 && v < i + .5); }); });
     if (parole.length) { r = cit.getBoundingClientRect(); var k = lim((H * .86 - r.top) / (H * .5 + r.height * .4)) * parole.length; parole.forEach(function (e, i) { e.classList.toggle('qui', i < k); }); }
     if (fermo) return;
     if (viaggio && largo.matches) { r = viaggio.getBoundingClientRect(); if (r.top < H && r.bottom > 0) vr.style.transform = 'translate3d(' + -Math.max(0, Math.min(r.height - H, -r.top)) + 'px,0,0)'; } else if (vr) vr.style.transform = '';

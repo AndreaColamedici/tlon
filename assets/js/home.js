@@ -1,28 +1,7 @@
-// Apertura (i libri di Andrea e Maura danno il colore alla pagina), scaffale e muro della casa editrice.
+// Scaffale di Andrea e Maura e muro della casa editrice.
 (() => {
-  const hero = document.querySelector('.hero'), muro = document.querySelector('.muro-griglia');
+  const muro = document.querySelector('.muro-griglia');
   const fermo = matchMedia('(prefers-reduced-motion: reduce)');
-  const cuciti = u => u + '?utm_source=tlon.it&utm_medium=home&utm_campaign=apertura';
-  if (hero) fetch('/assets/data/muro.json').then(r => r.json()).then(libri => {
-    const foto = hero.querySelector('.libro-foto'), img = foto.querySelector('img'), altro = hero.querySelector('.libro-altro');
-    const compra = hero.querySelector('.libro-compra'), titolo = hero.querySelector('.libro-titolo'), autore = hero.querySelector('.libro-autore'), pagina = hero.querySelector('.libro-pagina');
-    let qui = 0, giro = 0;
-    async function mostra(n) {
-      const mio = ++giro, l = libri[n], nuova = new Image();
-      nuova.src = '/assets/images/nostri/' + l.i + '.webp';
-      try { await nuova.decode(); } catch { return; }
-      if (mio !== giro) return;
-      qui = n;
-      document.documentElement.style.setProperty('--campo', l.c);
-      document.documentElement.style.setProperty('--su-campo', l.s);
-      img.src = nuova.src; img.alt = l.t; img.width = l.w; img.height = l.h;
-      titolo.textContent = l.t; var ed = document.createElement('b'); ed.textContent = l.e; autore.replaceChildren(l.a, ed); pagina.hidden = !l.p; if (l.p) pagina.href = l.p; foto.href = compra.href = cuciti(l.u);
-      if (!fermo.matches) foto.animate([{clipPath: 'inset(0 0 0 100%)'}, {clipPath: 'inset(0)'}], {duration: 480, easing: 'cubic-bezier(.2,0,0,1)'});
-    }
-    altro.hidden = false;
-    altro.addEventListener('click', () => mostra((qui + 1) % libri.length));
-  }).catch(() => {});
-
   const fila = document.querySelector('.nostri-fila');
   if (fila) document.querySelectorAll('[data-passo]').forEach(b => b.addEventListener('click', () =>
     fila.scrollBy({left: b.dataset.passo * fila.clientWidth * .7, behavior: fermo.matches ? 'auto' : 'smooth'})));
@@ -62,12 +41,12 @@
   function disegna() {
     chiesto = false;
     const r = m.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return;
-    const p = lim((72 - r.top) / (r.height - H)), camera = lim(p / .84) * (FONDO - 1), stretto = W < H;
+    const vede0 = lim(1 - (r.top - 72) / (H * .14)), p = lim((72 - r.top) / (r.height - H)), camera = lim(p / .84) * (FONDO - 1), stretto = W < H;
     foto.forEach((f, i) => {
       const d = PRIMA + i * PASSO - camera, s = 1 / d, vede = d > .3 && d < 6.2;
       f.e.style.visibility = vede ? 'visible' : 'hidden'; if (!vede) return;
       f.t.style.opacity = lim((1.9 - d) / .35);
-      f.e.style.zIndex = 40 - i; f.e.style.opacity = Math.min(lim((d - .3) / .16), lim((6.2 - d) / 2.2));
+      f.e.style.zIndex = 40 - i; f.e.style.opacity = vede0 * Math.min(lim((d - .3) / .16), lim((6.2 - d) / 2.2));
       f.e.style.transform = `translate(${(f.x * W * (stretto ? .95 : 1) - f.w / 2 + px * W * .03) * s}px,${(f.y * H * (stretto ? 1 : .8) - f.h / 2 + py * H * .03) * s}px) scale(${s})`;
     });
     const s = 1 / (FONDO - camera); fine.style.transform = `scale(${s})`; fine.style.opacity = lim(p * 8);
