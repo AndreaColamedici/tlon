@@ -14,8 +14,8 @@
 .libro-foto img { display: block; width: auto; height: calc(var(--alta) - 72px); max-width: 48vw; object-fit: cover; }
 .libro-titolo { font: 600 1.3rem/1.12 var(--display); letter-spacing: -.015em; text-wrap: balance; }
 .libro-autore { margin-top: 6px; }
-/* l'editore si legge come una firma */
-.libro-autore b, .nostri-fila b { display: block; margin-top: 10px; font: 750 1.45rem/1 var(--display); font-stretch: 88%; letter-spacing: -.025em; }
+/* l’editore: stessa misura del nome, solo più scuro di peso */
+.libro-autore b, .nostri-fila b { display: block; margin-top: 5px; font: 600 1rem/1.35 var(--testo); }
 .libro-azioni { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-top: 16px; }
 .libro-compra { padding: 15px 18px; background: var(--su-campo); color: var(--campo); font: 500 1rem/1 var(--testo); }
 .libro-pagina { padding: 10px 0; color: inherit; font: 500 1rem/1 var(--testo); border-bottom: 1px solid currentColor; } .libro-pagina[hidden] { display: none; }
