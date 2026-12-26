@@ -1,6 +1,6 @@
 # MASTER.md: sistema di design della home di tlon.it
 
-Scritto il 2 novembre 2026 con la pipeline genjutsu paint (ridisegno completo della home, tesi validate da Andrea). Ogni valore usato nelle tre home (index.html, index-en.html, index-es.html) viene da qui. I fogli di stile si applicano con `tools/applica-tema-home.py`; il pianeta e «Il prossimo appuntamento» leggono gli stessi token da `tools/costellazione.py` e `tools/prossimo_news.py`.
+Scritto il 2 novembre 2026 con la pipeline genjutsu paint (ridisegno completo della home, tesi validate da Andrea). Ogni valore usato nelle tre home (index.html, index-en.html, index-es.html) viene da qui. I fogli di stile stanno nelle tre home e in `assets/css/home.css`; il pianeta è in `assets/js/pianeta.js`, «Il prossimo appuntamento» in `tools/prossimo_news.py`.
 
 ## Dal 26 dicembre 2026: i libri di Andrea e Maura danno il colore
 
