@@ -18,28 +18,28 @@ API = NEGOZIO + '?category=19&per_page=100&orderby=date&page=%d'
 AM, MA, A, M = 'Andrea Colamedici, Maura Gancitano', 'Maura Gancitano, Andrea Colamedici', 'Andrea Colamedici', 'Maura Gancitano'
 XA = 'Jianwei Xun / Andrea Colamedici'
 # id nello shop, titolo, autori, copertina (file della casa, oppure ritaglio LxA+X+Y dell'immagine dello shop, 'bordo' = togli il fondo,
-# None = immagine intera), e per l'apertura: editore e anno, colore del campo, pagina dedicata
+# None = immagine intera), editore e anno (nello scaffale si vede solo l'editore); per l'apertura: colore del campo, pagina dedicata
 NOSTRI = [
     (108809, 'La fabbrica della bellezza', M, ('fabbricabellezza/img/copertina-1500.webp', '1290x1921+210+0'), 'Rizzoli, 2026', '#2B4A8C', './fabbricabellezza/'),
     (107715, 'Animali narrativi', M, ('assets/libri/animali-narrativi.jpg', None), 'Marsilio, 2026', '#C3DAD6', None),
     (107578, 'Arcipelago delle realtà', A, ('assets/libri/arcipelago.jpg', None), 'UTET, 2026', '#2C6C98', None),
     # fuori dallo shop: al posto dell'id un nome, e la pagina dedicata fa da link. Copertina trovata solo piccola: resta nello scaffale
-    ('prompt-thinking', 'Prompt Thinking', XA, ('assets/libri/prompt-thinking.jpg', None), 'Polity, 2026', None, 'https://andreacolamedici.com/prompt-thinking.html'),
+    ('prompt-thinking', 'Prompt Thinking', XA, ('assets/libri/prompt-thinking.jpg', None), 'Polity Press, 2026', None, 'https://andreacolamedici.com/prompt-thinking.html'),
     (106419, 'Botanica della meraviglia', AM, ('assets/libri/botanica.jpg', None), 'HarperCollins, 2025', '#24472F', None),
     (105093, 'Ipnocrazia', XA, ('assets/images/ipnocrazia-it.jpg', None), 'Tlon, 2025', '#17171F', './ipnocrazia.html'),
     (104642, 'L’algoritmo di Babele', 'Andrea Colamedici, Simone Arcagni', None, 'Solferino, 2024', '#B8322A', None),
-    (103839, 'Erotica dei sentimenti', M, '412x680+240+81'),
-    (103539, 'Perché studiare filosofia (non) è noioso', M, 'bordo'),
-    (106768, 'Ma chi me lo fa fare?', AM, 'bordo'),
-    (96360, 'Specchio delle mie brame', M, '408x614+241+143'),
-    (91733, 'L’alba dei nuovi dèi', AM, 'bordo'),
-    (103702, 'Prendila con filosofia', AM, 'bordo'),
-    (103704, 'Liberati della brava bambina', MA, 'bordo'),
-    (8726, 'La società della performance', MA, '430x610+236+159'),
-    (58083, 'Il codice del mito', A, '406x614+243+144'),
-    (5031, 'Lezioni di meraviglia', AM, '430x608+236+159'),
-    (1309, 'Tu non sei Dio', AM, '419x596+230+146'),
-    (1219, 'Madda sulla luna', A, '632x539+136+189'),
+    (103839, 'Erotica dei sentimenti', M, '412x680+240+81', 'Einaudi, 2024'),
+    (103539, 'Perché studiare filosofia (non) è noioso', M, 'bordo', 'Mondadori, 2024'),
+    (106768, 'Ma chi me lo fa fare?', AM, 'bordo', 'HarperCollins, 2023'),
+    (96360, 'Specchio delle mie brame', M, '408x614+241+143', 'Einaudi, 2022'),
+    (91733, 'L’alba dei nuovi dèi', AM, 'bordo', 'Mondadori, 2021'),
+    (103702, 'Prendila con filosofia', AM, 'bordo', 'HarperCollins, 2021'),
+    (103704, 'Liberati della brava bambina', MA, 'bordo', 'HarperCollins, 2019'),
+    (8726, 'La società della performance', MA, '430x610+236+159', 'Tlon, 2018'),
+    (58083, 'Il codice del mito', A, '406x614+243+144', 'Mursia'),
+    (5031, 'Lezioni di meraviglia', AM, '430x608+236+159', 'Tlon, 2017'),
+    (1309, 'Tu non sei Dio', AM, '419x596+230+146', 'Tlon, 2016'),
+    (1219, 'Madda sulla luna', A, '632x539+136+189', 'Tlon, 2016'),
 ]
 TESTI = {
     'index.html': dict(compra='Vai al libro nello shop', altro='Un altro libro', titolo='Tutti i libri della casa editrice', nostri='I libri di Andrea e Maura', pagina='La pagina del libro', avanti='Avanti', indietro='Indietro',
@@ -162,12 +162,12 @@ def main():
         s = blocco(s, 'libro',
             f'''<a class="libro-foto" href="{utm(p['u'], 'apertura')}"><img src="./assets/images/nostri/{p['i']}.webp" alt="{html.escape(p['t'])}" width="{p['w']}" height="{p['h']}" fetchpriority="high"></a>''')
         s = blocco(s, 'info',
-            f'''<div class="libro-info" aria-live="polite"><p class="libro-titolo">{html.escape(p['t'])}</p><p class="libro-autore">{html.escape(p['a'])}<br>{p['e']}</p>
+            f'''<div class="libro-info" aria-live="polite"><p class="libro-titolo">{html.escape(p['t'])}</p><p class="libro-autore">{html.escape(p['a'])}<b>{p['e']}</b></p>
 <p class="libro-azioni"><a class="libro-compra" href="{utm(p['u'], 'apertura')}">{t['compra']}</a><a class="libro-pagina" href="{p['p'] or './'}"{'' if p['p'] else ' hidden'}>{t['pagina']}</a><button type="button" class="libro-altro" hidden>{t['altro']}</button></p></div>''')
         # il colore sta sulla radice: vale per apertura e pianeta anche senza script
         s = re.sub(r'<html lang="(\w+)"[^>]*>', lambda m: f'<html lang="{m[1]}" style="--campo:{p["c"]};--su-campo:{testo_su(p["c"])}">', s, count=1)
         volumi = '\n'.join(
-            f'<li><a href="{utm(l["u"], "nostri") if isinstance(l["i"], int) else l["u"]}"><img src="./assets/images/nostri/{l["i"]}.webp" alt="" width="{l["w"]}" height="{l["h"]}" loading="lazy" decoding="async"><strong>{html.escape(l["t"])}</strong><span>{html.escape(l["a"])}</span></a></li>'
+            f'<li><a href="{utm(l["u"], "nostri") if isinstance(l["i"], int) else l["u"]}"><img src="./assets/images/nostri/{l["i"]}.webp" alt="" width="{l["w"]}" height="{l["h"]}" loading="lazy" decoding="async"><strong>{html.escape(l["t"])}</strong><span>{html.escape(l["a"])}</span><b>{html.escape(l["e"].split(",")[0])}</b></a></li>'
             for l in nostri)
         s = blocco(s, 'nostri',
             f'''<div class="nostri-testa"><h2 id="nostriTitolo">{t['nostri']}</h2><div class="nostri-passo"><button type="button" data-passo="-1" aria-label="{t['indietro']}">←</button><button type="button" data-passo="1" aria-label="{t['avanti']}">→</button></div></div>

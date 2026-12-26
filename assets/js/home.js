@@ -16,7 +16,7 @@
       document.documentElement.style.setProperty('--campo', l.c);
       document.documentElement.style.setProperty('--su-campo', l.s);
       img.src = nuova.src; img.alt = l.t; img.width = l.w; img.height = l.h;
-      titolo.textContent = l.t; autore.replaceChildren(l.a, document.createElement('br'), l.e); pagina.hidden = !l.p; if (l.p) pagina.href = l.p; foto.href = compra.href = cuciti(l.u);
+      titolo.textContent = l.t; var ed = document.createElement('b'); ed.textContent = l.e; autore.replaceChildren(l.a, ed); pagina.hidden = !l.p; if (l.p) pagina.href = l.p; foto.href = compra.href = cuciti(l.u);
       if (!fermo.matches) foto.animate([{clipPath: 'inset(0 0 0 100%)'}, {clipPath: 'inset(0)'}], {duration: 480, easing: 'cubic-bezier(.2,0,0,1)'});
     }
     altro.hidden = false;

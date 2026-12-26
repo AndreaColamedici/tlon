@@ -95,9 +95,12 @@ h1, h2, h3, h4 { letter-spacing: -.02em; text-wrap: balance; }
 .waveform span { background: var(--segnale) !important; }
 
 /* il passaggio allo shop: un pulsante solo, stesso angolo sui due siti (nello shop: tlon-casa.css) */
-.casa-passaggio { display: inline-block; flex: none; padding: 14px 18px; background: #C72B2C; color: #FFF; font: 500 .95rem/1 var(--testo); white-space: nowrap; text-decoration: none; transition: background-color 140ms linear; }
+.casa-passaggio { display: inline-block; flex: none; padding: 14px 0; color: #C72B2C; font: 500 .95rem/1 var(--testo); white-space: nowrap; text-decoration: none; transition: color 140ms linear; }
+.casa-passaggio::after { content: '\2192'; display: inline-block; margin-left: .45em; transition: transform 140ms ease-out; }
 .casa-passaggio::first-letter { text-transform: uppercase; }
-.casa-passaggio:hover { background: #A32021; color: #FFF; }
+.casa-passaggio:hover { color: var(--inchiostro); }
+.casa-passaggio:hover::after { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .casa-passaggio:hover::after { transform: none; } }
 @media (max-width: 1240px) { .casa-passaggio { margin-left: auto; } }
 @media (min-width: 1241px) and (max-width: 1330px) { header nav { gap: 1rem !important; } header nav a { letter-spacing: .05em !important; } }
 @media (max-width: 360px) { .casa-passaggio span { display: none; } }

@@ -14,6 +14,8 @@
 .libro-foto img { display: block; width: auto; height: calc(var(--alta) - 72px); max-width: 48vw; object-fit: cover; }
 .libro-titolo { font: 600 1.3rem/1.12 var(--display); letter-spacing: -.015em; text-wrap: balance; }
 .libro-autore { margin-top: 6px; }
+/* l'editore si legge come una firma */
+.libro-autore b, .nostri-fila b { display: block; margin-top: 10px; font: 750 1.45rem/1 var(--display); font-stretch: 88%; letter-spacing: -.025em; }
 .libro-azioni { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-top: 16px; }
 .libro-compra { padding: 15px 18px; background: var(--su-campo); color: var(--campo); font: 500 1rem/1 var(--testo); }
 .libro-pagina { padding: 10px 0; color: inherit; font: 500 1rem/1 var(--testo); border-bottom: 1px solid currentColor; } .libro-pagina[hidden] { display: none; }
@@ -38,9 +40,9 @@
 .muro-griglia.puntato a:is(:hover,:focus-visible) img { opacity: 1; }
 .muro-griglia a:focus-visible { outline-offset: -4px; }
 .muro-griglia .muro-shop { grid-column: var(--resto16); }
-.muro-griglia .muro-shop a { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 100%; min-height: 84px; aspect-ratio: auto; padding: 10px 28px; background: #C72B2C; color: #FFF; font: 500 clamp(1.7rem,3.3vw,3.1rem)/1 var(--display); letter-spacing: -.025em; transition: background-color 140ms linear; }
+.muro-griglia .muro-shop a { display: flex; align-items: center; justify-content: flex-end; gap: .5em; height: 100%; min-height: 64px; aspect-ratio: auto; padding: 10px var(--pad) 10px 28px; background: var(--inchiostro); color: #FFF; font: 500 1.15rem/1 var(--testo); white-space: nowrap; transition: background-color 140ms linear; }
 .muro-shop a::after { content: '\2192'; font-family: var(--testo); font-weight: 400; }
-.muro-griglia .muro-shop a:hover { background: #A32021; }
+.muro-griglia .muro-shop a:hover { background: #C72B2C; }
 ::view-transition-group(*) { animation-duration: 480ms; animation-timing-function: cubic-bezier(.2,0,0,1); }
 
 /* ---- chi siamo, con le facce */
@@ -106,8 +108,8 @@ html .news-section { overflow-x: clip; }
   .muro-testa { position: static; flex-direction: column; align-items: flex-start; gap: 10px; padding: 32px var(--pad) 16px; min-height: 0; }
   .muro-titolo { font-size: 2.4rem; } .muro-ordine { gap: 18px; }
   .muro-griglia { grid-template-columns: none; grid-template-rows: repeat(4,29vw); grid-auto-flow: column; grid-auto-columns: 29vw; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
-  .muro-griglia .muro-shop { grid-column: auto; grid-row: 1 / -1; width: 78vw; }
-  .muro-griglia .muro-shop a { flex-direction: column; align-items: flex-start; justify-content: flex-end; font-size: 3rem; padding: 24px; }
+  .muro-griglia .muro-shop { grid-column: auto; grid-row: 1 / -1; width: max(48vw,220px); }
+  .muro-griglia .muro-shop a { align-items: flex-end; justify-content: flex-start; padding: 20px; }
   .statement { display: block; padding: 0; } .statement-text { padding: var(--s5) var(--pad); max-width: none; } .statement .founder { min-height: 68vw; }
   .statement .founder-name { font-size: 1rem; padding: 10px 12px; }
   .nostri-passo { display: none; }
@@ -120,9 +122,12 @@ html .news-section { overflow-x: clip; }
 }
 
 /* il passaggio allo shop: un pulsante solo, stesso angolo sui due siti (nello shop: tlon-casa.css) */
-.casa-passaggio { display: inline-block; flex: none; padding: 14px 18px; background: #C72B2C; color: #FFF; font: 500 .95rem/1 var(--testo); white-space: nowrap; text-decoration: none; transition: background-color 140ms linear; }
+.casa-passaggio { display: inline-block; flex: none; padding: 14px 0; color: #C72B2C; font: 500 .95rem/1 var(--testo); white-space: nowrap; text-decoration: none; transition: color 140ms linear; }
+.casa-passaggio::after { content: '\2192'; display: inline-block; margin-left: .45em; transition: transform 140ms ease-out; }
 .casa-passaggio::first-letter { text-transform: uppercase; }
-.casa-passaggio:hover { background: #A32021; color: #FFF; }
+.casa-passaggio:hover { color: var(--inchiostro); }
+.casa-passaggio:hover::after { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .casa-passaggio:hover::after { transform: none; } }
 @media (max-width: 1240px) { .casa-passaggio { margin-left: auto; } }
 @media (min-width: 1241px) and (max-width: 1330px) { header nav { gap: 1rem !important; } header nav a { letter-spacing: .05em !important; } }
 @media (max-width: 360px) { .casa-passaggio span { display: none; } }

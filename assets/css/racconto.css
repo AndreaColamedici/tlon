@@ -1,0 +1,179 @@
+/* Il Progetto ed Eventi: pagine raccontate per fotografie. Generate da tools/genera-racconto.py.
+   Token da casa.css. Senza script, o con il movimento ridotto, tutto resta leggibile e fermo. */
+.r { background: var(--fondo); }
+:where(.r section) { position: relative; }
+.r img, .r video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.r :is(h1,h2,h3) { font-family: var(--display); font-weight: 300; letter-spacing: -.045em; line-height: .92; }
+.r b, .r strong { font-weight: 750; font-stretch: 88%; }
+.r h2 { font-size: clamp(2.8rem,7.4vw,7.6rem); text-wrap: balance; }
+.r p { font-size: clamp(1.05rem,1.25vw,1.2rem); line-height: 1.55; text-wrap: pretty; }
+.r .vai { display: inline-block; padding: 14px 0; font: 500 1.1rem/1 var(--testo); }
+.r .vai::after { content: '\2192'; display: inline-block; margin-left: .45em; transition: transform 180ms var(--ease-out); }
+.r .vai:hover::after { transform: translateX(6px); }
+.r figure { margin: 0; }
+.r figcaption { font-size: .95rem; line-height: 1.4; }
+.r .testa { padding: clamp(4.5rem,8vw,8rem) var(--pad) clamp(2.5rem,5vw,4.5rem); }
+.notte { background: var(--inchiostro); color: var(--fondo); }
+
+/* newsletter a 320 */
+.tl-banda-inner > * { min-width: 0; } .tl-form input { min-width: 0; width: 100%; }
+
+/* entrate */
+.js .entra { opacity: 0; transform: translateY(36px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: calc(var(--n,0)*80ms); }
+.js .entra.qui { opacity: 1; transform: none; }
+.js .svela { clip-path: inset(0 0 100% 0); transition: clip-path 1100ms var(--ease-out); transition-delay: calc(var(--n,0)*90ms); }
+.js .svela img { transform: scale(1.14); transition: transform 1500ms var(--ease-out); }
+.svela { overflow: hidden; } .js .svela.qui { clip-path: inset(0); } .js .svela.qui img { transform: none; }
+
+/* 1. il varco: la piazza dentro il nome */
+.varco { background: #F5C400; }
+.varco-scena { position: relative; height: 100svh; min-height: 520px; overflow: hidden; }
+.varco-scena > img, .varco-scena > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.varco-scena::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent,rgba(14,17,22,.78)); }
+.varco h1 { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(1.6rem,4vw,3.4rem); font-size: clamp(2.9rem,9.6vw,10rem); color: #FFF; }
+.varco h1 span { display: block; } .varco h1 .due { font-weight: 750; font-stretch: 88%; }
+.js .varco { height: 330svh; }
+.js .varco-scena { position: sticky; top: 0; }
+.js .varco-scena::after { opacity: var(--b,0); }
+.js .varco h1 .uno { position: absolute; bottom: 0; left: 0; color: var(--inchiostro); font-size: clamp(1.7rem,3.6vw,3.6rem); letter-spacing: -.03em; opacity: var(--a,1); }
+.js .varco h1 .due { opacity: var(--b,0); transform: translateY(calc((1 - var(--b,0))*50px)); }
+
+/* 2. l'origine */
+.origine { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: clamp(3rem,7vw,7rem) 24px; padding: clamp(6rem,12vw,12rem) var(--pad); background: var(--foglio); }
+.origine blockquote { grid-column: 1/8; align-self: center; }
+.origine blockquote p { font: 300 clamp(1.9rem,3.7vw,3.9rem)/1.06 var(--display); letter-spacing: -.035em; }
+.origine blockquote i { font-style: normal; } .js .origine blockquote i { opacity: .16; transition: opacity 260ms linear; } .js .origine blockquote i.qui { opacity: 1; }
+.origine footer { margin-top: 28px; color: var(--grafite); }
+.origine .coppia { grid-column: 8/13; margin-right: calc(var(--pad)*-1); aspect-ratio: 4/5; } .origine .coppia img { object-position: 42% 50%; }
+.origine h2 { grid-column: 1/8; font-size: clamp(2.6rem,5.6vw,5.8rem); }
+.origine .detto { grid-column: 8/13; display: grid; gap: 1.2em; }
+.origine dl { display: flex; flex-wrap: wrap; gap: 16px 40px; margin-top: 12px; } .origine dt { color: var(--nebbia); font-size: .95rem; } .origine dd { font: 500 1.35rem/1.2 var(--display); }
+
+/* 3. il viaggio: fotografie che scorrono di lato */
+.viaggio .scena { overflow-x: auto; padding-block: 48px; }
+.viaggio .rotaia { display: flex; gap: clamp(14px,2vw,28px); padding: 0 var(--pad); width: max-content; }
+.viaggio .tappa { position: relative; flex: none; width: auto; }
+.viaggio .tappa .foto { display: block; height: min(64svh,46vw); overflow: hidden; }
+@media (min-width: 901px) { .js .viaggio .tappa .foto { height: min(100svh - 72px - 330px,46vw); } }
+.viaggio .tappa img { width: auto; max-width: none; }
+.viaggio .tappa h3 { margin-top: 18px; font-size: clamp(2.2rem,4.6vw,4.8rem); font-weight: 750; font-stretch: 88%; }
+.viaggio .tappa figcaption { max-width: 34ch; margin-top: 8px; color: var(--notte-testo); }
+.viaggio .apre { display: flex; flex-direction: column; justify-content: center; width: min(74vw,900px); padding-right: 5vw; }
+.viaggio .apre h2 { font-size: clamp(3.4rem,9.4vw,9.6rem); } .viaggio .apre p { max-width: 40ch; margin: 28px 0 12px; }
+@media (min-width: 901px) {
+  .js .viaggio { height: calc(100svh + var(--corsa,2400px)); }
+  .js .viaggio .scena { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; overflow: hidden; padding-block: 72px 0; }
+  .js .viaggio .rotaia { will-change: transform; }
+}
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .viaggio .scena { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 0 0 56px; }
+  .viaggio .tappa { scroll-snap-align: center; } .viaggio .tappa .foto { height: 58vw; min-height: 240px; }
+}
+@media (max-width: 900px) {
+  .viaggio .rotaia { flex-wrap: nowrap; } .viaggio .apre { width: 84vw; min-height: 60svh; }
+}
+
+/* 4. le cinque cose: campi che si coprono */
+.cosa { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100svh - 72px); background: var(--c); color: var(--inchiostro); }
+.cosa .dice { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: clamp(2rem,4vw,3.4rem) var(--pad); }
+.cosa h3 { font-size: clamp(3rem,6.8vw,7rem); } .cosa p { max-width: 50ch; }
+.cosa .foto { position: relative; overflow: hidden; min-height: 300px; } .cosa .foto > * { position: absolute; inset: 0; }
+@media (min-width: 901px) and (min-height: 620px) { .cosa { position: sticky; top: 72px; } .cosa:nth-of-type(even) .foto { order: -1; } }
+
+/* 5. la storia */
+.storia ol { list-style: none; padding: 0 var(--pad) clamp(5rem,10vw,9rem); }
+.storia li { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,4fr) minmax(0,3fr); gap: 24px clamp(24px,4vw,64px); align-items: center; padding: clamp(1.6rem,3vw,2.8rem) 0; }
+.storia .anno { font: 250 clamp(5.4rem,17.5vw,18rem)/.78 var(--display); font-variation-settings: 'wght' var(--w,300),'wdth' var(--l,92); letter-spacing: -.06em; color: color-mix(in srgb,#FFF var(--lu,60%),#3A3F47); }
+.storia h3 { font-size: clamp(1.8rem,2.9vw,3rem); font-weight: 500; line-height: 1; margin-bottom: 16px; } .storia p { color: #C9CED2; }
+.storia .foto { justify-self: end; width: 100%; max-height: 46svh; } .storia .foto img { height: auto; max-height: 46svh; object-fit: contain; object-position: right center; }
+
+/* 6. scaffale e nastri */
+.nastro { overflow: hidden; } html:not(.js) .nastro { overflow-x: auto; } .nastro .rotaia { display: flex; width: max-content; will-change: transform; }
+.scaffale { background: #C3DAD6; padding-bottom: clamp(4rem,8vw,7rem); }
+.scaffale .rotaia { gap: clamp(16px,2.4vw,36px); padding: 0 var(--pad); align-items: flex-end; }
+.scaffale figure { flex: none; } .scaffale figure > img, .scaffale .solo { height: clamp(240px,34vw,470px); width: auto; transition: transform 380ms var(--ease-out); } .scaffale figure:hover > img { transform: translateY(-10px); }
+.scaffale .solo { display: flex; align-items: flex-end; aspect-ratio: 2/3; padding: 20px; background: var(--segnale); color: #FFF; font: 500 clamp(1.6rem,2.6vw,2.6rem)/.95 var(--display); letter-spacing: -.03em; }
+.scaffale figcaption { margin-top: 14px; max-width: 26ch; } .scaffale figcaption b { display: block; font-weight: 500; font-stretch: 100%; }
+.lingue { padding: clamp(3rem,6vw,5rem) var(--pad) 0; font: 300 clamp(1.8rem,4.3vw,4.4rem)/1.08 var(--display) !important; letter-spacing: -.035em; }
+
+/* 7. chi siamo */
+.noi .due { display: grid; grid-template-columns: 1fr 1fr; }
+.noi a.chi { display: block; color: inherit; } .noi .ritratto { aspect-ratio: 4/5; max-height: 92svh; width: 100%; overflow: hidden; } .noi .ritratto img { object-position: 50% 22%; transition: transform 900ms var(--ease-out); }
+.noi a.chi:hover .ritratto img { transform: scale(1.035); }
+.noi .bio { padding: 24px var(--pad) 48px; } .noi h3 { font-size: clamp(2.4rem,5.4vw,5.6rem); margin-bottom: 20px; } .noi .bio p { max-width: 46ch; } .noi .bio p + p { margin-top: 12px; color: var(--grafite); }
+.noi .squadra { display: flex; flex-wrap: wrap; gap: 24px clamp(40px,8vw,120px); padding: 8px var(--pad) clamp(4rem,8vw,7rem); } .noi .squadra p b { display: block; font: 500 1.35rem/1.2 var(--display); font-stretch: 100%; }
+
+/* 8. nomi in cammino */
+.nomi { padding-bottom: clamp(4rem,8vw,7rem); }
+.nomi .nastro + .nastro { margin-top: .1em; }
+.nomi .rotaia { gap: .55em; padding: 0 var(--pad); font: 300 clamp(1.9rem,4.4vw,4.6rem)/1.16 var(--display); letter-spacing: -.035em; white-space: nowrap; }
+.nomi .nastro:nth-of-type(even) .rotaia { font-weight: 700; font-stretch: 88%; }
+
+/* 9. chiusura */
+.dicono { display: grid; grid-template-columns: 7fr 5fr; gap: 32px 24px; align-items: end; padding: clamp(5rem,10vw,9rem) var(--pad); background: #8DB9F5; } .dicono h2 { font-size: clamp(3rem,8.6vw,9rem); }
+.insieme { min-height: 92svh; display: flex; align-items: flex-end; color: #FFF; overflow: hidden; } .insieme > img { position: absolute; inset: 0; }
+.insieme::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgba(14,17,22,.15),rgba(14,17,22,.82)); }
+.insieme > div { position: relative; z-index: 2; width: 100%; padding: 120px var(--pad) clamp(2rem,4vw,3.4rem); } .insieme h2 { font-size: clamp(3rem,9vw,9.4rem); margin-bottom: 24px; } .insieme nav { display: flex; flex-wrap: wrap; gap: 8px 40px; } .insieme .vai { font-size: 1.3rem; }
+
+/* eventi: la vetrina */
+.vetrina { height: 100svh; min-height: 600px; overflow: hidden; background: var(--c0,#8DB9F5); }
+.vetrina .lastra { position: absolute; inset: 72px 0 0; display: grid; grid-template-columns: minmax(0,37fr) minmax(0,63fr); background: var(--c); } html:not(.js) .vetrina .lastra + .lastra { display: none; }
+.vetrina .foto { grid-column: 2; grid-row: 1; overflow: hidden; min-height: 0; } .vetrina figcaption { grid-column: 1; grid-row: 1; align-self: end; padding: 0 24px 118px var(--pad); }
+.js .vetrina .lastra { visibility: hidden; z-index: 0; }
+.js .vetrina .lastra.prima { visibility: visible; z-index: 1; } .js .vetrina .lastra.ora { visibility: visible; z-index: 2; animation: scopre 1000ms cubic-bezier(.7,0,.1,1) both; }
+.js .vetrina .lastra.ora img { animation: avanza 9s linear both; }
+@keyframes scopre { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } } @keyframes avanza { from { transform: scale(1.1); } to { transform: none; } }
+.vetrina .luogo { display: block; position: relative; font: 750 clamp(3.4rem,9.2vw,10rem)/.82 var(--display); font-stretch: 88%; letter-spacing: -.055em; margin-bottom: .22em; white-space: nowrap; }
+.vetrina .fatto { display: block; max-width: 34ch; font-size: clamp(1.05rem,1.35vw,1.3rem); }
+.vetrina h1 { position: absolute; z-index: 4; top: calc(72px + clamp(1.4rem,3vw,2.6rem)); left: var(--pad); width: 32vw; font-size: clamp(2.2rem,4.4vw,4.6rem); }
+.vetrina .scelta { position: absolute; z-index: 4; left: var(--pad); bottom: 20px; width: calc(37vw - var(--pad) - 16px); display: flex; flex-wrap: wrap; gap: 0 18px; } html:not(.js) .vetrina .scelta { display: none; }
+.vetrina button { min-height: 40px; padding: 0; border: 0; background: none; color: var(--inchiostro); font: 400 1rem/1 var(--testo); cursor: pointer; white-space: nowrap; } .vetrina button:hover { text-decoration: underline; text-underline-offset: 6px; } .vetrina button[aria-current] { text-decoration: none; box-shadow: inset 0 -2px var(--inchiostro); font-weight: 600; }
+
+/* eventi: l'anno, un luogo per riga */
+.anno-qui ol { list-style: none; padding-bottom: clamp(3rem,6vw,5rem); }
+.anno-qui li > div:first-child { display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 8px 32px; align-items: end; padding: clamp(.9rem,1.7vw,1.7rem) var(--pad); transition: background-color 200ms linear,color 200ms linear; }
+.anno-qui li > div:first-child:hover { background: var(--inchiostro); color: var(--fondo); }
+.anno-qui h3 { font-size: clamp(2.9rem,8.8vw,9rem); line-height: .86; } .anno-qui li.grande h3 { font-weight: 750; font-stretch: 88%; }
+.anno-qui p b { display: block; font: 500 1.25rem/1.25 var(--testo); font-stretch: 100%; } .anno-qui time { font: 400 .9rem/1.4 var(--mono); }
+.anno-qui .foto { height: min(78svh,56vw); overflow: hidden; margin: 8px 0 20px; } .anno-qui .foto.coppia2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0; } .anno-qui .foto.coppia2 figure { height: 100%; overflow: hidden; }
+.anno-qui .fine { padding: 0 var(--pad) clamp(4rem,8vw,7rem); }
+
+/* eventi: Piacenza */
+.piacenza { background: #FF7A59; } .piacenza .film { height: 100svh; overflow: hidden; position: relative; } .piacenza .film button { position: absolute; right: var(--pad); bottom: 24px; min-height: 44px; padding: 0 18px; border: 0; background: var(--inchiostro); color: #FFF; font: 500 .95rem/1 var(--testo); cursor: pointer; }
+.piacenza .dice { display: grid; grid-template-columns: 7fr 5fr; gap: 32px 24px; padding: clamp(4rem,8vw,8rem) var(--pad); align-items: end; } .piacenza .dice p + p { margin-top: 1em; }
+.album .rotaia { gap: clamp(10px,1.4vw,20px); padding: 0 var(--pad); } .album figure { flex: none; } .album figure img { height: clamp(230px,38vw,540px); width: auto; max-width: none; } .album figcaption { margin-top: 10px; }
+.piacenza .album { padding-bottom: clamp(4rem,8vw,7rem); }
+
+/* eventi: i formati */
+.formati .grande { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 24px; align-items: end; padding: 0 var(--pad) clamp(4rem,8vw,7.5rem); }
+.formati .grande .foto { grid-column: 1/9; margin-left: calc(var(--pad)*-1); aspect-ratio: 3/2; overflow: hidden; } .formati .grande .dice { grid-column: 9/13; }
+.formati .grande:nth-of-type(even) .foto { grid-column: 5/13; order: 2; margin: 0 calc(var(--pad)*-1) 0 0; } .formati .grande:nth-of-type(even) .dice { grid-column: 1/5; }
+.formati h3 { font-size: clamp(2.2rem,4vw,4.2rem); margin-bottom: 18px; } .formati .dove { color: var(--nebbia); font-size: 1rem; margin-bottom: 10px; } .formati .nota { margin-top: 14px; font-weight: 500; }
+.formati .altri { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem,5vw,5rem) clamp(2rem,6vw,6rem); padding: clamp(1rem,2vw,2rem) var(--pad) clamp(5rem,9vw,8rem); } .formati .altri h3 { font-size: clamp(2rem,3.3vw,3.4rem); } .formati a:hover h3 { color: var(--segnale); }
+.voci .grandi { padding: 0 var(--pad) clamp(4rem,8vw,7rem); font: 300 clamp(1.9rem,4.5vw,4.7rem)/1.1 var(--display); letter-spacing: -.035em; } .voci .grandi span { transition: opacity 160ms linear; } .voci .grandi:hover span:not(:hover) { opacity: .3; }
+.voci .testa p, .testa p { max-width: 62ch; margin-top: 28px; }
+.quadro { height: min(100svh,56vw); min-height: 340px; overflow: hidden; } .quadro + p.sotto { padding: 14px var(--pad) 0; font-size: 1rem; }
+.scorre img, .scorre video { transform: translateY(calc((var(--p,.5) - .5)*12%)) scale(1.13); }
+
+@media (max-width: 900px) {
+  .origine blockquote, .origine .coppia, .origine h2, .origine .detto { grid-column: 1/-1; } .origine .coppia { margin: 0 calc(var(--pad)*-1); aspect-ratio: 1; }
+  .cosa { grid-template-columns: 1fr; min-height: 0; } .cosa .foto { order: -1; aspect-ratio: 4/3; min-height: 0; min-width: 0; width: 100%; }
+  .storia li { grid-template-columns: 1fr; gap: 18px; padding: 2.4rem 0; } .storia .anno { font-size: 35vw; } .storia .foto { justify-self: start; } .storia .foto img { max-height: 60vw; width: auto; max-width: 100%; object-position: left; }
+  .dicono, .piacenza .dice, .formati .altri { grid-template-columns: 1fr; }
+  .formati .grande .foto, .formati .grande .dice, .formati .grande:nth-of-type(even) .foto, .formati .grande:nth-of-type(even) .dice { grid-column: 1/-1; order: 0; margin-right: 0; } .formati .grande .foto, .formati .grande:nth-of-type(even) .foto { margin: 0 calc(var(--pad)*-1); }
+  .piacenza .film { height: 62vw; }
+  .anno-qui li > div:first-child { grid-template-columns: minmax(0,1fr); padding-block: 18px; } .anno-qui .foto { height: 68vw; } .anno-qui .foto.coppia2 { height: auto; grid-template-columns: 1fr; } .anno-qui .foto.coppia2 figure { height: 66vw; }
+}
+@media (max-width: 900px) {
+  .vetrina .lastra { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr) 270px; } .vetrina .foto { grid-column: 1; grid-row: 1; } .vetrina figcaption { grid-row: 2; align-self: start; padding: 20px var(--pad) 0; }
+  .vetrina h1 { position: static; padding: 88px var(--pad) 14px; width: auto; font-size: 2.3rem; line-height: 1; } .vetrina .lastra { top: 142px; } .vetrina .luogo { font-size: clamp(3.4rem,17vw,7rem); } .vetrina .fatto { max-width: none; }
+  .vetrina .scelta { width: auto; right: 0; bottom: 12px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-right: var(--pad); } .vetrina button { min-height: 44px; }
+}
+@media (max-width: 620px) { .noi .due { grid-template-columns: 1fr; } .noi .ritratto { aspect-ratio: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .entra, .js .svela, .js .svela img, .js .origine blockquote i { opacity: 1; transform: none; clip-path: none; transition: none; }
+  .js .varco { height: auto; --b: 1; } .js .varco h1 .uno { position: static; color: inherit; font-size: inherit; opacity: 1; } .js .vetrina .lastra.ora, .js .vetrina .lastra.ora img { animation: none; }
+  .js .viaggio { height: auto; } .js .viaggio .scena { position: relative; height: auto; display: block; overflow-x: auto; padding-block: 48px; } .scorre img, .scorre video { transform: none; }
+  .nastro { overflow-x: auto; } .cosa { position: relative !important; top: 0 !important; }
+}
+.film-tasto { position: absolute !important; inset: auto 16px 16px auto !important; min-height: 44px; padding: 0 18px; border: 0; background: var(--inchiostro); color: #FFF; font: 500 .95rem/1 var(--testo); cursor: pointer; }

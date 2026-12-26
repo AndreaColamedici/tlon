@@ -21,7 +21,7 @@ INTERNE += ['news.html', 'press.html', 'press-en.html', 'privacy.html']
 INTERNE += [d + f for d in ('contatti/', 'maura-gancitano/', 'andrea-colamedici/') for f in ('index.html', 'en.html')]
 # Il colore della testata viene da una copertina vera del catalogo; accanto, la fotografia quando c'è.
 CAMPI = {
-    'il-progetto': ('#F5C400', ''), 'formazione': ('#C9A6FF', ''), 'eventi-festival': ('#FF7A59', 'home/ilpod-teatro.jpg'),
+    'formazione': ('#C9A6FF', ''),
     'podcast': ('#35C9BE', ''), 'news': ('#FF7A59', ''), 'press': ('#8DB9F5', ''), 'ricerca': ('#2FD58A', ''),
     'librerie': ('#F0A04B', 'home/libreria-1.jpg'), 'contatti/index': ('#F59AC8', ''), 'contatti/en': ('#F59AC8', ''),
     'ilpod': ('#35C9BE', ''), 'ipnocrazia': ('#F0A04B', ''),
