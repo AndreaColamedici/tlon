@@ -82,7 +82,7 @@ def main():
         if x + w > W: x, y = 0, y + R + G
         p['q'] = [x, y, w, R]; opera += ['(', str(RADICE / p['f']), '-resize', f'{w}x{R}^', '-gravity', 'center', '-extent', f'{w}x{R}', '+repage', ')', '-gravity', 'NorthWest', '-geometry', f'+{x}+{y}', '-composite']; x += w + G
     H = y + R
-    for lato, q in ((4096, 74), (2048, 70)):
+    for lato, q in ((4096, 74), (2048, 70), (1280, 58)):
         out = RADICE / f'assets/images/home/mondo-{lato}.webp'
         subprocess.run(['magick', '-size', f'{W}x{H}', 'xc:' + CAMPO, *opera, '-resize', f'{lato}x', '-strip', '-quality', str(q), str(out)], check=True); print(out.name, out.stat().st_size // 1024, 'KB')
     dati = [[*p['s'], *(round(v / d, 5) for v, d in zip((p['q'][0] + 1, p['q'][1] + 1, p['q'][0] + p['q'][2] - 1, p['q'][1] + R - 1), (W, H, W, H))), p['t'], p['d'], p['u']] for p in P]
@@ -101,10 +101,13 @@ def main():
 <div class="cielo-testo"><h1>{titolo}</h1><p class="cielo-dice">{descr}</p></div>
 <a class="cielo-voce" href="#" hidden><b></b><span></span></a>
 </div></section>
+<script src="/assets/js/mondo.js"></script>
 <!-- apertura:fine -->'''
         s = re.sub(r'<!-- apertura:inizio -->.*?<!-- apertura:fine -->', lambda m: blocco, s, flags=re.S)
         s = re.sub(r"    \n    // Campo gravitazionale del titolo:.*?pointerup'.*?\}\)\(\);\n", '', s, flags=re.S)
-        if 'mondo.js' not in s: s = s.replace('<script src="./assets/js/home.js" defer>', '<script src="./assets/js/mondo.js" defer></script>\n<script src="./assets/js/home.js" defer>')
+        # il mondo deve apparire subito: tutto ciò che gli serve si chiede in testa alla pagina, col foglio piccolo; quello grande arriva dopo
+        s = s.replace('<script src="./assets/js/mondo.js" defer></script>\n', '')
+        if 'mondo-1280' not in s: s = s.replace('    <link rel="stylesheet" href="/assets/fonts/fonts.css">', '    <link rel="preload" as="image" href="/assets/images/home/mondo-1280.webp" fetchpriority="high">\n    <link rel="preload" as="fetch" href="/assets/data/mondo.json" crossorigin>\n    <link rel="preload" as="script" href="/assets/js/mondo.js">\n    <link rel="stylesheet" href="/assets/fonts/fonts.css">', 1)
         f.write_text(s)
 
 

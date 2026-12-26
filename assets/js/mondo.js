@@ -16,7 +16,7 @@ void main(){vec2 u=uv;if(dietro>.5)u.x=us.x-u.x;vec3 c=texture2D(foto,u).rgb;flo
   gl.linkProgram(prog); gl.useProgram(prog);
   const U = n => gl.getUniformLocation(prog, n), u = {}; ['rot', 'monta', 'D', 'tocca', 'alza', 'f', 'o', 'campo', 'dietro', 'dentro', 'soglia'].forEach(n => u[n] = U(n));
   gl.uniform3f(u.campo, ...getComputedStyle(sez).backgroundColor.match(/[\d.]+/g).slice(0, 3).map(v => v / 255));
-  let T = [], quanti = 0, W, H, R, D, F, ox, oy, a = fermo ? 5.3 : 4.9, va = .055, tilt = .36, mx = 0, my = 0, tx = 0, ty = 0, nato = 0, visto = true, gira = false, prima = 0, presa = null, tocca = -1, alza = 0, rot = [];
+  let T = [], quanti = 0, W, H, R, D, F, ox, oy, a = fermo ? 5.3 : 4.9, va = .055, tilt = .36, mx = 0, my = 0, tx = 0, ty = 0, nato = .45, visto = true, gira = false, prima = 0, presa = null, tocca = -1, alza = 0, rot = [];
 
   function sfera(lon, lat) { return [Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)]; }
   function semina(dati) {
@@ -64,7 +64,7 @@ void main(){vec2 u=uv;if(dietro>.5)u.x=us.x-u.x;vec3 c=texture2D(foto,u).rgb;flo
   function passo(t) {
     if (!visto || document.hidden) { gira = false; return; }
     const dt = Math.min(.05, (t - prima) / 1000 || 0); prima = t;
-    nato = Math.min(1, nato + dt / 2.6); if (!presa) { a += va * dt; va += ((tocca >= 0 ? .008 : .055) - va) * Math.min(1, dt * 1.6); }
+    nato = Math.min(1, nato + dt / 1.3); if (!presa) { a += va * dt; va += ((tocca >= 0 ? .008 : .055) - va) * Math.min(1, dt * 1.6); }
     mx += (tx - mx) * .06; my += (ty - my) * .06; alza += ((tocca >= 0 ? 1 : 0) - alza) * .16; disegna(); requestAnimationFrame(passo);
   }
   const avvia = () => { if (fermo) return disegna(); if (!gira && quanti) { gira = true; prima = performance.now(); requestAnimationFrame(passo); } };
@@ -98,11 +98,13 @@ void main(){vec2 u=uv;if(dietro>.5)u.x=us.x-u.x;vec3 c=texture2D(foto,u).rgb;flo
   new IntersectionObserver(v => { visto = v[0].isIntersecting; if (visto) avvia(); }).observe(sez);
   document.addEventListener('visibilitychange', avvia); addEventListener('resize', misura);
 
-  const lato = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), innerWidth * Math.min(devicePixelRatio, 2) > 1000 ? 4096 : 2048) >= 4096 ? 4096 : 2048, foglio = new Image();
-  foglio.src = '/assets/images/home/mondo-' + lato + '.webp';
-  Promise.all([fetch('/assets/data/mondo.json').then(r => r.json()), foglio.decode(), document.fonts ? document.fonts.ready : 0]).then(([dati]) => {
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, foglio);
-    for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-    semina(dati); sez.classList.add('vivo'); if (fermo) nato = 1; misura(); avvia();
+  // prima il foglio piccolo, così il mondo appare subito; quello grande lo sostituisce appena è pronto
+  const grande = gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096 && innerWidth * Math.min(devicePixelRatio, 2) > 1000 ? 4096 : 2048;
+  const prendi = lato => { const f = new Image(); f.src = '/assets/images/home/mondo-' + lato + '.webp'; return f.decode().then(() => f); };
+  const stendi = f => { gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, f); for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v); };
+  if (document.fonts) document.fonts.ready.then(() => quanti && misura());
+  Promise.all([fetch('/assets/data/mondo.json').then(r => r.json()), prendi(1280)]).then(([dati, piccolo]) => {
+    stendi(piccolo); semina(dati); sez.classList.add('vivo'); if (fermo) nato = 1; misura(); avvia();
+    prendi(grande).then(f => { stendi(f); disegna(); }).catch(() => {});
   }).catch(e => console.warn(e));
 })();
