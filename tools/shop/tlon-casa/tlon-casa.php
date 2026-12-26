@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Tlon Casa
  * Description: L'identità comune di tlon.it e dello shop: stile, barra di casa, parole dei libri. Disattivandolo lo shop torna com'era.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Tlon
  * Requires PHP: 7.4
  */

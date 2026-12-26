@@ -90,3 +90,15 @@ body .site-content a:not(.button):hover, .site-header a:hover { color: var(--seg
 /* un solo margine per tutte le fasce della home */
 .home .vc_row:not(.vc_inner) > .vc_column_container > .vc_column-inner { padding-left: var(--casa-pad) !important; padding-right: var(--casa-pad) !important; }
 .home .vc_row-has-fill:has(h2) { padding-top: 24px !important; padding-bottom: 0 !important; }
+/* sfondo di Natale nel CSS aggiuntivo del tema (body !important, caricato dopo): serve un selettore più forte */
+html body, html body .site-content { background-image: none !important; }
+/* avviso dei cookie, passi della cassa, ritorno in cima, link in fondo */
+#moove_gdpr_cookie_info_bar .mgbutton.moove-gdpr-infobar-allow-all { background-color: var(--inchiostro) !important; border-radius: 0 !important; }
+#moove_gdpr_cookie_info_bar .mgbutton { border-radius: 0 !important; }
+.woocommerce-checkout .ast-checkout-control-nav a::before { background-color: var(--linea) !important; }
+.woocommerce-checkout .ast-checkout-control-nav a::after { border-color: var(--linea) !important; }
+.woocommerce-checkout .ast-checkout-control-nav a.flex-active::before { background-color: var(--inchiostro) !important; }
+.woocommerce-checkout .ast-checkout-control-nav a.flex-active::after { border-color: var(--inchiostro) !important; }
+.woocommerce form input[type="checkbox"]:checked { accent-color: var(--inchiostro); }
+#ast-scroll-top { background-color: var(--inchiostro) !important; border-radius: 0 !important; }
+.site-footer ~ a, .site-footer ~ * a, .site-above-header-wrap .menu-link { color: var(--inchiostro) !important; }
