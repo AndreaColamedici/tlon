@@ -341,3 +341,4 @@
   .edizioni li, .edizioni li:nth-child(even) { grid-template-columns: 1fr; } .edizioni .anno { font-size: 43vw; } .edizioni li:nth-child(even) .anno { order: 0; } .edizioni li > div:last-child { background: #F7E55D; padding-block: 10px; margin-top: 34px; } .rosso ul { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .js .logo-pod .rossa { opacity: 1 !important; transform: none !important; } }
+.anno-qui img[src*='mendoza'] { object-position: 22% 50%; }

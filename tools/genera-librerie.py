@@ -57,7 +57,7 @@ def pagina(l):
             a, c, su, len(stanze), dove[l], nome, testo[l], ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k[l], v[l]) for k, v in dati), MAPPE + mappa, L('Come arrivare', 'Directions')[l], figure))
     o.append('<section class="venite"><div class="dice"><h2 class="entra">%s</h2><div><p>%s</p><nav aria-label="%s"><a class="vai" href="https://shop.tlon.it/?utm_source=tlon.it&amp;utm_medium=librerie">%s</a><a class="vai" href="./eventi-festival%s.html">%s</a><a class="vai" href="./contatti/%s">%s</a></nav></div></div><div class="foto scorre">%s</div></section>' % (
         L('Vieni a <b>trovarci</b>', 'Come <b>visit</b>')[l], L('I libri aspettano. Le idee fermentano. Gli incontri accadono. E quando sei lontano, c’è lo shop.', 'The books await. Ideas ferment. Encounters happen. And when you are far away, there is the shop.')[l], L('Continua', 'Continue')[l],
-        L('Lo shop online', 'The online shop')[l], suf, L('Eventi', 'Events')[l], '' if l == 'it' else 'en.html', L('Contatti', 'Contact')[l], foto('ostiense-parete', L('La parete dei libri della Libreria Teatro Tlon', 'The wall of books at Libreria Teatro Tlon')[l])))
+        L('Lo shop online', 'The online shop')[l], suf, L('Eventi', 'Events')[l], '' if l == 'it' else 'en.html', L('Contatti', 'Contact')[l], foto('ostiense-ragazzi', L('Gli scaffali della Libreria Teatro Tlon, con i libri per bambini e il biliardino', 'The shelves of Libreria Teatro Tlon, with the children’s books and the foosball table')[l])))
     return '\n'.join(o)
 
 
