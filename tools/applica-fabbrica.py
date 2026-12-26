@@ -5,9 +5,9 @@ e nella pagina di Maura, in tutte le lingue. Idempotente.
 
 - home (index, index-en, index-es): il libro prende il posto di «In evidenza»; Botanica
   della meraviglia scende fra «I nuovi libri di Andrea e Maura» (che diventano tre);
-- maura-gancitano/index.html e en.html: una sezione nel blu del minisito subito dopo il
-  ritratto, con il dipinto di copertina, il libro e le sei tappe; il libro in testa all'elenco;
 - maura-gancitano/en|es|zh/index.html: una scheda in testa alla striscia dei libri.
+
+Le pagine maura-gancitano/index.html e en.html le scrive tools/genera-ritratti.py.
 
 Uso:  python3 tools/applica-fabbrica.py
 """
@@ -16,10 +16,7 @@ import io, os, re, html
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MINI = 'fabbricabellezza/'
 COPERTINA = 'fabbricabellezza/img/copertina-750.webp'   # 750×961
-DIPINTO = 'fabbricabellezza/img/dipinto-900.webp'       # 900×1150
 
-TAPPE = [('Milano', '4 nov', 'Libreria Rizzoli, Galleria'), ('Firenze', '5 nov', 'Libraccio'), ('Prato', '5 nov', 'Centro Pecci'),
-         ('Pescara', '6 nov', 'FLA'), ('Roma', '8 nov', 'Spazio Sette'), ('Bologna', '21 nov', 'L’Eredità delle Donne')]
 
 T = {
  'it': dict(label='Nuovo libro · Rizzoli, dal 3 novembre', autori='Maura Gancitano',
@@ -86,102 +83,6 @@ def home(f, lang):
     io.open(p, 'w', encoding='utf-8').write(s); print(f, 'home: libro in evidenza')
 
 
-# ---------------------------------------------------------------- pagina di Maura (IT e vecchia EN)
-CSS_FB = """
-    <style>
-        /* ============ LA FABBRICA DELLA BELLEZZA ============ */
-        .fb { background: #15327a; color: #f3ecdf; position: relative; overflow: hidden; }
-        .fb-inner { max-width: 1400px; margin: 0 auto; padding: 6rem 3rem; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 5rem; align-items: center; }
-        .fb-quadro { margin: 0; position: relative; perspective: 1400px; }
-        .fb-quadro img { display: block; width: 100%; height: auto; transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform 600ms cubic-bezier(.16,1,.3,1); will-change: transform; }
-        .fb-quadro figcaption { margin-top: 1rem; font-family: 'Epilogue', 'Inter', sans-serif; font-size: 0.8rem; line-height: 1.5; color: #c9c4d8; }
-        .fb-eti { font-family: 'Epilogue', 'Inter', sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #c9c4d8; display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
-        .fb-eti::before { content: ''; width: 30px; height: 1px; background: #e2772c; }
-        .fb-titolo { font-family: 'Gloock', 'Instrument Serif', serif; font-weight: 400; font-size: clamp(2.6rem, 5.2vw, 4.6rem); line-height: 0.98; letter-spacing: -0.01em; margin: 0 0 1rem; }
-        .fb-sotto { font-family: 'Epilogue', 'Inter', sans-serif; font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.35; color: #f3ecdf; max-width: 32ch; margin: 0 0 1.5rem; }
-        .fb-sotto strong { font-weight: 600; }
-        .fb-testo { font-family: 'Epilogue', 'Inter', sans-serif; font-size: 1.05rem; line-height: 1.75; color: #c9c4d8; max-width: 56ch; margin: 0 0 2.5rem; }
-        .fb-tappe-eti { font-family: 'Epilogue', 'Inter', sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #c9c4d8; margin: 0 0 0.75rem; }
-        .fb-tappe { list-style: none; margin: 0 0 2.5rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem 1.5rem; }
-        .fb-tappa { border-top: 1px solid rgba(243,236,223,0.25); padding-top: 0.6rem; }
-        .fb-citta { display: block; font-family: 'Gloock', 'Instrument Serif', serif; font-size: 1.5rem; line-height: 1.1; }
-        .fb-data { display: block; font-family: 'Epilogue', 'Inter', sans-serif; font-size: 0.85rem; font-weight: 600; margin-top: 0.2rem; }
-        .fb-sede { display: block; font-family: 'Epilogue', 'Inter', sans-serif; font-size: 0.8rem; color: #c9c4d8; }
-        .fb-cta { display: inline-flex; align-items: center; gap: 0.75rem; padding: 1.1rem 1.75rem; background: #e2772c; color: #1a1612; font-family: 'Epilogue', 'Inter', sans-serif; font-size: 1rem; font-weight: 600; transition: background-color 160ms linear, transform 160ms linear; }
-        .fb-cta:hover { background: #c9651f; }
-        .fb-cta:active { transform: scale(0.97); }
-        .fb-cta:focus-visible { outline: 3px solid #e2772c; outline-offset: 3px; }
-        .fb-cta svg { width: 18px; height: 18px; }
-        @media (max-width: 1024px) { .fb-inner { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; } .fb-quadro { max-width: 460px; } .fb-tappe { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        @media (max-width: 560px) { .fb-tappe { grid-template-columns: 1fr; } }
-        @media (prefers-reduced-motion: reduce) { .fb-quadro img { transform: none !important; transition: none; } }
-    </style>
-"""
-JS_FB = """
-    <script>
-    // il quadro si inclina sotto la mano, come nel minisito
-    (function () {
-        var q = document.querySelector('.fb-quadro'); if (!q) return;
-        var img = q.querySelector('img');
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(hover: hover)').matches) return;
-        q.addEventListener('pointermove', function (e) {
-            var r = q.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-            img.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg'); img.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
-        });
-        q.addEventListener('pointerleave', function () { img.style.setProperty('--ry', '0deg'); img.style.setProperty('--rx', '0deg'); });
-    })();
-    </script>
-"""
-
-
-def sezione_fb(lang):
-    t = T[lang]
-    tappe = ''.join('<li class="fb-tappa"><span class="fb-citta">%s</span><span class="fb-data">%s</span><span class="fb-sede">%s</span></li>' % (E(c), E(d), E(v)) for c, d, v in TAPPE)
-    return ('        <!-- LA FABBRICA DELLA BELLEZZA -->\n'
-            '        <section class="fb reveal" aria-labelledby="fb-titolo">\n'
-            '            <div class="fb-inner">\n'
-            '                <figure class="fb-quadro">\n'
-            '                    <img src="../%s" alt="Il dipinto di copertina: una dama con lo specchio, il volto coperto da una fascia arancione" width="900" height="1150" loading="lazy" decoding="async">\n'
-            '                    <figcaption>%s</figcaption>\n'
-            '                </figure>\n'
-            '                <div class="fb-corpo">\n'
-            '                    <p class="fb-eti">%s</p>\n'
-            '                    <h2 class="fb-titolo" id="fb-titolo">La fabbrica della bellezza</h2>\n'
-            '                    <p class="fb-sotto">%s. <strong>%s</strong></p>\n'
-            '                    <p class="fb-testo">%s</p>\n'
-            '                    <p class="fb-tappe-eti">%s</p>\n'
-            '                    <ul class="fb-tappe">%s</ul>\n'
-            '                    <a class="fb-cta" href="%s">%s %s</a>\n'
-            '                </div>\n'
-            '            </div>\n'
-            '        </section>\n') % (DIPINTO, E(t['credito']), E(t['eti']), E(t['sotto']), E('Rizzoli, 2026.'), E(t['testo']), E(t['tappe']), tappe, t['mini'], E(t['cta']), FRECCIA)
-
-
-def maura_vecchia(f, lang):
-    t = T[lang]; p = os.path.join(SITE, f); s = io.open(p, encoding='utf-8').read()
-    if '/assets/fonts/fabbrica.css' not in s:
-        s = s.replace('    <link rel="stylesheet" href="/assets/fonts/fonts.css">', '    <link rel="stylesheet" href="/assets/fonts/fonts.css">\n    <link rel="stylesheet" href="/assets/fonts/fabbrica.css">', 1)
-    # la pagina aveva una chiusura doppia dello style e un noscript senza chiusura: si ripara
-    s = s.replace('\n</style></style>\n    <noscript><style>.reveal{opacity:1 !important;transform:none !important}</noscript>',
-                  '\n    </style>\n    <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>', 1)
-    if 'LA FABBRICA DELLA BELLEZZA ====' not in s:
-        k = s.index('    <noscript><style>')
-        s = s[:k] + CSS_FB.strip('\n') + '\n' + s[k:]
-    s = re.sub(r'[ \t]*<!-- LA FABBRICA DELLA BELLEZZA -->\n\s*<section class="fb reveal".*?</section>\n', '', s, flags=re.S)
-    m = re.search(r'</section>\n\s*\n\s*<div class="bio-content">', s)
-    assert m, f + ': punto di inserimento'
-    k = s.index('<div class="bio-content">', m.start())
-    s = s[:k] + sezione_fb(lang).lstrip() + '\n        ' + s[k:]
-    if 'fb-quadro\'); if (!q) return;' not in s:
-        k2 = s.rfind('</body>'); s = s[:k2] + JS_FB.strip('\n') + '\n' + s[k2:]
-    if 'La fabbrica della bellezza</span>' not in s:
-        voce = ('                    <div class="libro"><span class="libro-anno">2026</span><div class="libro-info"><span class="libro-titolo">La fabbrica della bellezza</span><span class="libro-sottotitolo">%s</span></div><span class="libro-editore">Rizzoli</span></div>\n' % E(t['libro_sotto']))
-        s, n = re.subn(r'(<div class="libro-categoria">\n\s*<div class="categoria-title">[^<]*</div>\n)', lambda mm: mm.group(1) + voce, s, count=1)
-        assert n == 1, f + ': elenco libri'
-    io.open(p, 'w', encoding='utf-8').write(s); print(f, 'pagina di Maura: sezione e voce')
-
-
-# ---------------------------------------------------------------- versioni nuove EN/ES/ZH
 def maura_nuova(f, lang):
     p = os.path.join(SITE, f); s = io.open(p, encoding='utf-8').read()
     if 'fabbricabellezza/img/copertina' in s: print(f, 'già presente'); return
@@ -199,7 +100,6 @@ def maura_nuova(f, lang):
 
 def main():
     for f, lang in (('index.html', 'it'), ('index-en.html', 'en'), ('index-es.html', 'es')): home(f, lang)
-    for f, lang in (('maura-gancitano/index.html', 'it'), ('maura-gancitano/en.html', 'en')): maura_vecchia(f, lang)
     for f, lang in (('maura-gancitano/en/index.html', 'en'), ('maura-gancitano/es/index.html', 'es'), ('maura-gancitano/zh/index.html', 'zh')): maura_nuova(f, lang)
 
 

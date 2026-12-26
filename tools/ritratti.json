@@ -1,0 +1,708 @@
+{
+ "andrea-it": {
+  "bio": [
+   "Andrea Colamedici è filosofo, editore e saggista. Nel 2015 ha fondato <b>Tlon</b> insieme a Maura Gancitano: un progetto culturale che si manifesta attraverso l’organizzazione di festival ed eventi, una casa editrice, due librerie e un’attività di divulgazione online e dal vivo, mescolando cultura alta e bassa, analizzando bisogni e significati del nostro tempo e mettendo in connessione l’ambiente accademico con la cultura popolare.",
+   "Insegna <b>Prompt Thinking</b> presso lo IED Roma e la 24Ore Business School, e <i>Borges y la Inteligencia Artificial</i> all’Universidad del Sur di Buenos Aires. Ha insegnato Social Media Theory presso l’Università IULM di Milano. È membro della faculty della 24Ore Business School e ha collaborato con numerose università italiane e internazionali, tra cui Politecnico di Milano, Università di Bologna, San Raffaele, Roma Tre e LUISS.",
+   "È <b>presidente di GenIA</b>, hub interdisciplinare sull’intelligenza artificiale dell’AANT – Accademia delle Arti e Nuove Tecnologie di Roma, dove coordina le attività di ricerca applicata e formazione su IA generativa per arte, design e comunicazione. Nel 2024–2025 ha svolto un assegno di ricerca presso l’Università di Foggia su intelligenza artificiale e sistemi di pensiero, con un progetto centrato sull’esperimento filosofico-editoriale di Jianwei Xun e la genesi di <i>Ipnocrazia</i>.",
+   "Insieme a Maura Gancitano è <b>direttore filosofico</b> del Festival del Pensare Contemporaneo di Piacenza e del Carnevale di Putignano. È l’ideatore della <i>Festa della Filosofia</i> presso le Triennali di Milano e Roma, della maratona online <i>Prendiamola con Filosofia</i> (nata su sollecitazione del Ministero della Salute) e degli <i>Italian Podcast Awards</i>. Ha tenuto speech per TEDxRoma sulla filosofia dell’intelligenza artificiale e per TEDxBarletta sul rapporto tra arte e IA."
+  ],
+  "podcast": [
+   [
+    "Scuola di Filosofie",
+    "Audible · con Maura Gancitano",
+    "Un percorso in due stagioni attraverso i grandi pensatori del Novecento, dalla fenomenologia all’esistenzialismo, dalla filosofia della mente alla teoria critica, per applicare le loro intuizioni alla vita quotidiana."
+   ],
+   [
+    "Pensare Europeo",
+    "Parlamento Europeo · con Maura Gancitano",
+    "Un ciclo di incontri per potenziare il senso di appartenenza alla comunità europea, mettendo in connessione eurodeputati con filosofi, attivisti, storici e artisti italiani."
+   ],
+   [
+    "Meno per meno",
+    "RaiPlaySound · con Niccolò Fabi e Maura Gancitano",
+    "Dieci incontri che partono dalle canzoni scelte da Niccolò Fabi per celebrare i suoi 25 anni di carriera, trasformando i testi in scintille per affrontare tematiche disparate."
+   ],
+   [
+    "Audible Club",
+    "Audible",
+    "Il primo club degli ascoltatori di audiolibri in Italia: due stagioni dedicate ai grandi classici della letteratura dell’Ottocento e del Novecento, raccontati e discussi insieme alla comunità."
+   ]
+  ],
+  "attivita": [
+   [
+    "Direzione artistica",
+    "Direttore filosofico del Festival del Pensare Contemporaneo di Piacenza e del Carnevale di Putignano. Ideatore della Festa della Filosofia presso le Triennali di Milano e Roma, della maratona Prendiamola con Filosofia e degli Italian Podcast Awards."
+   ],
+   [
+    "Ricerca",
+    "Presidente di GenIA presso l’AANT di Roma. Assegnista di ricerca all’Università di Foggia su IA e sistemi di pensiero. Membro del Comitato Scientifico della serie Intrecci (Firenze University Press) e della conferenza Visual Education / ASTERA."
+   ],
+   [
+    "Insegnamento",
+    "Docente di Prompt Thinking allo IED Roma e alla 24Ore Business School. Insegna Borges y la Inteligencia Artificial all’Universidad del Sur di Buenos Aires. Ha collaborato con Politecnico di Milano, IULM e Bologna."
+   ],
+   [
+    "Divulgazione",
+    "Con Maura Gancitano cura la rubrica “Prendila con filosofia” su Vanity Fair e partecipa al programma “Matteo Caccia racconta” su Radio24. Supervisore per l’uso consapevole dell’IA presso United Network."
+   ],
+   [
+    "Teatro",
+    "Consulente filosofico per <i>Salveremo il mondo prima dell’alba</i>, spettacolo di Carrozzeria Orfeo con la drammaturgia di Gabriele Di Luca e la regia di Di Luca, Massimiliano Setti e Alessandro Tedeschi. Lo spettacolo, coprodotto da Marche Teatro, Teatro dell’Elfo, Teatro Nazionale di Genova e Teatro Bellini, affronta i paradossi del mondo contemporaneo attraverso il racconto degli ospiti di una clinica di riabilitazione nello spazio, specializzata nella cura delle dipendenze contemporanee."
+   ]
+  ]
+ },
+ "andrea-en": {
+  "bio": [
+   "Andrea Colamedici is a philosopher, publisher and essayist. In 2015 he founded <b>Tlon</b> together with Maura Gancitano: a cultural project that manifests itself through the organization of festivals and events, a publishing house, two bookstores and an activity of outreach online and in person, mixing high and popular culture, analyzing needs and meanings of our time and connecting the academic environment with popular culture.",
+   "He teaches <b>Prompt Thinking</b> at IED Roma and the 24Ore Business School, and <i>Borges y la Inteligencia Artificial</i> at the Universidad del Sur in Buenos Aires. He has taught Social Media Theory at IULM University in Milan. He is a faculty member of the 24Ore Business School and has collaborated with numerous Italian and international universities, including Politecnico di Milano, University of Bologna, San Raffaele, Roma Tre and LUISS.",
+   "He is <b>president of GenIA</b>, an interdisciplinary hub on artificial intelligence at AANT – Academy of Arts and New Technologies in Rome, where he coordinates applied research and training activities on generative AI for art, design and communication. In 2024–2025 he held a research fellowship at the University of Foggia on artificial intelligence and systems of thought, with a project centered on the philosophical-editorial experiment of Jianwei Xun and the genesis of <i>Ipnocrazia</i>.",
+   "Together with Maura Gancitano he is the <b>philosophical director</b> of the Festival del Pensare Contemporaneo in Piacenza and the Carnevale di Putignano. He is the creator of the <i>Festa della Filosofia</i> at the Triennale in Milan and Rome, of the online marathon <i>Prendiamola con Filosofia</i> (created at the request of the Ministry of Health) and of the <i>Italian Podcast Awards</i>. He has given speeches for TEDxRoma on the philosophy of artificial intelligence and for TEDxBarletta on the relationship between art and AI."
+  ],
+  "podcast": [
+   [
+    "Scuola di Filosofie",
+    "Audible · with Maura Gancitano",
+    "A journey in two seasons through the great thinkers of the twentieth century, from phenomenology to existentialism, from philosophy of mind to critical theory, to apply their insights to everyday life."
+   ],
+   [
+    "Pensare Europeo",
+    "European Parliament · with Maura Gancitano",
+    "A series of conversations designed to strengthen the sense of belonging to the European community, connecting MEPs with philosophers, activists, historians and Italian artists."
+   ],
+   [
+    "Meno per meno",
+    "RaiPlaySound · with Niccolò Fabi and Maura Gancitano",
+    "Ten episodes that start from the songs chosen by Niccolò Fabi to celebrate his 25 years of career, transforming the lyrics into sparks for addressing disparate themes."
+   ],
+   [
+    "Audible Club",
+    "Audible",
+    "The first audiobook listeners’ club in Italy: two seasons dedicated to the great classics of nineteenth and twentieth century literature, narrated and discussed together with the community."
+   ]
+  ],
+  "attivita": [
+   [
+    "Artistic Direction",
+    "Philosophical director of the Festival del Pensare Contemporaneo in Piacenza and the Carnevale di Putignano. Creator of the Festa della Filosofia at the Triennale in Milan and Rome, the Prendiamola con Filosofia marathon and the Italian Podcast Awards."
+   ],
+   [
+    "Research",
+    "President of GenIA at AANT in Rome. Research fellow at the University of Foggia on AI and systems of thought. Member of the Scientific Committee of the Intrecci series (Firenze University Press) and of the Visual Education / ASTERA conference."
+   ],
+   [
+    "Teaching",
+    "Teaches Prompt Thinking at IED Roma and the 24Ore Business School. Teaches Borges y la Inteligencia Artificial at the Universidad del Sur in Buenos Aires. Has collaborated with Politecnico di Milano, IULM and Bologna."
+   ],
+   [
+    "Outreach",
+    "Together with Maura Gancitano he curates the column “Prendila con filosofia” for Vanity Fair and participates in the program “Matteo Caccia racconta” on Radio24. Supervisor for the conscious use of AI at United Network."
+   ],
+   [
+    "Theater",
+    "Philosophical consultant for <i>Salveremo il mondo prima dell’alba</i>, a play by Carrozzeria Orfeo with dramaturgy by Gabriele Di Luca and direction by Di Luca, Massimiliano Setti and Alessandro Tedeschi. The play, co-produced by Marche Teatro, Teatro dell’Elfo, Teatro Nazionale di Genova and Teatro Bellini, addresses the paradoxes of the contemporary world through the stories of guests at a space rehabilitation clinic specializing in the treatment of contemporary addictions."
+   ]
+  ]
+ },
+ "maura-it": {
+  "bio": [
+   "Maura Gancitano è <b>filosofa, pedagogista e scrittrice</b>. Ha conseguito una laurea in <b>filosofia politica</b> all’Università Vita-Salute San Raffaele di Milano e una laurea magistrale in <b>Scienze Pedagogiche e della Progettazione Educativa</b> presso l’Università di Foggia, con una tesi in Filosofia dell’educazione dal titolo <i>«Il dispositivo narrativo tra vincolo e possibilità. Genealogia critica e prospettive micropedagogiche sui processi di soggettivazione contemporanei»</i>. Nel 2015 ha fondato <i>Tlon</i> insieme ad Andrea Colamedici, con cui cura la rubrica «Prendila con Filosofia» per <i>Vanity Fair</i>.",
+   "Ha collaborato con <b>La Repubblica</b>, <i>La Stampa</i>, <i>Linus</i>, <b>Radio 1</b>, <b>Radio 24</b> e <i>Radio Freccia</i>. È stata inserita da Vanity Fair Italia, Francia e Spagna nella lista «Generazione futuro», tra gli artisti, attivisti e pionieri che stanno disegnando il futuro dell’Europa, e nella lista <b>Unstoppable Women</b> di StartUpItalia, le 150 donne da seguire nel mondo dell’innovazione in Italia.",
+   "I suoi libri sono tradotti in <b>otto lingue</b>. Con il saggio <i>Specchio delle mie brame. La prigione della bellezza</i> (Einaudi 2022) ha vinto il <b>Premio Rapallo</b>, ex aequo con Bianca Pitzorno. Ha tenuto incontri in università e istituzioni italiane e internazionali, tra cui Politecnico di Milano, IED Milano, Università Cattolica, Bicocca, Roma Tre, LUISS, Università di Trento, Perugia, Columbia University e Konkoly Observatory dell’Accademia delle Scienze ungherese."
+  ],
+  "podcast": [
+   [
+    "Scuola di Filosofie",
+    "Audible · con Andrea Colamedici",
+    "Un percorso in due stagioni attraverso i grandi pensatori del Novecento, dalla fenomenologia all’esistenzialismo, dalla filosofia della mente alla teoria critica, per applicare le loro intuizioni alla vita quotidiana."
+   ],
+   [
+    "Pensare Europeo",
+    "Parlamento Europeo · con Andrea Colamedici",
+    "Un ciclo di incontri per potenziare il senso di appartenenza alla comunità europea, mettendo in connessione eurodeputati con filosofi, attivisti, storici e artisti italiani."
+   ],
+   [
+    "Meno per meno",
+    "RaiPlaySound · con Niccolò Fabi",
+    "Dieci incontri che partono dalle canzoni scelte da Niccolò Fabi per celebrare i suoi 25 anni di carriera, trasformando i testi in scintille per affrontare tematiche disparate."
+   ],
+   [
+    "Tlon – Il podcast",
+    "Tutte le piattaforme",
+    "Interviste, conversazioni e contributi dagli eventi e dai festival Tlon, per restare aggiornati sulle iniziative del progetto e scoprire i temi della divulgazione filosofica."
+   ]
+  ],
+  "cv": [
+   [
+    "Insegnamento e conferenze",
+    [
+     [
+      "",
+      [
+       [
+        "Seminario <i>When Work Becomes Identity: The Philosophical Roots of Academic Burnout</i> – Konkoly Observatory, Accademia delle Scienze ungherese (online, Budapest)",
+        "2026"
+       ],
+       [
+        "Conferenza <i>Culture Digitali Adesso</i> – Accademia di Belle Arti di Firenze",
+        "2026"
+       ],
+       [
+        "Lezione <i>Scrittura come fioritura</i> – Università Cattolica del Sacro Cuore, Milano (online)",
+        "2026"
+       ],
+       [
+        "Lezione alla LUISS, Roma (con Andrea Colamedici)",
+        "2026"
+       ],
+       [
+        "<b>Prompt Thinking</b> – IED Roma",
+        "2022–in corso"
+       ],
+       [
+        "<i>Dalla scrittura al digitale: la crepa che abitiamo</i> – Università di Foggia (con Andrea Colamedici)",
+        "2021–2022"
+       ],
+       [
+        "Masterclass sugli stereotipi di genere – Università di Messina / Taobuk",
+        "2025"
+       ],
+       [
+        "Corso Competenze Trasversali – Università di Bari",
+        "2025"
+       ],
+       [
+        "Seminario <i>Social Emotional Learning e formazione degli insegnanti</i> – Università di Verona",
+        "2025"
+       ],
+       [
+        "Seminario <i>Wellbeing: contesti e traiettorie di un framework generativo</i> – Università di Padova (sede di Rovigo)",
+        "2025"
+       ],
+       [
+        "Spring School <i>Filosofia e trasformazione digitale</i> – Università di Udine",
+        "2023, 2024"
+       ],
+       [
+        "Convegno <i>Donne e Scienza</i> – CNR Genova",
+        "2024"
+       ],
+       [
+        "Convegno <i>Gender Cultures</i> – IULM Milano",
+        "2024"
+       ],
+       [
+        "ICS Exchange Conference, keynote su <i>Prompt Thinking</i> – Università di Foggia",
+        "2024"
+       ],
+       [
+        "Convegno sull’intelligenza artificiale nel turismo – Università di Oristano",
+        "2024"
+       ],
+       [
+        "<i>Quanto è naturale l’Intelligenza Artificiale?</i> – Circolo dei Lettori di Torino con SIpEIA",
+        "2023"
+       ],
+       [
+        "Workshop <i>Sostenibilità umana: superare la società della performance e immaginare nuovi modelli</i> – Università di Padova",
+        "2023"
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "Comitati scientifici",
+    [
+     [
+      "",
+      [
+       [
+        "<b>Fondazione WoW</b>",
+        "Direttrice scientifica"
+       ],
+       [
+        "<b>Fondazione Lotus</b> di Elisa Toffoli",
+        ""
+       ],
+       [
+        "<b>United Network</b>",
+        ""
+       ],
+       [
+        "<b>geniaLAB</b> di AANT",
+        ""
+       ],
+       [
+        "<b>Rizzoli Education</b>",
+        ""
+       ],
+       [
+        "Collana <i>Intrecci</i> – Firenze University Press (con Università di Siena)",
+        ""
+       ],
+       [
+        "Conferenza internazionale <i>Visual Education / ASTERA</i> – Università di Foggia",
+        ""
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "Direzione artistica",
+    [
+     [
+      "",
+      [
+       [
+        "<b>Festival del Pensare Contemporaneo</b> di Piacenza",
+        "Direttrice filosofica"
+       ],
+       [
+        "<b>Festa della Filosofia</b> presso le Triennali di Milano e Roma",
+        "Ideatrice"
+       ],
+       [
+        "<i>ilPod – Italian Podcast Awards</i>",
+        "Ideatrice"
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "Pubblicazioni",
+    [
+     [
+      "Articoli su rivista",
+      [
+       [
+        "<i>Educare lo sguardo nell’epoca della saturazione. Visual Education, IA generativa e strategie critiche di apprendimento</i> (con Andrea Colamedici) – Atti Astrea 2025, Il Capoverso",
+        "2025"
+       ],
+       [
+        "<i>Filosofare artificiale: minaccia o opportunità per il pensiero?</i> – Mondo Digitale",
+        "2025"
+       ],
+       [
+        "<i>Oltre la tirannia dell’urgenza: per una nuova cultura del tempo</i> – in <i>I valori della scienza tra Etica, immaginari e carriere. Atti del convegno annuale Donne e Scienza 2024</i>, Università di Genova",
+        "in corso"
+       ],
+       [
+        "<i>Una rivoluzione umanocentrica. Come l’intelligenza artificiale ridefinisce il lavoro e l’interazione umana</i> – Harvard Business Review Italia",
+        "2024"
+       ],
+       [
+        "Atti del Convegno <i>Donne e Scienza</i>",
+        "2024"
+       ],
+       [
+        "<i>Egemonia culturale o cancel culture?</i> – Vita e Pensiero",
+        "2023"
+       ],
+       [
+        "Nuovi Argomenti n. 41 (<i>Non ancora trentenni</i>)",
+        ""
+       ],
+       [
+        "Nuovi Argomenti n. 77",
+        ""
+       ]
+      ]
+     ],
+     [
+      "Contributi in volumi collettanei",
+      [
+       [
+        "<i>Sostenibilità e sviluppo sostenibile. Una lettura transdisciplinare</i> – UTET",
+        "2025"
+       ],
+       [
+        "<i>Le parole sono uno sciame d’api</i> – Sperling & Kupfer",
+        "2025"
+       ],
+       [
+        "<i>Franco Battiato. La musica del tempo</i> – Oblomov",
+        "2025"
+       ],
+       [
+        "<i>È il pensiero che conta</i> – AA.VV., IlSole24ore",
+        "2025"
+       ],
+       [
+        "<i>Un anno di storie 2024</i> – Treccani",
+        "2023"
+       ],
+       [
+        "<i>Che traccia hai scelto</i> – UTET",
+        "2023"
+       ],
+       [
+        "<i>Adesso tocca a noi</i> – Fondazione Terra Santa",
+        "2022"
+       ],
+       [
+        "<i>Out of time. Ripartire dalla natura</i> – Biennale Donna Ferrara",
+        "2022"
+       ],
+       [
+        "<i>Riabitare il mondo</i> – Quodlibet",
+        "2021"
+       ],
+       [
+        "<i>Io dico io</i> – Silvana Editoriale per la Galleria Nazionale",
+        "2021"
+       ]
+      ]
+     ],
+     [
+      "Prefazioni e postfazioni",
+      [
+       [
+        "<i>Dance me to the end of the world. 30 esercizi performativi a Corvetto</i> di Sotterraneo – Il Saggiatore",
+        "2025"
+       ],
+       [
+        "<i>Misurare il salto delle rane</i> di Gabriele Di Luca – Cue Press",
+        "2025"
+       ],
+       [
+        "<i>Se dormo con gli occhiali, vedo meglio i sogni?</i> di Claude Ponti – Babalibri",
+        "2025"
+       ],
+       [
+        "<i>Mor. Storia per le mie madri</i> di Serena Garagnani – ADD Editore",
+        "2024"
+       ],
+       [
+        "<i>L’amore in più</i> di Élisabeth Badinter – Tlon",
+        "2024"
+       ],
+       [
+        "<i>Intrepide</i> di Laura Donadoni – HarperCollins",
+        "2023"
+       ],
+       [
+        "<i>Il mito della bellezza</i> di Naomi Wolf – Tlon",
+        "2022"
+       ],
+       [
+        "<i>La Torcia</i> di Marion Zimmer Bradley – HarperCollins",
+        "2021"
+       ],
+       [
+        "<i>L’amore è un sintomo</i> di Leonardo Mendolicchio – Tlon",
+        "2021"
+       ],
+       [
+        "<i>Eroine</i> di Marina Pierri – Tlon",
+        "2020"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "maura-en": {
+  "bio": [
+   "Maura Gancitano is a <b>philosopher, pedagogue and writer</b>. She holds a degree in <b>political philosophy</b> from Vita-Salute San Raffaele University in Milan and a master’s degree in <b>Pedagogical Sciences and Educational Planning</b> from the University of Foggia, with a thesis in Philosophy of Education titled <i>“The narrative device between constraint and possibility. Critical genealogy and micropedagogical perspectives on contemporary subjectivation processes”</i>. In 2015 she founded <i>Tlon</i> together with Andrea Colamedici, with whom she curates the column “Prendila con Filosofia” for <i>Vanity Fair</i>.",
+   "She has collaborated with <b>La Repubblica</b>, <i>La Stampa</i>, <i>Linus</i>, <b>Radio 1</b>, <b>Radio 24</b> and <i>Radio Freccia</i>. She was included by Vanity Fair Italy, France and Spain in the “Generation Future” list, among the artists, activists and pioneers shaping the future of Europe, and in StartUpItalia’s <b>Unstoppable Women</b> list, the 150 women to follow in the world of innovation in Italy.",
+   "Her books have been translated into <b>eight languages</b>. With the essay <i>Specchio delle mie brame. La prigione della bellezza</i> (Einaudi 2022) she won the <b>Premio Rapallo</b>, ex aequo with Bianca Pitzorno. She has given talks at Italian and international universities and institutions, including Politecnico di Milano, IED Milano, Università Cattolica, Bicocca, Roma Tre, LUISS, University of Trento, Perugia, Columbia University and Konkoly Observatory of the Hungarian Academy of Sciences."
+  ],
+  "podcast": [
+   [
+    "Scuola di Filosofie",
+    "Audible · with Andrea Colamedici",
+    "A journey in two seasons through the great thinkers of the twentieth century, from phenomenology to existentialism, from philosophy of mind to critical theory, to apply their insights to everyday life."
+   ],
+   [
+    "Pensare Europeo",
+    "European Parliament · with Andrea Colamedici",
+    "A series of conversations designed to strengthen the sense of belonging to the European community, connecting MEPs with philosophers, activists, historians and Italian artists."
+   ],
+   [
+    "Meno per meno",
+    "RaiPlaySound · with Niccolò Fabi",
+    "Ten episodes that start from the songs chosen by Niccolò Fabi to celebrate his 25 years of career, transforming the lyrics into sparks for addressing disparate themes."
+   ],
+   [
+    "Tlon – Il podcast",
+    "All platforms",
+    "Interviews, conversations and contributions from Tlon events and festivals, to stay updated on the project’s initiatives and discover the themes of philosophical outreach."
+   ]
+  ],
+  "cv": [
+   [
+    "Teaching and Lectures",
+    [
+     [
+      "",
+      [
+       [
+        "Seminar <i>When Work Becomes Identity: The Philosophical Roots of Academic Burnout</i> – Konkoly Observatory, Hungarian Academy of Sciences (online, Budapest)",
+        "2026"
+       ],
+       [
+        "Conference <i>Culture Digitali Adesso</i> – Accademia di Belle Arti di Firenze",
+        "2026"
+       ],
+       [
+        "Lecture <i>Scrittura come fioritura</i> – Università Cattolica del Sacro Cuore, Milan (online)",
+        "2026"
+       ],
+       [
+        "Lecture at LUISS, Rome (with Andrea Colamedici)",
+        "2026"
+       ],
+       [
+        "<b>Prompt Thinking</b> – IED Roma",
+        "2022–present"
+       ],
+       [
+        "<i>From Writing to Digital: The Crack We Inhabit</i> – University of Foggia (with Andrea Colamedici)",
+        "2021–2022"
+       ],
+       [
+        "Masterclass on Gender Stereotypes – University of Messina / Taobuk",
+        "2025"
+       ],
+       [
+        "Transversal Skills Course – University of Bari",
+        "2025"
+       ],
+       [
+        "Seminar <i>Social Emotional Learning and Teacher Training</i> – University of Verona",
+        "2025"
+       ],
+       [
+        "Seminar <i>Wellbeing: Contexts and Trajectories of a Generative Framework</i> – University of Padova (Rovigo campus)",
+        "2025"
+       ],
+       [
+        "Spring School <i>Philosophy and Digital Transformation</i> – University of Udine",
+        "2023, 2024"
+       ],
+       [
+        "Conference <i>Women and Science</i> – CNR Genoa",
+        "2024"
+       ],
+       [
+        "Conference <i>Gender Cultures</i> – IULM Milan",
+        "2024"
+       ],
+       [
+        "ICS Exchange Conference, keynote on <i>Prompt Thinking</i> – University of Foggia",
+        "2024"
+       ],
+       [
+        "Conference on Artificial Intelligence in Tourism – University of Oristano",
+        "2024"
+       ],
+       [
+        "<i>How Natural Is Artificial Intelligence?</i> – Circolo dei Lettori, Turin with SIpEIA",
+        "2023"
+       ],
+       [
+        "Workshop <i>Human Sustainability: Overcoming the Performance Society and Imagining New Models</i> – University of Padova",
+        "2023"
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "Scientific Committees",
+    [
+     [
+      "",
+      [
+       [
+        "<b>Fondazione WoW</b>",
+        "Scientific Director"
+       ],
+       [
+        "<b>Fondazione Lotus</b> by Elisa Toffoli",
+        ""
+       ],
+       [
+        "<b>United Network</b>",
+        ""
+       ],
+       [
+        "<b>geniaLAB</b> at AANT",
+        ""
+       ],
+       [
+        "<b>Rizzoli Education</b>",
+        ""
+       ],
+       [
+        "<i>Intrecci</i> series – Firenze University Press (with University of Siena)",
+        ""
+       ],
+       [
+        "International Conference <i>Visual Education / ASTERA</i> – University of Foggia",
+        ""
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "Artistic Direction",
+    [
+     [
+      "",
+      [
+       [
+        "<b>Festival del Pensare Contemporaneo</b> in Piacenza",
+        "Philosophical Director"
+       ],
+       [
+        "<b>Festa della Filosofia</b> at the Triennale in Milan and Rome",
+        "Creator"
+       ],
+       [
+        "<i>ilPod – Italian Podcast Awards</i>",
+        "Creator"
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "Publications",
+    [
+     [
+      "Journal Articles",
+      [
+       [
+        "<i>Educating the Gaze in the Age of Saturation. Visual Education, Generative AI and Critical Learning Strategies</i> (with Andrea Colamedici) – Astrea 2025 Proceedings, Il Capoverso",
+        "2025"
+       ],
+       [
+        "<i>Artificial Philosophizing: Threat or Opportunity for Thought?</i> – Mondo Digitale",
+        "2025"
+       ],
+       [
+        "<i>Beyond the Tyranny of Urgency: Toward a New Culture of Time</i> – in <i>The Values of Science Between Ethics, Imaginaries and Careers. Proceedings of the 2024 Women and Science Conference</i>, University of Genoa",
+        "forthcoming"
+       ],
+       [
+        "<i>A Human-Centric Revolution. How Artificial Intelligence Is Redefining Work and Human Interaction</i> – Harvard Business Review Italia",
+        "2024"
+       ],
+       [
+        "<i>Women and Science</i> Conference Proceedings",
+        "2024"
+       ],
+       [
+        "<i>Cultural Hegemony or Cancel Culture?</i> – Vita e Pensiero",
+        "2023"
+       ],
+       [
+        "Nuovi Argomenti n. 41 (<i>Not Yet Thirty</i>)",
+        ""
+       ],
+       [
+        "Nuovi Argomenti n. 77",
+        ""
+       ]
+      ]
+     ],
+     [
+      "Contributions to Collective Volumes",
+      [
+       [
+        "<i>Sustainability and Sustainable Development. A Transdisciplinary Reading</i> – UTET",
+        "2025"
+       ],
+       [
+        "<i>Words Are a Swarm of Bees</i> – Sperling & Kupfer",
+        "2025"
+       ],
+       [
+        "<i>Franco Battiato. The Music of Time</i> – Oblomov",
+        "2025"
+       ],
+       [
+        "<i>It’s the Thought That Counts</i> – AA.VV., IlSole24ore",
+        "2025"
+       ],
+       [
+        "<i>A Year of Stories 2024</i> – Treccani",
+        "2023"
+       ],
+       [
+        "<i>Which Essay Did You Choose</i> – UTET",
+        "2023"
+       ],
+       [
+        "<i>Now It’s Our Turn</i> – Fondazione Terra Santa",
+        "2022"
+       ],
+       [
+        "<i>Out of Time. Starting Again from Nature</i> – Biennale Donna Ferrara",
+        "2022"
+       ],
+       [
+        "<i>Reinhabiting the World</i> – Quodlibet",
+        "2021"
+       ],
+       [
+        "<i>I Say I</i> – Silvana Editoriale for the Galleria Nazionale",
+        "2021"
+       ]
+      ]
+     ],
+     [
+      "Prefaces and Afterwords",
+      [
+       [
+        "<i>Dance Me to the End of the World. 30 Performative Exercises in Corvetto</i> by Sotterraneo – Il Saggiatore",
+        "2025"
+       ],
+       [
+        "<i>Measuring the Leap of Frogs</i> by Gabriele Di Luca – Cue Press",
+        "2025"
+       ],
+       [
+        "<i>If I Sleep with Glasses On, Do I See Dreams Better?</i> by Claude Ponti – Babalibri",
+        "2025"
+       ],
+       [
+        "<i>Mor. A Story for My Mothers</i> by Serena Garagnani – ADD Editore",
+        "2024"
+       ],
+       [
+        "<i>The Extra Love</i> by Élisabeth Badinter – Tlon",
+        "2024"
+       ],
+       [
+        "<i>Intrepid</i> by Laura Donadoni – HarperCollins",
+        "2023"
+       ],
+       [
+        "<i>The Beauty Myth</i> by Naomi Wolf – Tlon",
+        "2022"
+       ],
+       [
+        "<i>The Firebrand</i> by Marion Zimmer Bradley – HarperCollins",
+        "2021"
+       ],
+       [
+        "<i>Love Is a Symptom</i> by Leonardo Mendolicchio – Tlon",
+        "2021"
+       ],
+       [
+        "<i>Heroines</i> by Marina Pierri – Tlon",
+        "2020"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ }
+}

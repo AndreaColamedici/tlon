@@ -1,4 +1,4 @@
-/* Il Progetto ed Eventi: pagine raccontate per fotografie. Generate da tools/genera-racconto.py.
+/* Il Progetto, Eventi (tools/genera-racconto.py) e le pagine di Andrea e Maura (tools/genera-ritratti.py): pagine raccontate per fotografie.
    Token da casa.css. Senza script, o con il movimento ridotto, tutto resta leggibile e fermo. */
 .r { background: var(--fondo); }
 :where(.r section) { position: relative; }
@@ -91,7 +91,7 @@
 .nastro { overflow: hidden; } html:not(.js) .nastro { overflow-x: auto; } .nastro .rotaia { display: flex; width: max-content; will-change: transform; }
 .scaffale { background: #C3DAD6; padding-bottom: clamp(4rem,8vw,7rem); }
 .scaffale .rotaia { gap: clamp(16px,2.4vw,36px); padding: 0 var(--pad); align-items: flex-end; }
-.scaffale figure { flex: none; } .scaffale figure > img, .scaffale .solo { height: clamp(240px,34vw,470px); width: auto; transition: transform 380ms var(--ease-out); } .scaffale figure:hover > img { transform: translateY(-10px); }
+.scaffale figure { flex: none; } .scaffale figure img, .scaffale .solo { height: clamp(240px,34vw,470px); width: auto; transition: transform 380ms var(--ease-out); } .scaffale figure:hover img { transform: translateY(-10px); }
 .scaffale .solo { display: flex; align-items: flex-end; aspect-ratio: 2/3; padding: 20px; background: var(--segnale); color: #FFF; font: 500 clamp(1.6rem,2.6vw,2.6rem)/.95 var(--display); letter-spacing: -.03em; }
 .scaffale figcaption { margin-top: 14px; max-width: 26ch; } .scaffale figcaption b { display: block; font-weight: 500; font-stretch: 100%; }
 .lingue { padding: clamp(3rem,6vw,5rem) var(--pad) 0; font: 300 clamp(1.8rem,4.3vw,4.4rem)/1.08 var(--display) !important; letter-spacing: -.035em; }
@@ -177,3 +177,65 @@
   .nastro { overflow-x: auto; } .cosa { position: relative !important; top: 0 !important; }
 }
 .film-tasto { position: absolute !important; inset: auto 16px 16px auto !important; min-height: 44px; padding: 0 18px; border: 0; background: var(--inchiostro); color: #FFF; font: 500 .95rem/1 var(--testo); cursor: pointer; }
+
+/* ritratti: l'occhio */
+.occhio { background: var(--c); }
+.occhio-scena { position: relative; height: 100svh; min-height: 520px; overflow: hidden; }
+.occhio-scena > img, .occhio-scena > canvas { position: absolute; inset: 0; width: 100%; height: 100%; } html:not(.js) .occhio canvas { display: none; }
+.occhio-scena::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent,rgba(14,17,22,.8)); }
+.occhio h1 { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(1.4rem,3vw,2.6rem); font-size: min(10.6vw,24svh); color: #FFF; }
+.js .occhio { height: 280svh; } .js .occhio-scena { position: sticky; top: 0; }
+.js .occhio-scena > img { transform: scale(calc(.6 + .4*var(--a,0))); transform-origin: var(--ox,50%) 43%; }
+.js .occhio-scena::after { opacity: var(--b,0); } .js .occhio h1 { color: var(--inchiostro); transition: color 160ms linear; } .js .occhio.dentro h1 { color: #FFF; }
+
+/* ritratti: presentazione */
+.presenta { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: clamp(3rem,6vw,6rem) 24px; padding: clamp(5rem,10vw,10rem) var(--pad); background: var(--foglio); }
+.presenta .grande { grid-column: 1/-1; max-width: 26em; font: 300 clamp(1.8rem,3.9vw,4rem)/1.08 var(--display); letter-spacing: -.035em; } .presenta .grande a { text-decoration-thickness: 2px; text-underline-offset: .12em; }
+.presenta ul { grid-column: 1/5; list-style: none; padding: 0; display: grid; gap: 18px; align-content: start; font: 500 1.25rem/1.25 var(--display); }
+.presenta .bio { grid-column: 6/13; display: grid; gap: 1.3em; } .presenta .bio p { max-width: 66ch; }
+
+/* ritratti: i libri a tutto schermo */
+.libri .testa h2 { font-size: clamp(4rem,15vw,16rem); } .libri .testa { padding-bottom: clamp(1.5rem,3vw,3rem); }
+.pagina { position: relative; display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 24px clamp(24px,5vw,80px); align-items: center; padding: 48px var(--pad); background: var(--c); color: var(--su); }
+.pagina .dice { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+.pagina h3 { font-size: clamp(2.6rem,7.6vw,8rem); font-weight: 750; font-stretch: 88%; line-height: .86; text-wrap: balance; } .pagina h3.lungo { font-size: clamp(2.2rem,5.6vw,6rem); }
+.pagina .sotto { max-width: 26em; font: 400 clamp(1.15rem,1.9vw,1.9rem)/1.2 var(--display); letter-spacing: -.015em; } .pagina .ed { margin-top: 18px; max-width: 48ch; font-size: 1rem; } .pagina .ed b { font: 600 1.1rem/1.4 var(--testo); }
+.pagina .vie { display: flex; flex-wrap: wrap; gap: 0 32px; margin-top: 10px; } .pagina .vai { color: inherit; }
+.pagina .cop { display: flex; justify-content: center; } .r .pagina .cop img { width: auto; height: auto; max-width: 100%; max-height: min(var(--h),100svh - 72px - 96px); aspect-ratio: auto; } .pagina .cop img { height: min(var(--h),100svh - 168px) !important; object-fit: contain; }
+@media (min-height: 560px) {
+  .js .sfoglia { height: calc(100svh + (var(--n) - 1)*115svh); } .js .sfoglia-scena { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .js .pagina { position: absolute; inset: 0; padding-top: 112px; } .js .pagina + .pagina { clip-path: inset(0 0 0 calc(var(--x,100)*1%)); } .js .pagina + .pagina > * { transform: translateX(calc(var(--x,100)*.35vw)); }
+}
+
+/* ritratti: il caso, le testate, la citazione */
+.caso { background: #17171F; color: #FFF; padding-bottom: clamp(4rem,8vw,7rem); overflow: hidden; } .caso > * { position: relative; } .caso h2 { font-size: clamp(2.9rem,8.8vw,9rem); }
+.caso .onde { position: absolute; inset: -30%; background: repeating-radial-gradient(circle at 70% 42%,#17171F 0 4vw,#24242F 4vw 8vw); transform: scale(calc(.8 + var(--p,.5)*.9)); }
+.caso .vai { color: inherit; } .caso .hanno { padding: 0 var(--pad); } .testate .rotaia { gap: .7em; padding: 0 var(--pad); font: 700 clamp(2.4rem,7vw,7.4rem)/1.15 var(--display); font-stretch: 88%; letter-spacing: -.045em; white-space: nowrap; }
+.specchio { background: #1F5B57; color: #FFF7E3; } .specchio blockquote { margin: 0; padding: 0 var(--pad); } .specchio blockquote p { max-width: 21em; font: 300 clamp(1.9rem,5vw,5.2rem)/1.05 var(--display); letter-spacing: -.035em; } .specchio footer { margin-top: 28px; }
+.accende i { font-style: normal; } .js .accende i { opacity: .22; transition: opacity 260ms linear; } .js .accende i.qui { opacity: 1; }
+
+/* ritratti: le lingue */
+.mondi { background: var(--c); } .mondi ul { list-style: none; padding: 0 var(--pad) clamp(4rem,8vw,7rem); }
+.mondi li { display: grid; grid-template-columns: minmax(0,8fr) minmax(0,4fr); gap: 8px 32px; align-items: center; padding: clamp(.4rem,1vw,1rem) 0; }
+.mondi .nome { font: 300 clamp(4rem,14.5vw,15rem)/1 var(--display); font-variation-settings: 'wght' var(--w,500),'wdth' var(--l,92); letter-spacing: -.055em; white-space: nowrap; } .mondi .nome:is([lang^=zh],[lang=ko]) { font-family: var(--display),'PingFang SC','Noto Sans CJK SC',sans-serif; font-weight: 600; letter-spacing: -.02em; }
+.mondi .tr span { display: block; margin-bottom: 6px; } .mondi .tr b { display: block; font: 500 1.15rem/1.35 var(--testo); font-stretch: 100%; } .mondi .tr i { font-style: normal; font-weight: 400; }
+
+/* ritratti: voce, altrove, gemella */
+.ascolta { display: grid; grid-template-columns: 5fr 7fr; background: var(--foglio); } .ascolta .foto { overflow: hidden; min-height: 0; } .ascolta .foto img { object-position: 44% 50%; } @media (min-width: 901px) { .ascolta .foto { position: sticky; top: 72px; height: calc(100svh - 72px); } } .ascolta .dice { padding: clamp(4rem,8vw,8rem) var(--pad); } .ascolta ul { list-style: none; padding: 0; margin: clamp(2rem,4vw,4rem) 0 20px; display: grid; gap: clamp(2rem,3.4vw,3.2rem); }
+.ascolta h3 { font-size: clamp(1.8rem,3.2vw,3.2rem); font-weight: 600; line-height: 1; } .ascolta .con { margin: 10px 0 8px; font-weight: 600; } .ascolta li p { max-width: 58ch; }
+.altrove .griglia { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.6rem,5vw,5rem) clamp(2rem,6vw,6rem); padding: 0 var(--pad) clamp(5rem,9vw,8rem); } @media (min-width: 901px) { .altrove article:last-child:nth-child(odd) { grid-column: 1/-1; display: grid; grid-template-columns: inherit; column-gap: inherit; } } .altrove article h3 { font-size: clamp(2rem,3.6vw,3.8rem); margin-bottom: 16px; }
+.altrove details { background: var(--foglio); } .altrove details:nth-of-type(even) { background: var(--fondo); } .altrove summary { padding: clamp(1.1rem,2.2vw,2.2rem) var(--pad); font: 300 clamp(1.9rem,4.4vw,4.6rem)/1 var(--display); letter-spacing: -.04em; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 24px; } .altrove summary::-webkit-details-marker { display: none; } .altrove summary::after { content: '+'; } .altrove details[open] summary { font-weight: 700; } .altrove details[open] summary::after { content: '\2212'; } .altrove summary:hover { color: var(--segnale); }
+.altrove details > div { padding: 8px var(--pad) clamp(2.4rem,5vw,4.5rem); } .altrove details h3 { font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em; margin: 28px 0 12px; } .altrove details ul { list-style: none; padding: 0; } .altrove details li { display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 2px 32px; padding: 9px 0; line-height: 1.45; } .altrove details li span:last-child { color: var(--grafite); }
+.gemella { background: var(--c); } .gemella a { display: grid; grid-template-columns: 1fr 1fr; align-items: end; color: var(--inchiostro); text-decoration: none; } .gemella .foto { display: block; height: min(100svh,60vw); overflow: hidden; } .gemella img { transition: transform 900ms var(--ease-out); } .gemella a:hover img { transform: scale(1.035); }
+.gemella .n { padding: var(--pad); font: 300 clamp(3rem,8vw,8.4rem)/.88 var(--display); letter-spacing: -.05em; } .gemella .n b { display: block; }
+
+@media (max-width: 900px) {
+  .presenta ul, .presenta .bio { grid-column: 1/-1; } .ascolta, .altrove .griglia { grid-template-columns: 1fr; } .ascolta .foto { aspect-ratio: 4/3; } .mondi li, .altrove details li { grid-template-columns: 1fr; } .mondi li { padding: 1.1rem 0; } .mondi .nome { font-size: 21vw; }
+  .js .occhio-scena > img { transform: none; } .occhio h1 { font-size: 17.5vw; } .occhio h1 span { display: block; }
+  .pagina { grid-template-columns: 1fr; grid-template-rows: minmax(0,1fr) auto; gap: 20px; padding-block: 88px 24px; } .js .pagina { padding-top: 88px; } .pagina .cop { order: -1; min-height: 0; align-items: center; height: 100%; } .r .pagina .cop img { height: auto !important; max-height: min(var(--h),100%,46svh); } .pagina .dice { gap: 12px; } .pagina h3, .pagina h3.lungo { font-size: clamp(2.2rem,11.4vw,5rem); } .pagina .ed { margin-top: 10px; }
+}
+@media (max-width: 620px) { .gemella a { grid-template-columns: 1fr; } .gemella .foto { height: 110vw; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .occhio { height: auto; --a: 1; --b: 1; } .js .occhio h1 { color: #FFF; } .occhio canvas { display: none; } .js .accende i { opacity: 1; transition: none; } .caso .onde { transform: none; }
+  .js .sfoglia, .js .sfoglia-scena { height: auto; position: relative; overflow: visible; } .js .pagina, .js .pagina + .pagina { position: relative; inset: auto; clip-path: none; } .js .pagina + .pagina > * { transform: none; }
+}
