@@ -1,5 +1,5 @@
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2,RED='#d9180d';
-const GEO=GEO_A.concat(GEO_B),MAN={...MAN_N,p:MAN_P};
+const GEO=GEO_A.concat(GEO_B),MAN=FIGURA;
 const cv=$('cv'),lb=$('lb'),x=lb.getContext('2d'),secs=[...document.querySelectorAll('.s')];
 let W=0,H=0,sm=false,B={},cur=0,run=!still,spin=0,T=0,first=2;
 const key=()=>secs[cur].dataset.k,cols=()=>sm?12:16,ME=()=>sm?8*12+6:7*16+9;
@@ -123,8 +123,8 @@ sc.add(new THREE.HemisphereLight(0xfffaf4,0x6d5a52,.75));const key3=new THREE.Di
 const red=new THREE.MeshPhysicalMaterial({fog:false,color:0xc40d06,roughness:.42,metalness:0,clearcoat:.55,clearcoatRoughness:.12,envMapIntensity:.42}),ball=new THREE.Mesh(new THREE.SphereGeometry(1,128,96),red);sc.add(ball);const bc=document.createElement('canvas');bc.width=bc.height=256;const bk=bc.getContext('2d'),gr=bk.createRadialGradient(128,128,0,128,128,128);[[0,.62],[.25,.5],[.5,.27],[.75,.08],[1,0]].forEach(q=>gr.addColorStop(q[0],`rgba(38,28,24,${q[1]})`));bk.fillStyle=gr;bk.fillRect(0,0,256,256);const btx=new THREE.CanvasTexture(bc),bm=()=>new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:btx,transparent:true,depthWrite:false,toneMapped:false})),bf=bm(),bwl=bm();bf.rotation.x=-Math.PI/2;bf.renderOrder=-1;bwl.renderOrder=-1;sc.add(bf,bwl);
 const ink=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.42,clearcoat:.35,clearcoatRoughness:.3,envMapIntensity:.5}),NB=200,bi=new THREE.InstancedMesh(new THREE.SphereGeometry(1,28,20),ink,NB);bi.castShadow=bi.receiveShadow=true;bi.frustumCulled=false;bi.setColorAt(0,new THREE.Color());sc.add(bi);
 /* figure scolpite, tre pose interpolate nello shader */
-const dec=(s,A)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new A(u.buffer)};
-const mg=new THREE.BufferGeometry(),fa=(a,k)=>{const o=new Float32Array(a.length);for(let i=0;i<a.length;i++)o[i]=a[i]/k;return new THREE.BufferAttribute(o,3)};mg.setIndex(new THREE.BufferAttribute(dec(MAN.i,Uint16Array),1));['position','p1','p2'].forEach((n,i)=>mg.setAttribute(n,fa(dec(MAN.p[i],Int16Array),30000)));['normal','n1','n2'].forEach((n,i)=>mg.setAttribute(n,fa(dec(MAN.n[i],Int8Array),127)));
+const dec=s=>s;
+const mg=new THREE.BufferGeometry(),fa=(a,k)=>{const o=new Float32Array(a.length);for(let i=0;i<a.length;i++)o[i]=a[i]/k;return new THREE.BufferAttribute(o,3)};mg.setIndex(new THREE.BufferAttribute(dec(MAN.i,Uint16Array),1));['position','p1','p2'].forEach((n,i)=>mg.setAttribute(n,fa(dec(MAN.p[i],Int16Array),1)));['normal','n1','n2'].forEach((n,i)=>mg.setAttribute(n,fa(dec(MAN.n[i],Int8Array),1)));
 const NM=192,bw=new THREE.InstancedBufferAttribute(new Float32Array(NM),1);mg.setAttribute('aB',bw);
 const patch=m=>{m.onBeforeCompile=s=>{s.vertexShader='attribute vec3 p1,p2,n1,n2;attribute float aB;\nvec3 mx(vec3 a,vec3 b,vec3 c){float t=aB*2.;return t<1.?mix(a,b,smoothstep(0.,1.,t)):mix(b,c,smoothstep(0.,1.,t-1.));}\n'+s.vertexShader.replace('#include <beginnormal_vertex>','vec3 objectNormal=normalize(mx(normal,n1,n2));').replace('#include <begin_vertex>','vec3 transformed=mx(position,p1,p2);')};return m};
 const mm=new THREE.InstancedMesh(mg,patch(new THREE.MeshStandardMaterial({color:0xffffff,roughness:.58,envMapIntensity:.5})),NM);mm.customDepthMaterial=patch(new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}));mm.castShadow=mm.receiveShadow=true;mm.frustumCulled=false;mm.setColorAt(0,new THREE.Color());sc.add(mm);
