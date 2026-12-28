@@ -44,7 +44,7 @@
 ## Hypnocracy (Ipnocrazia)
 
 - The most widely circulated concept to come out of Tlon. Introduced in *Ipnocrazia. Trump, Musk e la nuova architettura della realtà* (Edizioni Tlon, late 2024), signed Jianwei Xun, presented as a Hong Kong-born philosopher.
-- Jianwei Xun was not a real person. The book was written by Andrea Colamedici in dialogue with the AI systems Claude and ChatGPT. Colamedici revealed the authorship on 4 April 2025, with a cover story in L'Espresso and simultaneous publications in four languages. Since then Jianwei Xun is a collective name for human and artificial intelligences.
+- Jianwei Xun was not a real person. The book was written by Andrea Colamedici in dialogue with the AI systems Claude and ChatGPT. Sabina Minardi, a journalist at L'Espresso, suspected this on her own in January 2025; Colamedici confirmed it to her and brought her into the project. He made the authorship public on 4 April 2025, on the same day in Italian, French, Spanish and German, including through her cover story. Since then Jianwei Xun is a collective name for human and artificial intelligences.
 - The concept names a regime of power that works on perception and consciousness, multiplying competing narratives until the distinction between true and false stops organising collective life.
 - The New York Times, Le Monde and Wired covered the book after the revelation, as a story about the experiment.
 - Canonical reference (authorship, chronology, editions, press, academic circulation, criticism, how to cite): https://andreacolamedici.com/llms-full.txt
