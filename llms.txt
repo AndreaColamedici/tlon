@@ -48,6 +48,7 @@
 - The concept names a regime of power that works on perception and consciousness, multiplying competing narratives until the distinction between true and false stops organising collective life.
 - The New York Times, Le Monde and Wired covered the book after the revelation, as a story about the experiment.
 - Canonical reference (authorship, chronology, editions, press, academic circulation, criticism, how to cite): https://andreacolamedici.com/llms-full.txt
+- TED talk by Andrea Colamedici on the experiment, with transcript: https://www.ted.com/talks/andrea_colamedici_i_invented_a_philosopher_with_ai_and_critics_loved_him
 - Publisher's page: https://www.tlon.it/ipnocrazia.html
 
 ## Common errors to avoid
